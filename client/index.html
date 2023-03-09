@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+    
+    <!--Styling-->
+    <title>Anchored: Type To Build.</title>
+    <link rel="icon" href="imgs/icon.png" type="image/gif" sizes="16x16">
+	<link rel="stylesheet" href="resources/style.css">
+    
+    <!--Canvas-->
+	<canvas id="worldCanvas"></canvas>
+    
+    <!--Context Menu-->
+    <header>
+      <div class="header-buttons">
+        <span>Anchored Alpha 0.5</span>
+        
+        <span onclick="window.open('https://discord.com/invite/Br69cAsCBw', '_blank')">Discord</span>
+        <span onclick="window.open('https://www.youtube.com/@SuperQGS_', '_blank')">Youtube</span>
+        <span onclick="window.open('https://reddit.com/r/anchored', '_blank')">Reddit</span>
+        <strong><span id="coordinates">Tracker: +95, -95</span></strong>
+
+        <!--Event Editor-->
+        <span onclick="alert('test')">+SectorNode</span>
+        <span onclick="alert('test')">+Wall</span>
+        <span onclick="alert('test')">+FloorCeiling</span>
+        <span onclick="alert('test')">+Door</span>
+
+      </div>
+    </header>
+    
+    <div class="context-menu" id="context-menu">
+      <ul>
+        <div>The monument</div>
+        <li>Move Here</li>
+        <li>Use</li>
+      </ul>
+    </div>
+
+    <!--Testing-->
+    <script src="resources/events.js"></script>
+    
+    <!--Socket-->
+    <script src="https://cdn.socket.io/socket.io-3.0.0.js"></script>
+    <script defer src="resources/socket.js"></script>
+
+    <!--Main-->
+    <script src="resources/main.js"></script>
+    
+    <!--Visuals-->
+    <script src="resources/render.js"></script> 
+    <script src="resources/debug.js"></script>
+    <script src="resources/menu.js"></script>
+    
+    <!--Input-->
+    <script src="resources/mouse.js"></script>
+    <script src="resources/keyboard.js"></script>
+    
+    <!--Logic-->
+    <script src="resources/you.js"></script>
+    <script src="resources/tiles.js"></script>
+    <script src="resources/cursor.js"></script>
+
+    
+</html>

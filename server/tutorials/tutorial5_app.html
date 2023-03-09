@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<head>
+    <script src="https://cdn.socket.io/socket.io-3.0.0.js"></script>
+    <!--^not baked in, should prolly download? or at least have a version downloaded-->
+
+
+</head>
+<body>
+
+<ul></ul> <!--"unordered list"? whats that-->
+
+<input placeholder="message">
+
+<button>Send</button>
+
+</body>
+
+<script defer> 
+    const socket = io('ws://localhost:8080'); //create connection. Eventually set this to address
+
+    socket.on('message', text => { //listen to 'message' event from server
+
+        const el = document.createElement('li'); //create element?
+        el.innerHTML = text; //puts text inside element
+        document.querySelector('ul').appendChild(el); //querySelector? appendchild?
+
+    })
+
+    document.querySelector('button').onclick = () => {
+        const text = document.querySelector('input').value;
+        socket.emit('message', text);
+    }
+
+    //the socket ID can be used as a temporary account I think. can be used to verify user location like ywot
+</script> <!--defer makes it load after body content??-->

@@ -1,0 +1,40 @@
+What needs to get done before the alpha launches?
+There are 40 days remaining
+There are 37 days remaining
+
+✅Node.JS packet system
+
+Chunking data system
+-when a tile is placed, it should be designated to a chunk
+-client side deal with too many objects
+
+Better UI and controls
+✅-scrolling should JUST change zoom
+✅-left click + drag should pan screen
+-when you click on the ground in your square it should let you
+-functional top row
+-better up & down
+-when the window resizes, it shouldn't break
+-notify the user that mobile support is planned
+-test how easy controls are to figure out, implement hints system
+
+Anti-Cheat
+-server coordinates, they change at a set max rate
+-server should only send objects you can see
+-you should only be able to place objects in a range of you
+-some solution to spam
+
+----------
+✅Youtube branding
+Hosting
+Youtube Videos?
+Reddit?
+Trailer?
+Promotional Material?
+Landing Page?
+Advertise at mizzou? on the story & stuff
+
+---BONUS FEATURES---
+Colors
+Send Cursor
+Cursor Lines

@@ -1,0 +1,187 @@
+// keyboard.js
+// handles keyboard inputs
+// also functions as a sort of "controls" or "binds" file
+// also contains code for moving cursor. Should binds and cursor be moved? 
+//
+// listeners: keydown
+
+var KEYBOARD = {
+    
+    main: function(event) {
+        
+        RENDER.update();
+        
+        event.preventDefault(); //colors can use f5's and stuff now!
+        var key = event.key;
+        
+        //if delete
+        
+        //if backspace
+        
+        //if functionkey
+        if (key[0] == "F" && key.length > 1) {
+            KEYBOARD.fnKey(key);
+        }
+        
+        //if enter
+        else if (key == "Enter") { //could instead use a depth mover in cursor
+
+            if (CURSOR.plane.mode == "horizontal") {
+                CURSOR.select.z += 1;
+            }
+    
+            else if (CURSOR.plane.facing[0] == "-") {
+                CURSOR.select.z -= 1;
+            }
+    
+            else if (CURSOR.plane.facing[1] == "x") {
+                CURSOR.select.x += 1;
+            }
+            else {
+                CURSOR.select.y += 1;
+            }
+        }
+
+        //if Right Shift
+        else if (event.code == "ShiftRight") { //could instead use a depth mover in cursor
+
+
+
+            if (CURSOR.plane.mode == "horizontal") {
+                CURSOR.select.z += -1;
+            }
+    
+            else if (CURSOR.plane.facing[0] == "-") {
+                CURSOR.select.z -= -1;
+            } 
+    
+            else if (CURSOR.plane.facing[1] == "x") {
+                CURSOR.select.x += -1;
+            }
+            else {
+                CURSOR.select.y += -1;
+            }
+        }
+
+        //if arrow
+        else if (key.startsWith("Arrow")) {
+            
+            if (event.ctrlKey) { //eventually this could be used to skip spaces, like in text docs
+                KEYBOARD.arrow(key);
+            }
+            else if (event.shiftKey) { //eventually this could be used to highlight spaces, like in text docs
+                KEYBOARD.arrow(key);
+            } 
+            else {
+                KEYBOARD.arrow(key);
+            }
+        
+        }
+        
+        //if esc
+        else if (key == "Escape") {
+            CURSOR.selectTile(0);
+        }
+        
+        //tab box
+        else if (key == "Tab") {
+            TILES.add("box");
+            CURSOR.moveSelect(1,0); //move cursor one to the right
+        }
+        
+        //space
+        else if (key == " ") {
+            CURSOR.moveSelect(1,0); //move cursor one to the right
+        }
+
+        //if Alt
+        else if (key == "Alt") {
+
+            if (CURSOR.plane.mode == "horizontal") {
+                CURSOR.plane.mode = "vertical";
+            } else {
+                CURSOR.plane.mode = "horizontal";
+            }
+
+        }
+        
+        //else, add key
+        else if (key.length == 1) {
+            TILES.add(key);
+            CURSOR.moveSelect(1,0); //move cursor one to the right
+        }
+        
+    },
+    
+    arrow: function(key) {
+        
+        if (key == "ArrowLeft") {
+            CURSOR.moveSelect(-1,0);
+        }
+        else if (key == "ArrowUp") {
+            CURSOR.moveSelect(0,1);
+        }
+        else if (key == "ArrowRight") {
+            CURSOR.moveSelect(1,0);
+        }
+        else if (key == "ArrowDown") {
+            CURSOR.moveSelect(0,-1);
+        }
+
+        else if (key == "Enter") {
+
+        }
+    
+    },
+    
+    fnKey: function (key) {
+        
+        if (key == "F1") {
+            CURSOR.select.color = CURSOR.colors[0];
+        }
+        else if (key == "F2") {
+            CURSOR.select.color = CURSOR.colors[1];
+        }
+        else if (key == "F3") {
+            CURSOR.select.color = CURSOR.colors[2];
+        }
+        else if (key == "F4") {
+            CURSOR.select.color = CURSOR.colors[3];
+        }
+        else if (key == "F5") {
+            CURSOR.select.color = CURSOR.colors[4];
+        }
+        else if (key == "F6") {
+            CURSOR.select.color = CURSOR.colors[5];
+        }
+        else if (key == "F7") {
+            CURSOR.select.color = CURSOR.colors[6];
+        }
+        else if (key == "F8") {
+            CURSOR.select.color = CURSOR.colors[7];
+        }
+        else if (key == "F9") {
+            CURSOR.select.color = CURSOR.colors[8];
+        }
+        else if (key == "F10") {
+            CURSOR.select.color = CURSOR.colors[9];
+        }
+        else if (key == "F11") {
+            if (DEBUG.screen) {
+                DEBUG.screen = false;
+            } else {
+                DEBUG.screen = true;
+            }
+        }
+        else if (key == "F12") {
+            if (DEBUG.rain) {
+                DEBUG.rain = false;
+            } else {
+                DEBUG.rain = true;
+            }
+        }
+        
+    }
+}
+
+document.addEventListener('keydown', KEYBOARD.main);
