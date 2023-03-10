@@ -11,30 +11,45 @@ Chunking data system
 Better UI and controls
 ✅-scrolling should JUST change zoom
 ✅-left click + drag should pan screen
+✅-functional top row
+✅-better up & down
+
+[BUGS]
 -when you click on the ground in your square it should let you
--functional top row
--better up & down
 -when the window resizes, it shouldn't break
+-left & right should change as you rotate the screen
+-Don't let me click on tiles out of render distance
+
+[NEEDED FEATURES]
+-visual indicator for vertical & horizontal typing
+-the cursor should not move until it has confirmed the tile placement
+-there should be a way to have the cursor move in a specified direction after placing *future update?
+
+Information
 -notify the user that mobile support is planned
--test how easy controls are to figure out, implement hints system
+-controls hints system
+-information tab
 
 Anti-Cheat
+✅-some solution to spam
 -server coordinates, they change at a set max rate
 -server should only send objects you can see
 -you should only be able to place objects in a range of you
--some solution to spam
 
-----------
-✅Youtube branding
-Hosting
-Youtube Videos?
-Reddit?
-Trailer?
-Promotional Material?
-Landing Page?
+Deleting tiles
+-When a tile is placed on another tile, the first tile should be deleted
+-backspace, space, tab, & delete should delete tiles.
+-Backspace should move the cursor backwards
+
+---PROMOTIONAL---
+✅Youtube channel branding
+Host the server
+Should it be an open or closed alpha?
+Make Youtube Videos?
+Advertise to Reddit?
+Make a Trailer?
 Advertise at college? on the story & stuff
 
 ---BONUS FEATURES---
 Colors
-Send Cursor
-Cursor Lines
+See Player Cursors

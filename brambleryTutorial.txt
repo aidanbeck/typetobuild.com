@@ -15,7 +15,7 @@ git push
 
 -Don't overlap tiles
 -Don't let me click on tiles out of render distance
--remove add buttons
+✅-remove add buttons
 -visual indicator for vertical vs horizontal typing
 -there should be a way to have the cursor move in a specified direction after placing
 -the cursor should not move until it has confirmed the tile placement*
