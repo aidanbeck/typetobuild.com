@@ -17,11 +17,8 @@ Better UI and controls
 ✅-Don't let me click on tiles out of render distance
 ✅-visual indicator for vertical & horizontal typing
 
-[BUGS]
 -when you click on the ground in your square it should let you
 -left & right should change as you rotate the screen *rehash cursor.js
-
-[NEEDED FEATURES]
 -the cursor should not move until it has confirmed the tile placement *rehash cursor.js
 -there should be a way to have the cursor move in a specified direction after placing *future update?
 
@@ -51,5 +48,10 @@ Make a Trailer?
 Advertise at college? on the story & stuff
 
 ---BONUS FEATURES---
+Dark Mode
 Colors
+
 See Player Cursors
+Cursor colors
+Cursor nametags
+Blinking cursors?
