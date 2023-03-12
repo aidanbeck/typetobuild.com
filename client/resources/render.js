@@ -24,9 +24,6 @@ var RENDER = {
         
         if (RENDER.optimized()) {
 
-            
-            
-            
             TILES.sortByDistance(TILES.array);
             
             RENDER.setFont();
@@ -73,23 +70,26 @@ var RENDER = {
     
     //this function makes tilting smooth, may not be optimized.
     tiltPerspective: function () {
-        var newtilt = 1;
-        var tiltacc = 1;
+        var newTilt = 1;
+        var tiltAccelerate = 1;
         for (i = 1; i < RENDER.tilt; i++) {
-            newtilt += Math.pow(newtilt,tiltacc)/100; //increase newtilt by itself to the power of tiltacc, then divided by 100
-            tiltacc += 0.01;
+            newTilt += Math.pow(newTilt,tiltAccelerate)/100; //increase newTilt by itself to the power of tiltAccelerate, then divided by 100
+            tiltAccelerate += 0.01;
         }
-        RENDER.renderTilt = newtilt;
+        RENDER.renderTilt = newTilt;
     },
     
     //rotates a point around an origin with an angle
-    rotate: function (centerX, centerY, x, y, angle) {
+    rotate: function (originX, originY, x, y, angle) {
+        
         var radians = (Math.PI / 180) * angle,
         cos = Math.cos(radians),
         sin = Math.sin(radians),
-        newX = (cos * (x - centerX)) + (sin * (y - centerY)) + centerX,
-        newY = (cos * (y - centerY)) - (sin * (x - centerX)) + centerY;
-        return [newX, newY]; //should be object instead probably {x:_,y:_}
+        newX = (cos * (x - originX)) + (sin * (y - originY)) + originX,
+        newY = (cos * (y - originY)) - (sin * (x - originX)) + originY;
+
+        return {x:newX, y:newY};
+    
     },
     
     //returns the 2d XY of 3d coordinates
@@ -102,10 +102,11 @@ var RENDER = {
         
         var rotated = RENDER.rotate(0,0,x-trueCenter,y-trueCenter,RENDER.rotation);
         
-        var rotatedX = rotated[0];
-        var rotatedY = -rotated[1]; 
-        var halfX = worldCanvas.width / 2;
-        var halfY = worldCanvas.height / 1.5;
+        var rotatedX = rotated.x;
+        var rotatedY = -rotated.y;
+
+        var halfX = worldCanvas.width / 2; //origin of the world
+        var halfY = worldCanvas.height / 1.5; //1.5 makes it render a bit further down
         
         
         var distanceFromCenter = RENDER.distance({x:0,y:0},{x:x,y:y});
@@ -114,8 +115,8 @@ var RENDER = {
         var screenY = halfY + (rotatedY / (RENDER.renderTilt) - z-trueCenter) * RENDER.fontPx/1.5;
         
         
-        
-        screenY += 0.005 * Math.pow(distanceFromCenter, RENDER.curve); //what is 0.005?
+        //this code can give a curvature effect, I commented it out. the earth is flat B)
+        //screenY += 0.005 * Math.pow(distanceFromCenter, RENDER.curve); //what is 0.005?
         
         return {x:screenX,y:screenY,s:distanceFromCenter};
         
@@ -141,16 +142,9 @@ var RENDER = {
         
         context.fillStyle = tile.color; //"black";
         
-        context.font = RENDER.fontPx - (newXY.s/5) + "px Courier"; //temporary, changes font to smaller
-        
-        
+        context.font = RENDER.fontPx + "px Courier";
         
         var newChar = tile.char;
-        
-        
-        if ((RENDER.fontPx - (newXY.s/5)) < 0) {
-            context.font = "0px Courier";
-        }
         
         if (Math.abs(tile.x-YOU.x) < 60 && Math.abs(tile.y-YOU.y) < 60) { //if within render distance
 
@@ -186,10 +180,6 @@ var RENDER = {
                 RENDER.character(trueTile,i);
             }
         }
-    },
-    
-    UI: function () {
-        
     },
     
     //draws a shape from vertices

@@ -32,10 +32,10 @@ var TILES = {
     sortByDistance: function(array) {
         
         
-        var rotatedXY = RENDER.rotate(0,0,0,30,-RENDER.rotation+180);
+        var rotated = RENDER.rotate(0,0,0,30,-RENDER.rotation+180);
         var newPoint = {x:0,y:0};
-        newPoint.x = rotatedXY[0];
-        newPoint.y = rotatedXY[1];
+        newPoint.x = rotated.x;
+        newPoint.y = rotated.y
         
         for (a = 0; a < array.length; a++) {
             array[a].distance = RENDER.distance({x:newPoint.x,y:newPoint.y}, {x:array[a].x,y:array[a].y});

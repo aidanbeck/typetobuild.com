@@ -74,10 +74,10 @@ var MOUSE = {
         let x = MOUSE.startViewX + (MOUSE.drag.origin.x/speed - MOUSE.drag.endPoint.x/speed);
         let y = MOUSE.startViewY - (MOUSE.drag.origin.y/speed - MOUSE.drag.endPoint.y/speed);
 
-        let newXY = RENDER.rotate(MOUSE.startViewX, MOUSE.startViewY, x, y, -RENDER.rotation);
+        let rotated = RENDER.rotate(MOUSE.startViewX, MOUSE.startViewY, x, y, -RENDER.rotation);
 
-        YOU.x = newXY[0];
-        YOU.y = newXY[1];
+        YOU.x = rotated.x;
+        YOU.y = rotated.y;
     },
     
     //get the direction the player is facing
