@@ -152,7 +152,7 @@ var RENDER = {
             context.font = "0px Courier";
         }
         
-        if (Math.abs(tile.x-YOU.x) < 60 && Math.abs(tile.y-YOU.y) < 60) {
+        if (Math.abs(tile.x-YOU.x) < 60 && Math.abs(tile.y-YOU.y) < 60) { //if within render distance
 
             context.fillText( //draw
             newChar, //character

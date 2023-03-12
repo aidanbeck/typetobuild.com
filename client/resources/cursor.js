@@ -162,8 +162,11 @@ var CURSOR = {
                 x: tilePos.x,
                 y: tilePos.y + 8
             };
+
+            const insideRenderDistance = Math.abs(tile.x-YOU.x) < 60 && Math.abs(tile.y-YOU.y) < 60;
+            const insideRadius = RENDER.distance(click, point) < radius;
             
-            if (RENDER.distance(click, point) < radius) {
+            if (insideRenderDistance && insideRadius) {
                 
                 CURSOR.withinRadius[CURSOR.withinRadius.length] = tile;
             }

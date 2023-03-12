@@ -14,11 +14,11 @@ Better UI and controls
 ✅-functional top row
 ✅-better up & down
 ✅-when the window resizes, it shouldn't break
+✅-Don't let me click on tiles out of render distance
 
 [BUGS]
 -when you click on the ground in your square it should let you
 -left & right should change as you rotate the screen
--Don't let me click on tiles out of render distance
 
 [NEEDED FEATURES]
 -visual indicator for vertical & horizontal typing
