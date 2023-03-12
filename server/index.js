@@ -44,7 +44,9 @@ io.on('connection', (socket) => { //listen to connection
     console.log(socket.id + ' connected');
     socket.emit('worldDownload', worldTiles);
 
+    //eventually should this be in a player object? should it be tied to an account, and the token is given to the client as a cookie?
     socket.data.tilesPlacedRecently = 0;
+    socket.data.coords = {x:0, y:0};
 
     setInterval(() => {
         socket.data.tilesPlacedRecently = 0;
@@ -53,7 +55,27 @@ io.on('connection', (socket) => { //listen to connection
       
     }, 1000);
 
+    socket.on('moveUpload', (coords) => {
 
+
+
+        const vector = distance(coords, socket.data.coords);
+        if (vector > 500) {
+            
+            //temporary code, push 500 towards the intended goal.
+            let unitX = (socket.data.coords.x - coords.x) / vector;
+            let unitY = (socket.data.coords.y - coords.y) / vector;
+            let displacementX = unitX * 500;
+            let displacementY = unitY * 500;
+            socket.data.coords.x = coords.x + displacementX;
+            socket.data.coords.y = coords.y + displacementY;
+
+            socket.emit('rubberBand', socket.data.coords);
+        } else {
+            socket.data.coords = coords;
+        }
+
+    });
 
     socket.on('tileUpload', (tile) => {
 
@@ -67,7 +89,6 @@ io.on('connection', (socket) => { //listen to connection
         var yIsValid = (typeof tile.y === 'number'); //todo: check if in bounds
         var zIsValid = (typeof tile.z === 'number'); //todo: check if in bounds
 
-        
         if (charIsValid && xIsValid && yIsValid && zIsValid && !isSpamming) {
             
             let sanitizedTile = {};
@@ -82,11 +103,20 @@ io.on('connection', (socket) => { //listen to connection
             io.emit('tileDownload', sanitizedTile);
 
         }
-
-        
     
     });
 
-})
+});
+
+//should be moved eventually
+function distance (point1, point2) {
+
+    var distanceX = point1.x - point2.x;
+    var distanceY = point1.y - point2.y;
+
+    return Math.sqrt(distanceX * distanceX + distanceY * distanceY);
+      
+  }
+
 
 http.listen(8080, () => console.log('listening on http://localhost:8080'));

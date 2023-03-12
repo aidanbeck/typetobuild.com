@@ -182,6 +182,10 @@ var RENDER = {
         }
     },
     
+    UI: function () {
+        
+    },
+    
     //draws a shape from vertices
     drawFace: function (vertices) {
         

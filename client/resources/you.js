@@ -30,5 +30,13 @@ var YOU = {
         } 
 
         document.getElementById("coordinates").innerHTML = x + ", " + y;
+        
     }
 }
+
+setInterval(function() {
+    
+    socket.emit('moveUpload', {x:YOU.x, y:YOU.y});
+    console.log("socket222");
+    
+}, 1000);

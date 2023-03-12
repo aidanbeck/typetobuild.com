@@ -78,6 +78,7 @@ var MOUSE = {
 
         YOU.x = rotated.x;
         YOU.y = rotated.y;
+        
     },
     
     //get the direction the player is facing

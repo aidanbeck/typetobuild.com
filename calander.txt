@@ -1,13 +1,13 @@
 What needs to get done before the alpha launches?
 There are 40 days remaining
 There are 37 days remaining
-There are 26 days remaining, 15 features to add
+There are 26 days remaining, 12 features to add
 
 ✅Node.JS packet system
 
 Chunking data system
 -when a tile is placed, it should be designated to a chunk
--client side deal with too many objects
+-client side deal with too many objects*
 
 Better UI and controls
 ✅-scrolling should JUST change zoom
@@ -30,9 +30,9 @@ Information
 
 Anti-Cheat
 ✅-some solution to spam
--server coordinates, they change at a set max rate
--server should only send objects you can see
--you should only be able to place objects in a range of you
+✅-server coordinates, they change at a set max rate
+-server should only send objects you can see*
+-you should only be able to place objects in a range of you*
 
 Deleting tiles
 -When a tile is placed on another tile, the first tile should be deleted

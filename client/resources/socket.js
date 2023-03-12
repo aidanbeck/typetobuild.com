@@ -11,3 +11,8 @@ socket.on('tileDownload', tile => {
   TILES.array[TILES.array.length] = tile;
 
 });
+
+socket.on('rubberBand', coords => {
+  YOU.x = coords.x;
+  YOU.y = coords.y;
+});
