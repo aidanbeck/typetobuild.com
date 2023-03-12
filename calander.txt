@@ -13,10 +13,10 @@ Better UI and controls
 ✅-left click + drag should pan screen
 ✅-functional top row
 ✅-better up & down
+✅-when the window resizes, it shouldn't break
 
 [BUGS]
 -when you click on the ground in your square it should let you
--when the window resizes, it shouldn't break <--
 -left & right should change as you rotate the screen
 -Don't let me click on tiles out of render distance
 

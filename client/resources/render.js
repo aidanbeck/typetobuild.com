@@ -23,6 +23,9 @@ var RENDER = {
     main: function() {
         
         if (RENDER.optimized()) {
+
+            
+            
             
             TILES.sortByDistance(TILES.array);
             
@@ -61,6 +64,9 @@ var RENDER = {
         RENDER.frame++;
         RENDER.lasttilt = RENDER.tilt;
         RENDER.lastrotation = RENDER.rotation;
+
+        worldCanvas.height = window.innerHeight;
+        worldCanvas.width = window.innerWidth;
         
         context.clearRect(0, 0, worldCanvas.width, worldCanvas.height); //clear canvas
     },
