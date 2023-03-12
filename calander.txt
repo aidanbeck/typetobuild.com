@@ -20,8 +20,7 @@ Better UI and controls
 ✅-left & right should change as you rotate the screen *rehash cursor.js
 
 -when you click on the ground in your square it should let you
--the cursor should not move until it has confirmed the tile placement *rehash cursor.js
--there should be a way to have the cursor move in a specified direction after placing *future update?
+-the cursor should not move until it has confirmed the tile placement
 
 Information
 -notify the user that mobile support is planned
@@ -56,3 +55,4 @@ See Player Cursors
 Cursor colors
 Cursor nametags
 Blinking cursors?
+-there should be a way to have the cursor move in a specified direction after placing

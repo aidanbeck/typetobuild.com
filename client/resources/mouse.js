@@ -36,7 +36,7 @@ var MOUSE = {
     
     selectRotation: RENDER.rotation, //the camera rotation, but culled to under 360 and over 0 by this function
     facing: "+y",
-    altFacing: 0,
+    altFacing: 0, //what is altfacing??
     mode: "horizontal",
     
     main: function() {

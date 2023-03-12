@@ -10,7 +10,7 @@ var CURSOR = {
         facing: "+y"
     },
     
-    withinRadius: [], //what is withinRadius?
+    tilesWithinRadius: [], //what is withinRadius?
     
     radiusFaces: [], //what is radiusFaces?
     radiusTiles: [], //what is radiusTiles? how is it different than withinRadius?
@@ -30,8 +30,13 @@ var CURSOR = {
     ],
     
     main () {
+
         if (MOUSE.hasMoved) {
-            CURSOR.detectRadius(MOUSE.position);
+
+            CURSOR.tilesWithinRadius = CURSOR.getTilesWithinMouseRadius(MOUSE.position);
+
+            CURSOR.getTilesFaces(MOUSE.position,CURSOR.tilesWithinRadius);
+
             CURSOR.plane.facing = MOUSE.facing;
             MOUSE.hasMoved = false;
         }
@@ -58,27 +63,30 @@ var CURSOR = {
        if (CURSOR.select.z < 0) {
            CURSOR.select.z = 0;
        }
-//        if (CURSOR.select.z > 30) {
-//            CURSOR.select.z = 30;
-//        }
-//        if (CURSOR.select.x < -15) {
-//            CURSOR.select.x = -15;
-//        }
-//        if (CURSOR.select.x > 15) {
-//            CURSOR.select.x = 15;
-//        }
-//        if (CURSOR.select.y < -15) {
-//            CURSOR.select.y = -15;
-//        }
-//        if (CURSOR.select.y > 15) {
-//            CURSOR.select.y = 15;
-//        }
+
+       //the reason I am commenting this out is because the cursor being outside the box can be a handy visual indicator of movement if the space is empty
+
+    //    if (CURSOR.select.z > 30) {
+    //        CURSOR.select.z = 30;
+    //    }
+    //    if (CURSOR.select.x < -15) {
+    //        CURSOR.select.x = -15;
+    //    }
+    //    if (CURSOR.select.x > 15) {
+    //        CURSOR.select.x = 15;
+    //    }
+    //    if (CURSOR.select.y < -15) {
+    //        CURSOR.select.y = -15;
+    //    }
+    //    if (CURSOR.select.y > 15) {
+    //        CURSOR.select.y = 15;
+    //    }
         
     },
     
     moveSelect: function (x,y) {
         var offset = [0,0,0];
-        var xAxis = {num:0,posneg:1};
+        var xAxis = {num:0,posneg:1}; //i hate posneg as a variable name, but I don't feel like dealing with this rn
         var yAxis = {num:0,posneg:1};
 
         if (CURSOR.plane.mode == "vertical") {
@@ -144,54 +152,47 @@ var CURSOR = {
         CURSOR.correctSelect();
     },
     
-    detectRadius: function (click) {
+    getTilesWithinMouseRadius: function (click) {
         // click will be {x:_,y:_}
         
         var radius = RENDER.fontPx * 1.5; // explain
         
-        CURSOR.withinRadius = []; // list of tiles within radius of mouse
-        CURSOR.radiusFaces = [];
-        CURSOR.radiusTiles = [];
+        let tilesWithinRadius = [];
         
         //detect radius
         for (i = TILES.array.length-1; i >= 0; i--) {
             
             var tile = TILES.array[i];
-            var tilePos = RENDER.screenPos(tile.x+0.5,tile.y+0.5,tile.z+0.5);
+            var tilePos = RENDER.screenPos(tile.x+0.5,tile.y+0.5,tile.z+0.5); //are tiles stored somewhere already as objects with their screenpos? can their screenpos be added to their object to optomize this? could it be chunked instead of sorting through everything?
             
             var point = {
                 x: tilePos.x,
-                y: tilePos.y + 8
+                y: tilePos.y + 8 //why plus 8?
             };
 
-            const insideRenderDistance = Math.abs(tile.x-YOU.x) < 60 && Math.abs(tile.y-YOU.y) < 60;
-            const insideRadius = RENDER.distance(click, point) < radius;
+            const isInsideRenderDistance = Math.abs(tile.x-YOU.x) < 60 && Math.abs(tile.y-YOU.y) < 60; //60 is render distance
+            const isInsideRadius = RENDER.distance(click, point) < radius;
             
-            if (insideRenderDistance && insideRadius) {
+            if (isInsideRenderDistance && isInsideRadius) {
                 
-                CURSOR.withinRadius[CURSOR.withinRadius.length] = tile;
+                tilesWithinRadius[tilesWithinRadius.length] = tile;
             }
         }
-        
-        
-        //-----------------------
-        
-        
 
+        return tilesWithinRadius;
         
+    },
         
-        //get faces
-        for (i = 0; i < CURSOR.withinRadius.length; i++) { //sort through tiles in radius
+    getTilesFaces: function (click, tiles) {
+
+        CURSOR.radiusFaces = [];
+        CURSOR.radiusTiles = [];
+        
+        for (i = 0; i < tiles.length; i++) { //sort through tiles
             
-            for (j = 5; j >= 0; j--) {
+            for (j = 5; j >= 0; j--) { //sort through faces?
                 
-                //f0 top
-                //f1 bottom (skip)
-                //f2 south
-                //f3 north
-                //f4 west
-                //f5 east
-                
+                //this code somehow figures out the priority for which face of a tile should be shown if multiple overlap. IDK how it works at all.
                 if (j == 5 && (MOUSE.altFacing == 2 || MOUSE.altFacing == 3)) {
                     j--;
                 }
@@ -208,7 +209,15 @@ var CURSOR = {
                     j--;
                 }
                 
-                var hover = CURSOR.withinRadius[i];
+                //I left this comment as a guide, I have no idea what it means:
+                //f0 top
+                //f1 bottom (skip)
+                //f2 south
+                //f3 north
+                //f4 west
+                //f5 east
+                
+                var hover = tiles[i];
             
                 var face = RENDER.generateBox(hover.x,hover.y,hover.z,1,1,1).faces[j];
 
@@ -235,6 +244,10 @@ var CURSOR = {
     },
     
     rayCasting: function (point, polygon){ //github.com/isedgar/1f5c5b4cf34a43d4db15f9b4fe58b04f
+
+        //point: {"x":212,"y":31}
+        //polygon: [{"x":1058...,"y":172...,"s":9...},{"x":1101...,"y":172...,"s":1...},{"x":1101...,"y":215...,"s":10...},{"x":1058...,"y":215...,"s":9...},{"x":1...,"y":172...,"s":9...}]
+
         var n=polygon.length,
             is_in=false,
             x=point.x,
