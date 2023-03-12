@@ -16,7 +16,7 @@ Better UI and controls
 
 [BUGS]
 -when you click on the ground in your square it should let you
--when the window resizes, it shouldn't break
+-when the window resizes, it shouldn't break <--
 -left & right should change as you rotate the screen
 -Don't let me click on tiles out of render distance
 
