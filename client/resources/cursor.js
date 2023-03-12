@@ -5,15 +5,15 @@ var CURSOR = {
     
     select: {x:0, y:0, z:0, color: "rgb(232,236,251)"},
 
-    plane: {
-        mode: "horizontal",
+    plane: { //what is plane?
+        mode: "horizontal", //can these be made more intuitive?
         facing: "+y"
     },
     
-    withinRadius: [],
+    withinRadius: [], //what is withinRadius?
     
-    radiusFaces: [],
-    radiusTiles: [],
+    radiusFaces: [], //what is radiusFaces?
+    radiusTiles: [], //what is radiusTiles? how is it different than withinRadius?
     
     //should this eventually be in a different file?
     colors: [ //https://waterdata.usgs.gov/blog/tolcolors/ 
@@ -32,6 +32,7 @@ var CURSOR = {
     main () {
         if (MOUSE.hasMoved) {
             CURSOR.detectRadius(MOUSE.position);
+            CURSOR.plane.facing = MOUSE.facing;
             MOUSE.hasMoved = false;
         }
         
@@ -41,13 +42,13 @@ var CURSOR = {
         
         if (tile !== undefined) {
             CURSOR.select.x = tile.x;
-        CURSOR.select.y = tile.y;
-        CURSOR.select.z = tile.z;
+            CURSOR.select.y = tile.y;
+            CURSOR.select.z = tile.z;
 
-        CURSOR.plane.mode = MOUSE.mode;
-        CURSOR.plane.facing = MOUSE.facing;
-        
-        CURSOR.correctSelect();
+            CURSOR.plane.mode = MOUSE.mode;
+            CURSOR.plane.facing = MOUSE.facing;
+            
+            CURSOR.correctSelect();
         }
         
     },
