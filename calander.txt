@@ -15,14 +15,14 @@ Better UI and controls
 ✅-better up & down
 ✅-when the window resizes, it shouldn't break
 ✅-Don't let me click on tiles out of render distance
+✅-visual indicator for vertical & horizontal typing
 
 [BUGS]
 -when you click on the ground in your square it should let you
--left & right should change as you rotate the screen
+-left & right should change as you rotate the screen *rehash cursor.js
 
 [NEEDED FEATURES]
--visual indicator for vertical & horizontal typing
--the cursor should not move until it has confirmed the tile placement
+-the cursor should not move until it has confirmed the tile placement *rehash cursor.js
 -there should be a way to have the cursor move in a specified direction after placing *future update?
 
 Information
