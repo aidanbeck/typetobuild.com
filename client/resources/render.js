@@ -97,6 +97,11 @@ var RENDER = {
         
         x -= YOU.x;
         y -= YOU.y;
+
+        //change tile dimensions
+        x *= 0.6; //12/8 looks good, 1.5 feels good
+        y *= 0.6; //12/8
+        z *= 0.7; //12/10
         
         var trueCenter = 0.5; //0.5 to truly center everything
         
@@ -110,9 +115,13 @@ var RENDER = {
         
         
         var distanceFromCenter = RENDER.distance({x:0,y:0},{x:x,y:y});
+
+        //changes the 3d aspect ratio of all tiles, different from z? it does weird squishing, maybe I should just remove
+        const tileHeight = 1; //1.5
+        const tileWidth = 1; //1.5
         
-        var screenX = halfX + (rotatedX * RENDER.fontPx/1.5);
-        var screenY = halfY + (rotatedY / (RENDER.renderTilt) - z-trueCenter) * RENDER.fontPx/1.5;
+        var screenX = halfX + (rotatedX * RENDER.fontPx/tileHeight);
+        var screenY = halfY + (rotatedY / (RENDER.renderTilt) - z-trueCenter) * RENDER.fontPx/(tileWidth);
         
         
         //this code can give a curvature effect, I commented it out. the earth is flat B)

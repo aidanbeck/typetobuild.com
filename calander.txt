@@ -1,7 +1,7 @@
 What needs to get done before the alpha launches?
 There are 40 days remaining
 There are 37 days remaining
-There are 26 days remaining, 12 features to add
+There are 26 days remaining, 11 features to add
 
 ✅Node.JS packet system
 
