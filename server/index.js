@@ -59,7 +59,7 @@ io.on('connection', (socket) => { //listen to connection
 
         socket.data.tilesPlacedRecently += 1;
         
-        var isSpamming = (socket.data.tilesPlacedRecently > 31);
+        var isSpamming = (socket.data.tilesPlacedRecently > 32);
 
         //socket.emit("tileUpload", {char:char,color:color,x:x,y:y,z:z});
         var charIsValid = (typeof tile.char === 'string' && tile.char.length === 1);
@@ -67,7 +67,7 @@ io.on('connection', (socket) => { //listen to connection
         var yIsValid = (typeof tile.y === 'number'); //todo: check if in bounds
         var zIsValid = (typeof tile.z === 'number'); //todo: check if in bounds
 
-
+        
         if (charIsValid && xIsValid && yIsValid && zIsValid && !isSpamming) {
             
             let sanitizedTile = {};

@@ -239,7 +239,11 @@ var CURSOR = {
             }
             
         }
-        
+
+        if (CURSOR.radiusTiles.length == 0) {
+            //create one at intersection? or should this happen in render?
+        }
+
         TILES.sortByDistance(CURSOR.radiusTiles); //does this need to be done? if they're already being sorted by distance? A: yes, perhaps because of decimal offset
     },
     

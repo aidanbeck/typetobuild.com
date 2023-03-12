@@ -18,9 +18,10 @@ Better UI and controls
 ✅-Don't let me click on tiles out of render distance
 ✅-visual indicator for vertical & horizontal typing
 ✅-left & right should change as you rotate the screen *rehash cursor.js
+✅-the cursor should not move until it has confirmed the tile placement
 
 -when you click on the ground in your square it should let you
--the cursor should not move until it has confirmed the tile placement
+
 
 Information
 -notify the user that mobile support is planned
