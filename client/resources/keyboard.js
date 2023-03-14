@@ -12,7 +12,7 @@ var KEYBOARD = {
         RENDER.update();
         
         event.preventDefault(); //colors can use f5's and stuff now!
-        var key = event.key;
+        let key = event.key;
         
         //if delete
         

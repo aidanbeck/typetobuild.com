@@ -30,7 +30,7 @@ const worldTiles = JSON.parse(database).world; //eventually read worldChunks fro
 //CHUNKS
 worldChunks = {
     '0,0': [
-        {char: '▋', color: 'rgb(100, 0, 100)', x: 0, y: 0, z: 0},
+        {char: '▋', color: 'rgb(100, 0, 100)', x: 0, y: 0, z:0},
         {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 0},
         {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 1},
         {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 2},

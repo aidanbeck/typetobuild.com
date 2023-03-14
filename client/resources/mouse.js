@@ -201,7 +201,7 @@ var MOUSE = {
 
         RENDER.update();
 
-        var mwheel = 0;
+        let mwheel = 0;
 
         if (event.deltaY < 0) {
             //The wheel was moved up

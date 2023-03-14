@@ -15,9 +15,9 @@ var RENDER = {
     //optimization
     override: true,
     essentialFrame: true,
-    frame: 0,
-    lasttilt: 1,
-    lastrotation: 0,
+    frameCounter: 0,
+    lastTilt: 1,
+    lastRotation: 0,
     
     //main
     main: function() {
@@ -59,9 +59,9 @@ var RENDER = {
     
     //clears canvas and tracks changes for performance
     setupFrame: function () {
-        RENDER.frame++;
-        RENDER.lasttilt = RENDER.tilt;
-        RENDER.lastrotation = RENDER.rotation;
+        RENDER.frameCounter++;
+        RENDER.lastTilt = RENDER.tilt;
+        RENDER.lastRotation = RENDER.rotation;
 
         worldCanvas.height = window.innerHeight;
         worldCanvas.width = window.innerWidth;
@@ -71,9 +71,9 @@ var RENDER = {
     
     //this function makes tilting smooth, may not be optimized.
     tiltPerspective: function () {
-        var newTilt = 1;
-        var tiltAccelerate = 1;
-        for (i = 1; i < RENDER.tilt; i++) {
+        let newTilt = 1;
+        let tiltAccelerate = 1;
+        for (let i = 1; i < RENDER.tilt; i++) {
             newTilt += Math.pow(newTilt,tiltAccelerate)/100; //increase newTilt by itself to the power of tiltAccelerate, then divided by 100
             tiltAccelerate += 0.01;
         }
@@ -83,13 +83,13 @@ var RENDER = {
     //rotates a point around an origin with an angle
     rotate: function (originX, originY, x, y, angle) {
         
-        var radians = (Math.PI / 180) * angle,
+        const radians = (Math.PI / 180) * angle,
         cos = Math.cos(radians),
         sin = Math.sin(radians),
-        newX = (cos * (x - originX)) + (sin * (y - originY)) + originX,
-        newY = (cos * (y - originY)) - (sin * (x - originX)) + originY;
+        rotatedX = (cos * (x - originX)) + (sin * (y - originY)) + originX,
+        rotatedY = (cos * (y - originY)) - (sin * (x - originX)) + originY;
 
-        return {x:newX, y:newY};
+        return {x:rotatedX, y:rotatedY};
     
     },
     
@@ -104,25 +104,25 @@ var RENDER = {
         y *= 0.6; //12/8
         z *= 0.7; //12/10
         
-        var trueCenter = 0.5; //0.5 to truly center everything
+        const trueCenter = 0.5; //0.5 to truly center everything. update wtf does this mean?
         
-        var rotated = RENDER.rotate(0,0,x-trueCenter,y-trueCenter,RENDER.rotation);
+        const rotated = RENDER.rotate(0,0,x-trueCenter,y-trueCenter,RENDER.rotation);
         
-        var rotatedX = rotated.x;
-        var rotatedY = -rotated.y;
+        const rotatedX = rotated.x;
+        const rotatedY = -rotated.y;
 
-        var halfX = worldCanvas.width / 2; //origin of the world
-        var halfY = worldCanvas.height / 1.5; //1.5 makes it render a bit further down
+        const halfX = worldCanvas.width / 2; //origin of the world
+        const halfY = worldCanvas.height / 1.5; //1.5 makes it render a bit further down
         
         
-        var distanceFromCenter = RENDER.distance({x:0,y:0},{x:x,y:y});
+        const distanceFromCenter = RENDER.distance({x:0,y:0},{x:x,y:y});
 
         //changes the 3d aspect ratio of all tiles, different from z? it does weird squishing, maybe I should just remove
         const tileHeight = 1; //1.5
         const tileWidth = 1; //1.5
         
-        var screenX = halfX + (rotatedX * RENDER.fontPx/tileHeight);
-        var screenY = halfY + (rotatedY / (RENDER.renderTilt) - z-trueCenter) * RENDER.fontPx/(tileWidth);
+        const screenX = halfX + (rotatedX * RENDER.fontPx/tileHeight);
+        const screenY = halfY + (rotatedY / (RENDER.renderTilt) - z-trueCenter) * RENDER.fontPx/(tileWidth);
         
         
         //this code can give a curvature effect, I commented it out. the earth is flat B)
@@ -135,33 +135,31 @@ var RENDER = {
     //gets distance between 2 spoints
     distance: function (point1, point2) {
 
-      var distanceX = point1.x - point2.x;
-      var distanceY = point1.y - point2.y;
+      const distanceX = point1.x - point2.x;
+      const distanceY = point1.y - point2.y;
 
       return Math.sqrt(distanceX * distanceX + distanceY * distanceY);
         
     },
 
     //render a single character
-    character: function (tile,i) {
+    character: function (tile) {
         
-        var newXY = RENDER.screenPos(tile.x+0.5,tile.y+0.5,tile.z);
+        let canvasCoordinate = RENDER.screenPos(tile.x+0.5,tile.y+0.5,tile.z);
         
-        var half = context.measureText(tile.char).width / 2;
-        newXY.x -= half;
+        const half = context.measureText(tile.char).width / 2;
+        canvasCoordinate.x -= half;
         
-        context.fillStyle = tile.color; //"black";
+        context.fillStyle = tile.color;
         
-        context.font = RENDER.fontPx + "px Courier";
-        
-        var newChar = tile.char;
+        context.font = RENDER.fontPx + "px Courier"; //can this be cut for optimization?
         
         if (Math.abs(tile.x-YOU.x) < 60 && Math.abs(tile.y-YOU.y) < 60) { //if within render distance
 
-            context.fillText( //draw
-            newChar, //character
-            newXY.x, //x canvas coordinate !!!should describe fields better
-            newXY.y //y canvas coordinate
+            context.fillText(
+                tile.char,
+                canvasCoordinate.x,
+                canvasCoordinate.y
             );
 
         }
@@ -180,10 +178,11 @@ var RENDER = {
     //all objects
     objects: function (array) {
         
-        for (i = 0; i < array.length; i++) { //sort through the objects
-            var trueTile = array[i]; //define tile
+        for (let i = 0; i < array.length; i++) { //sort through the objects
+            
+            const trueTile = array[i]; //define tile
 
-            var tile = {
+            const tile = {
                 x: YOU.x + trueTile.x,
                 y: YOU.y + trueTile.y,
                 z: YOU.z + trueTile.z,
@@ -209,9 +208,9 @@ var RENDER = {
         
         context.beginPath();
   
-        for (var i = 0; i < vertices.length; i++) {
-            var start = vertices[i];
-            var end = vertices[(i + 1) % vertices.length];
+        for (let i = 0; i < vertices.length; i++) {
+            const start = vertices[i];
+            const end = vertices[(i + 1) % vertices.length];
             context.moveTo(start.x, start.y);
             context.lineTo(end.x, end.y);
           }
@@ -221,7 +220,7 @@ var RENDER = {
     
     generateBox: function (x,y,z,length,width,height) {
         
-        var points = {
+        const points = {
             
             top: {
                 front: {
@@ -247,7 +246,7 @@ var RENDER = {
             
         };
         
-        var faces = [
+        const faces = [
             
             [ points.bottom.front.left, points.bottom.front.right, points.bottom.back.right, points.bottom.back.left, points.bottom.front.left ], //bottom
             [ points.top.front.left, points.top.front.right, points.top.back.right, points.top.back.left, points.top.front.left ], //top
@@ -260,7 +259,7 @@ var RENDER = {
             
         ];
         
-        var box = {
+        const box = {
             points: points,
             faces: faces
         }
@@ -270,10 +269,10 @@ var RENDER = {
     
     box: function (x,y,z,length,width,height) { //should this use screenpos?
         
-        var faces = RENDER.generateBox(x,y,z,length,width,height).faces;
+        const faces = RENDER.generateBox(x,y,z,length,width,height).faces;
         
-        for (a = 0; a < faces.length; a++) {
-            for (j = 0; j < faces[a].length; j++) {
+        for (let a = 0; a < faces.length; a++) {
+            for (let j = 0; j < faces[a].length; j++) {
                 faces[a][j] = RENDER.screenPos(
                     faces[a][j].x,
                     faces[a][j].y,

@@ -4,7 +4,7 @@
 // also runs server raindrop code
 
 //CANVAS SETUP (should all of this be moved to render.js?)
-var worldCanvas = document.getElementById("worldCanvas");
+const worldCanvas = document.getElementById("worldCanvas");
 worldCanvas.height = window.innerHeight;
 worldCanvas.width = window.innerWidth; //window.innerHeight / 3 * 4; //4:3
 worldCanvas.style.backgroundColor = "#f8f9fa";
@@ -12,7 +12,7 @@ worldCanvas.addEventListener("contextmenu", function(event) { event.preventDefau
 
 document.body.style.cursor = "&";
 
-var context = worldCanvas.getContext("2d");
+const context = worldCanvas.getContext("2d");
 context.lineWidth = 1;
 
 //run once

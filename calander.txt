@@ -2,6 +2,7 @@ What needs to get done before the alpha launches?
 There are 40 days remaining
 There are 37 days remaining
 There are 26 days remaining, 11 features to add
+There are 24 days remaining, 17 features to add 💀
 
 ✅Node.JS packet system
 
@@ -60,12 +61,23 @@ Advertise at college? on the story & stuff
 ---BONUS FEATURES---
 
 See yourself & other players
+See Player Cursors
 
 Dark Mode
 Colors
-
-See Player Cursors
 Cursor colors
-Cursor nametags
-Blinking cursors?
--there should be a way to have the cursor move in a specified direction after placing
+
+3d lines instead of / < - | _ : ctx.lineCap = 'round';
+
+flying with middle click? maybe in survival it's looking up and down
+
+world generation?: grass, trees, rare zombie
+
+-SURVIVAL-
+world generation
+stamina bar
+energy & food
+
+-Code Maintence-
+learn proper 
+change some lets to const

@@ -85,9 +85,9 @@ var CURSOR = {
     },
     
     moveSelect: function (x,y) {
-        var offset = [0,0,0];
-        var xAxis = {num:0,posneg:1}; //i hate posneg as a variable name, but I don't feel like dealing with this rn
-        var yAxis = {num:0,posneg:1};
+        let offset = [0,0,0];
+        let xAxis = {num:0,posneg:1}; //i hate posneg as a variable name, but I don't feel like dealing with this rn
+        let yAxis = {num:0,posneg:1};
 
         if (CURSOR.plane.mode == "vertical") {
             if (CURSOR.plane.facing == "+y") {
@@ -155,17 +155,17 @@ var CURSOR = {
     getTilesWithinMouseRadius: function (click) {
         // click will be {x:_,y:_}
         
-        var radius = RENDER.fontPx * 1.5; // explain
+        const radius = RENDER.fontPx * 1.5; // explain
         
         let tilesWithinRadius = [];
         
         //detect radius
         for (i = TILES.array.length-1; i >= 0; i--) {
             
-            var tile = TILES.array[i];
-            var tilePos = RENDER.screenPos(tile.x+0.5,tile.y+0.5,tile.z+0.5); //are tiles stored somewhere already as objects with their screenpos? can their screenpos be added to their object to optomize this? could it be chunked instead of sorting through everything?
+            const tile = TILES.array[i];
+            let tilePos = RENDER.screenPos(tile.x+0.5,tile.y+0.5,tile.z+0.5); //are tiles stored somewhere already as objects with their screenpos? can their screenpos be added to their object to optomize this? could it be chunked instead of sorting through everything?
             
-            var point = {
+            let point = {
                 x: tilePos.x,
                 y: tilePos.y + 8 //why plus 8?
             };
@@ -217,16 +217,16 @@ var CURSOR = {
                 //f4 west
                 //f5 east
                 
-                var hover = tiles[i];
+                let hover = tiles[i];
             
-                var face = RENDER.generateBox(hover.x,hover.y,hover.z,1,1,1).faces[j];
+                let face = RENDER.generateBox(hover.x,hover.y,hover.z,1,1,1).faces[j];
 
                 for (a = 0; a < face.length; a++) {
                     face[a] = RENDER.screenPos(face[a].x,face[a].y,face[a].z);
                 }
 
                 //detect if in face
-                var inside = CURSOR.rayCasting(click, face);
+                let inside = CURSOR.rayCasting(click, face);
 
                 //push face
                 if (inside) {
@@ -252,13 +252,13 @@ var CURSOR = {
         //point: {"x":212,"y":31}
         //polygon: [{"x":1058...,"y":172...,"s":9...},{"x":1101...,"y":172...,"s":1...},{"x":1101...,"y":215...,"s":10...},{"x":1058...,"y":215...,"s":9...},{"x":1...,"y":172...,"s":9...}]
 
-        var n=polygon.length,
+        let n=polygon.length,
             is_in=false,
             x=point.x,
             y=point.y,
             x1,x2,y1,y2;
 
-        for(var i=0; i < n-1; ++i){
+        for(let i=0; i < n-1; ++i){
             x1=polygon[i].x;
             x2=polygon[i+1].x;
             y1=polygon[i].y;

@@ -176,7 +176,7 @@ var DEBUG = {
             context.fillText(".curve: " + RENDER.curve,200*1,20*7);
             context.fillText(".override: " + RENDER.override,200*1,20*8);
             context.fillText(".essentialFrame: " + RENDER.essentialFrame,200*1,20*9);
-            context.fillText(".frame: " + RENDER.frame,200*1,20*10);
+            context.fillText(".frameCounter: " + RENDER.frameCounter,200*1,20*10);
             context.fillText(".lasttilt: " + RENDER.lasttilt,200*1,20*11);
             context.fillText(".lastrotation: " + RENDER.lastrotation,200*1,20*12);
             
@@ -212,7 +212,7 @@ var DEBUG = {
             context.fillText(".z: " + YOU.z,200*6,20*4);
             
             context.fillText("TILES",200*0,300*1);
-            var tilestring = JSON.stringify(TILES.array);
+            let tilestring = JSON.stringify(TILES.array);
             context.fillText(".array: " + JSON.stringify(TILES.array).substring(0, 100),200*0,20+300*1);
             context.fillText(JSON.stringify(TILES.array).substring(JSON.stringify(TILES.array).length-100, JSON.stringify(TILES.array).length),200*0,40+300*1);
             
@@ -233,17 +233,17 @@ var DEBUG = {
 //create circle
 
 //function createCirclePoints(radius, origin) {
-//    for (var angle = 0; angle < 360; angle++) {
-//        var x = origin.x + radius * Math.cos(angle * Math.PI / 180);
-//        var y = origin.y + radius * Math.sin(angle * Math.PI / 180);
+//    for (let angle = 0; angle < 360; angle++) {
+//        let x = origin.x + radius * Math.cos(angle * Math.PI / 180);
+//        let y = origin.y + radius * Math.sin(angle * Math.PI / 180);
 //        x = Math.floor(x);
 //        y = Math.floor(y);
-//        var z = 0;
+//        let z = 0;
 //        TILES.array[TILES.array.length] = {"char":"&","color":"rgb(232,236,251)","x":z-x,"y":y,"z":x}
 //    }
 //}
 //
 //
-//var origin = {x: 0, y: 0};
-//var radius = 64;
+//let origin = {x: 0, y: 0};
+//let radius = 64;
 //createCirclePoints(radius, origin);

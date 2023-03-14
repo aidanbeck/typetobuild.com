@@ -14,7 +14,7 @@ var TILES = {
     doesChunkExist: function (x,y) { //temporarily needed, because if chunk does not exist on user side it needs to be made on user side
 
         
-        var chunkId = x + "," + y;
+        const chunkId = x + "," + y;
 
         if (TILES.chunks[chunkId]) {
             return true;
@@ -43,10 +43,10 @@ var TILES = {
     },
 
     add: function (char) { //create new object
-        var x = CURSOR.select.x// - YOU.x; //eventually this should take an x,y,z as well as a char, not just cursor info
-        var y = CURSOR.select.y// - YOU.y;
-        var z = CURSOR.select.z// - YOU.z;
-        var color = CURSOR.select.color;
+        const x = CURSOR.select.x// - YOU.x; //eventually this should take an x,y,z as well as a char, not just cursor info
+        const y = CURSOR.select.y// - YOU.y;
+        const z = CURSOR.select.z// - YOU.z;
+        const color = CURSOR.select.color;
 
         const chunkX = Math.floor(x / TILES.chunkSize);
         const chunkY = Math.floor(y / TILES.chunkSize);
@@ -60,9 +60,6 @@ var TILES = {
             TILES.doesChunkExist(chunkX,chunkY);
             TILES.chunks[chunkId][TILES.chunks[chunkId].length] = {char:char,color:color,x:x,y:y,z:z};
         }
-
-        
-
 
     },
     
@@ -78,16 +75,16 @@ var TILES = {
     sortByDistance: function(array) {
         
         
-        var rotated = RENDER.rotate(0,0,0,30,-RENDER.rotation+180);
-        var newPoint = {x:0,y:0};
+        const rotated = RENDER.rotate(0,0,0,30,-RENDER.rotation+180);
+        const newPoint = {x:0,y:0};
         newPoint.x = rotated.x;
         newPoint.y = rotated.y
         
-        for (a = 0; a < array.length; a++) {
+        for (let a = 0; a < array.length; a++) {
             array[a].distance = RENDER.distance({x:newPoint.x,y:newPoint.y}, {x:array[a].x,y:array[a].y});
         }
         
-        var newArray = array;
+        let newArray = array;
         
         //Outer pass
         for(let i = 0; i < newArray.length; i++) {
