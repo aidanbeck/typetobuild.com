@@ -1,14 +1,22 @@
 const socket = io('http://localhost:8080'); //create connection. Eventually set this to address
 
-socket.on('worldDownload', worldTiles => {
+socket.on('worldDownload', worldChunks => {
 
-  TILES.array = worldTiles;
+  if (online) {
+    TILES.chunks = worldChunks;
+  }
+  
+
 
 });
 
 socket.on('tileDownload', tile => {
 
-  TILES.array[TILES.array.length] = tile;
+  const chunkX = Math.floor(tile.x / TILES.chunkSize);
+  const chunkY = Math.floor(tile.y / TILES.chunkSize);
+  const chunkId = chunkX + "," + chunkY;
+  TILES.doesChunkExist(chunkX,chunkY);
+  TILES.chunks[chunkId][TILES.chunks[chunkId].length] = tile;
 
 });
 

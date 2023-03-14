@@ -17,6 +17,8 @@ context.lineWidth = 1;
 
 //run once
 EVENT.main();
+//temporary
+var online = true;
 
 //INTERVAL (50 milliseconds)
 setInterval(function() {

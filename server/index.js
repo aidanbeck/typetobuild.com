@@ -25,13 +25,65 @@ const fs = require('fs');
 
 // Read the data from the file
 const database = fs.readFileSync('db.json');
-const worldTiles = JSON.parse(database).world;
+const worldTiles = JSON.parse(database).world; //eventually read worldChunks from file
+
+//CHUNKS
+worldChunks = {
+    '0,0': [
+        {char: '', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 0},
+        {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 0},
+        {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 1},
+        {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 2},
+        {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 3},
+        {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 4},
+        {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 5},
+        {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 6},
+        {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 7},
+        {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 8},
+        {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 9},
+        {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 10},
+        {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 11},
+        {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 12},
+        {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 13},
+        {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 14},
+        {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 15},
+        {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 16},
+        {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 17},
+        {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 18},
+        {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 19},
+        {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 20},
+        {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 21},
+        {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 22},
+        {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 23},
+        {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 24},
+        {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 25},
+        {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 26},
+        {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 27},
+        {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 28},
+        {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 29},
+        {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 30},
+        {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 31},
+        {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 32}
+    ]
+},
+
+chunkSize = 8;
+
+function doesChunkExist(x,y) {
+
+    if (worldChunks[x + "," + y]) {
+        return true;
+      } else {
+        worldChunks[x + "," + y] = [];
+      }
+
+}
 
 // Parse the JSON data into a JavaScript object
 setInterval(() => {
 
     // Convert the object to a JSON string
-    const jsonData = JSON.stringify({ world: worldTiles });
+    const jsonData = JSON.stringify({ world: worldChunks });
 
     // Write the JSON string to data.json
     fs.writeFileSync('db.json', jsonData);
@@ -42,7 +94,7 @@ setInterval(() => {
 io.on('connection', (socket) => { //listen to connection
 
     console.log(socket.id + ' connected');
-    socket.emit('worldDownload', worldTiles);
+    socket.emit('worldDownload', worldChunks);
 
     //eventually should this be in a player object? should it be tied to an account, and the token is given to the client as a cookie?
     socket.data.tilesPlacedRecently = 0;
@@ -99,8 +151,17 @@ io.on('connection', (socket) => { //listen to connection
             sanitizedTile.z = tile.z;
             sanitizedTile.color = {red:0,blue:0,green:0}; //temporarily black only
 
-            worldTiles[worldTiles.length] = sanitizedTile;
-            io.emit('tileDownload', sanitizedTile);
+
+            const chunkX = Math.floor(tile.x / chunkSize);
+            const chunkY = Math.floor(tile.y / chunkSize);
+            const chunkId = chunkX + "," + chunkY;
+
+            doesChunkExist(chunkX,chunkY);
+            worldChunks[chunkId][worldChunks[chunkId].length] = sanitizedTile;
+
+            io.emit('tileDownload', sanitizedTile); //eventually just send to people who are loading that chunk
+
+            
 
         }
     

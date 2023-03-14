@@ -30,7 +30,7 @@ var RENDER = {
             RENDER.setFont();
             RENDER.setupFrame();
             RENDER.tiltPerspective();
-            RENDER.objects();
+            RENDER.chunks();
             RENDER.selected();
             RENDER.UI();
             DEBUG.drawScreen();
@@ -169,11 +169,19 @@ var RENDER = {
     
     },
     
+    chunks: function() {
+        for (let i in TILES.chunks) {
+
+            RENDER.objects(TILES.chunks[i]);
+
+        }
+    },
+
     //all objects
-    objects: function () {
+    objects: function (array) {
         
-        for (i = 0; i < TILES.array.length; i++) { //sort through the objects
-            var trueTile = TILES.array[i]; //define tile
+        for (i = 0; i < array.length; i++) { //sort through the objects
+            var trueTile = array[i]; //define tile
 
             var tile = {
                 x: YOU.x + trueTile.x,
