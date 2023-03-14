@@ -24,7 +24,8 @@ var RENDER = {
         
         if (RENDER.optimized()) {
 
-            TILES.sortByDistance(TILES.array);
+            //commented out because this is SUPER bad performance
+            //TILES.sortByDistance(TILES.array);
             
             RENDER.setFont();
             RENDER.setupFrame();

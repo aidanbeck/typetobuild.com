@@ -22,6 +22,7 @@ Better UI and controls
 ✅-fix squiggly tiles
 
 -when you click on the ground in your square it should let you
+-fix selecting tiles
 
 Information
 -notify the user that mobile support is planned
