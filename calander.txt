@@ -6,8 +6,16 @@ There are 26 days remaining, 11 features to add
 ✅Node.JS packet system
 
 Chunking data system
--when a tile is placed, it should be designated to a chunk
--client side deal with too many objects*
+✅-when a tile is placed, it should be designated to a chunk
+
+-have a client keep track of chunks it should be loading & request chunks, that are then checked and granted. 
+-send tile updates to clients loading the chunk that it's in, no others. Each chunk should keep track of the players loading it?
+-have the server read from db on startup
+-have the server make a backup every day and week saved to a backups folder
+-when you click on the ground in your square it should let you
+-have each chunk contain it's own matrix. 2d matrix of 1d matrix? might make sense for optimized rendering
+-fix selecting tiles
+
 
 Better UI and controls
 ✅-scrolling should JUST change zoom
@@ -21,9 +29,8 @@ Better UI and controls
 ✅-the cursor should not move until it has confirmed the tile placement
 ✅-fix squiggly tiles
 
--when you click on the ground in your square it should let you
--fix selecting tiles
 -tile 0 is offset for some strange reason
+-copy and paste characters
 
 Information
 -notify the user that mobile support is planned
@@ -51,6 +58,9 @@ Make a Trailer?
 Advertise at college? on the story & stuff
 
 ---BONUS FEATURES---
+
+See yourself & other players
+
 Dark Mode
 Colors
 
