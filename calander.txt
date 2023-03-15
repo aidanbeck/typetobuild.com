@@ -79,5 +79,10 @@ stamina bar
 energy & food
 
 -Code Maintence-
-learn proper 
-change some lets to const
+learn proper comment standards
+break up main functions?
+use requestAnimationFrame
+^maybe even use an svg instead of js canvas?
+use for...of (?) for iterating over arrays
+"Avoid unnecessary calculations and lookups in loops by storing frequently used values in variables."
+error handling code

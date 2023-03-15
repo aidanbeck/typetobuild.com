@@ -10,10 +10,9 @@ var RENDER = {
     rotation: 0,
     tilt: 1,
     renderTilt: 1,
-    curve: 2,
     
     //optimization
-    override: true,
+    override: false,
     essentialFrame: true,
     frameCounter: 0,
     lastTilt: 1,
@@ -36,6 +35,8 @@ var RENDER = {
             DEBUG.drawScreen();
             
         }
+
+        //requestAnimationFrame(RENDER.main);
         
     },
     
@@ -53,7 +54,7 @@ var RENDER = {
     
     //matches font with tile resolution
     setFont: function () {
-        fontPx = worldCanvas.height / RENDER.tileRes;
+        RENDER.fontPx = worldCanvas.height / RENDER.tileRes;
         context.font = RENDER.fontPx + "px Courier New";
     },
     

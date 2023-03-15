@@ -18,6 +18,8 @@ socket.on('tileDownload', tile => {
   TILES.doesChunkExist(chunkX,chunkY);
   TILES.chunks[chunkId][TILES.chunks[chunkId].length] = tile;
 
+  RENDER.update();
+
 });
 
 socket.on('rubberBand', coords => {
