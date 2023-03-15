@@ -26,10 +26,11 @@ MATRIX SYSTEM
 -find an optimized ordering tiles method
 -fix selecting tiles
 -
--When a tile is placed on another tile, the first tile should be deleted*
--copy and cut*
--backspace, space, tab, & delete should delete tiles.*
--Backspace should move the cursor backwards*
+✅-When a tile is placed on another tile, the first tile should be deleted*
+✅-copy
+✅-cut
+✅-backspace, space, & delete should delete tiles.*
+✅-Backspace should move the cursor backwards*
 
 DATABASE
 -have the server read from db on startup
@@ -74,6 +75,7 @@ See Player Cursors
 Dark Mode
 Colors
 Cursor colors
+copy null errors
 #feedback
 
 [June] 1.2 The Survival Update

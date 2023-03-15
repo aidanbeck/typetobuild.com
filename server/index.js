@@ -96,6 +96,26 @@ function addTile(tile) {
 
 }
 
+function removeTile(tile) {
+
+    const chunkX = Math.floor(tile.x / chunkSize);
+    const chunkY = Math.floor(tile.y / chunkSize);
+    const chunkId = chunkX + "," + chunkY;
+    doesChunkExist(chunkX,chunkY);
+
+    const tileId = tile.x + "," + tile.y + "," + tile.z;
+
+    if (worldChunks[chunkId][tileId]) {
+        delete worldChunks[chunkId][tileId];
+        const data = {
+            chunkId: chunkId,
+            tileId: tileId
+        };
+        io.emit('deletionDownload', data); //eventually just send to people who are loading that chunk
+    }
+
+}
+
 // Parse the JSON data into a JavaScript object
 setInterval(() => {
 
@@ -153,7 +173,7 @@ io.on('connection', (socket) => { //listen to connection
         var isSpamming = (socket.data.tilesPlacedRecently > 32);
 
         //socket.emit("tileUpload", {char:char,color:color,x:x,y:y,z:z});
-        var charIsValid = (typeof tile.char === 'string' && tile.char.length === 1);
+        var charIsValid = (typeof tile.char === 'string' && (tile.char.length === 1 || tile.char == "remove"));
         var xIsValid = (typeof tile.x === 'number'); //todo: check if in bounds
         var yIsValid = (typeof tile.y === 'number'); //todo: check if in bounds
         var zIsValid = (typeof tile.z === 'number'); //todo: check if in bounds
@@ -168,14 +188,14 @@ io.on('connection', (socket) => { //listen to connection
             sanitizedTile.z = tile.z;
             sanitizedTile.color = {red:0,blue:0,green:0}; //temporarily black only
 
-            addTile(sanitizedTile);
-
+            if (sanitizedTile.char == "remove") {
+                removeTile(sanitizedTile);
+            } else {
+                addTile(sanitizedTile);
+            }
             
 
-            
-
-        }
-    
+        }    
     });
 
 });

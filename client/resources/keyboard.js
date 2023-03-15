@@ -18,11 +18,25 @@ var KEYBOARD = {
         let key = event.key;
         
         //if delete
+        if (key == "Delete") {
+            TILES.add("remove");
+            CURSOR.moveSelect(1,0); //move cursor one to the right
+        }
         
         //if backspace
+        else if (key == "Backspace") {
+            TILES.add("remove");
+            CURSOR.moveSelect(-1,0); //move cursor one to the right
+        }
+
+        //space
+        else if (key == " ") {
+            TILES.add("remove");
+            CURSOR.moveSelect(1,0); //move cursor one to the right
+        }
         
         //if functionkey
-        if (key[0] == "F" && key.length > 1) {
+        else if (key[0] == "F" && key.length > 1) {
             KEYBOARD.fnKey(key);
         }
         
@@ -89,11 +103,6 @@ var KEYBOARD = {
         //tab box
         else if (key == "Tab") {
             TILES.add("box");
-            CURSOR.moveSelect(1,0); //move cursor one to the right
-        }
-        
-        //space
-        else if (key == " ") {
             CURSOR.moveSelect(1,0); //move cursor one to the right
         }
 
@@ -198,10 +207,28 @@ var KEYBOARD = {
 
     copy: function (event) {
 
+        const selectedTile = TILES.getTile(CURSOR.select.x,CURSOR.select.y,CURSOR.select.z);
+
+        if (typeof selectedTile.char === undefined) {
+            navigator.clipboard.writeText(" ");
+        } else {
+            navigator.clipboard.writeText(selectedTile.char);
+        }
+        
+
     },
 
     cut: function (event) {
+        const selectedTile = TILES.getTile(CURSOR.select.x,CURSOR.select.y,CURSOR.select.z);
+        
+        if (typeof selectedTile === undefined) {
+            navigator.clipboard.writeText(" ");
+        } else {
+            navigator.clipboard.writeText(selectedTile.char);
+            TILES.add("remove");
+        }
 
+        
     },
 
     paste: function (event) {

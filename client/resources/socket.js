@@ -24,6 +24,14 @@ socket.on('tileDownload', tile => {
 
 });
 
+socket.on('deletionDownload', data => {
+
+  delete TILES.chunks[data.chunkId][data.tileId];
+
+  RENDER.update();
+
+});
+
 socket.on('rubberBand', coords => {
   YOU.x = coords.x;
   YOU.y = coords.y;

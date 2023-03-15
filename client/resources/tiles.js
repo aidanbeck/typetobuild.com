@@ -37,9 +37,19 @@ var TILES = {
             //   }
 
           }
-          
-           
-    
+    },
+
+    getTile(x,y,z) {
+
+        const chunkX = Math.floor(x / TILES.chunkSize);
+        const chunkY = Math.floor(y / TILES.chunkSize);
+        const chunkId = chunkX + "," + chunkY;
+
+        const tileId = x + "," + y + "," + z;
+        const tile = TILES.chunks[chunkId][tileId];
+
+        return tile;
+
     },
 
     add: function (char) { //create new object
@@ -60,6 +70,10 @@ var TILES = {
             TILES.doesChunkExist(chunkX,chunkY);
             TILES.chunks[chunkId][TILES.chunks[chunkId].length] = {char:char,color:color,x:x,y:y,z:z};
         }
+
+    },
+
+    delete: function () {
 
     },
     
