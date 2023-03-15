@@ -32,6 +32,7 @@ var RENDER = {
             RENDER.chunks();
             RENDER.selected();
             RENDER.UI();
+
             DEBUG.drawScreen();
             
         }
@@ -101,7 +102,7 @@ var RENDER = {
         y -= YOU.y;
 
         //change tile dimensions
-        x *= 0.6; //12/8 looks good, 1.5 feels good
+        x *= 0.6; //12/8 looks good, 1.5 feels good, should probably be variable at the top
         y *= 0.6; //12/8
         z *= 0.7; //12/10
         
@@ -112,7 +113,7 @@ var RENDER = {
         const rotatedX = rotated.x;
         const rotatedY = -rotated.y;
 
-        const halfX = worldCanvas.width / 2; //origin of the world
+        const halfX = worldCanvas.width / 2; //set origin of the world, should probably be variable at the top
         const halfY = worldCanvas.height / 1.5; //1.5 makes it render a bit further down
         
         
@@ -144,16 +145,14 @@ var RENDER = {
     },
 
     //render a single character
-    character: function (tile) {
-        
-        let canvasCoordinate = RENDER.screenPos(tile.x+0.5,tile.y+0.5,tile.z);
-        
-        const half = context.measureText(tile.char).width / 2;
-        canvasCoordinate.x -= half;
+    character: function (tile, i) {
         
         context.fillStyle = tile.color;
-        
         context.font = RENDER.fontPx + "px Courier"; //can this be cut for optimization?
+
+        let canvasCoordinate = RENDER.screenPos(tile.x+0.5,tile.y+0.5,tile.z);
+        const half = context.measureText(tile.char).width / 2;
+        canvasCoordinate.x -= half;
         
         if (Math.abs(tile.x-YOU.x) < 60 && Math.abs(tile.y-YOU.y) < 60) { //if within render distance
 
