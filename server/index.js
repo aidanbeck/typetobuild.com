@@ -71,11 +71,28 @@ chunkSize = 8;
 
 function doesChunkExist(x,y) {
 
-    if (worldChunks[x + "," + y]) {
+    const chunkId = x + "," + y;
+
+    if (worldChunks[chunkId]) {
         return true;
       } else {
-        worldChunks[x + "," + y] = [];
+        worldChunks[chunkId] = {}; //create chunk there
       }
+
+}
+
+function addTile(tile) {
+
+    const chunkX = Math.floor(tile.x / chunkSize);
+    const chunkY = Math.floor(tile.y / chunkSize);
+    const chunkId = chunkX + "," + chunkY;
+    doesChunkExist(chunkX,chunkY);
+
+    const tileId = tile.x + "," + tile.y + "," + tile.z;
+
+    worldChunks[chunkId][tileId] = tile;
+
+    io.emit('tileDownload', tile); //eventually just send to people who are loading that chunk
 
 }
 
@@ -151,15 +168,9 @@ io.on('connection', (socket) => { //listen to connection
             sanitizedTile.z = tile.z;
             sanitizedTile.color = {red:0,blue:0,green:0}; //temporarily black only
 
+            addTile(sanitizedTile);
 
-            const chunkX = Math.floor(tile.x / chunkSize);
-            const chunkY = Math.floor(tile.y / chunkSize);
-            const chunkId = chunkX + "," + chunkY;
-
-            doesChunkExist(chunkX,chunkY);
-            worldChunks[chunkId][worldChunks[chunkId].length] = sanitizedTile;
-
-            io.emit('tileDownload', sanitizedTile); //eventually just send to people who are loading that chunk
+            
 
             
 

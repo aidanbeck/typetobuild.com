@@ -176,9 +176,9 @@ var RENDER = {
     },
 
     //all objects
-    objects: function (array) {
+    objects: function (array) { //should it really be "array"?
         
-        for (let i = 0; i < array.length; i++) { //sort through the objects
+        for (let i in array) { //sort through the objects
             
             const trueTile = array[i]; //define tile
 

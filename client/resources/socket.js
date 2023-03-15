@@ -16,7 +16,9 @@ socket.on('tileDownload', tile => {
   const chunkY = Math.floor(tile.y / TILES.chunkSize);
   const chunkId = chunkX + "," + chunkY;
   TILES.doesChunkExist(chunkX,chunkY);
-  TILES.chunks[chunkId][TILES.chunks[chunkId].length] = tile;
+
+  const tileId = tile.x + "," + tile.y + "," + tile.z;
+  TILES.chunks[chunkId][tileId] = tile;
 
   RENDER.update();
 

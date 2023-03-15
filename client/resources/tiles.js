@@ -19,22 +19,22 @@ var TILES = {
         if (TILES.chunks[chunkId]) {
             return true;
           } else {
-            TILES.chunks[chunkId] = [];
+            TILES.chunks[chunkId] = {};
 
-            for (i = 0; i <= 8; i++) {
-                for (j = 0; j <= 8; j++) {
+            // for (i = 0; i <= 8; i++) {
+            //     for (j = 0; j <= 8; j++) {
     
-                    TILES.chunks[chunkId][TILES.chunks[chunkId].length] = {char: ' ', color: 'rgb(0,0,0)', x: (8*x)+i, y: (8*y)+j, z: -1};
-                    let randomNumber = Math.floor(Math.random() * 100);
+            //         TILES.chunks[chunkId][TILES.chunks[chunkId].length] = {char: ' ', color: 'rgb(0,0,0)', x: (8*x)+i, y: (8*y)+j, z: -1};
+            //         let randomNumber = Math.floor(Math.random() * 100);
     
-                    if (randomNumber == 0) {
+            //         if (randomNumber == 0) {
 
-                        TILES.chunks[chunkId][TILES.chunks[chunkId].length] = {char: '⭔', color: 'rgb(0,0,0)', x: (8*x)+i, y: (8*y)+j, z: 1};
-                        TILES.chunks[chunkId][TILES.chunks[chunkId].length] = {char: '☖', color: 'rgb(0,0,0)', x: (8*x)+i, y: (8*y)+j, z: 0};
-                    }
+            //             TILES.chunks[chunkId][TILES.chunks[chunkId].length] = {char: '⭔', color: 'rgb(0,0,0)', x: (8*x)+i, y: (8*y)+j, z: 1};
+            //             TILES.chunks[chunkId][TILES.chunks[chunkId].length] = {char: '☖', color: 'rgb(0,0,0)', x: (8*x)+i, y: (8*y)+j, z: 0};
+            //         }
                     
-                }
-              }
+            //     }
+            //   }
 
           }
           
