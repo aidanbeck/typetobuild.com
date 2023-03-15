@@ -159,25 +159,30 @@ var CURSOR = {
         
         let tilesWithinRadius = [];
         
-        //detect radius
-        for (i = TILES.array.length-1; i >= 0; i--) {
-            
-            const tile = TILES.array[i];
-            let tilePos = RENDER.screenPos(tile.x+0.5,tile.y+0.5,tile.z+0.5); //are tiles stored somewhere already as objects with their screenpos? can their screenpos be added to their object to optomize this? could it be chunked instead of sorting through everything?
-            
-            let point = {
-                x: tilePos.x,
-                y: tilePos.y + 8 //why plus 8?
-            };
-
-            const isInsideRenderDistance = Math.abs(tile.x-YOU.x) < 60 && Math.abs(tile.y-YOU.y) < 60; //60 is render distance
-            const isInsideRadius = RENDER.distance(click, point) < radius;
-            
-            if (isInsideRenderDistance && isInsideRadius) {
+        for (let i in TILES.chunks) {
+            for (let j in TILES.chunks[i]) {
+                const tile = TILES.chunks[i][j];
+                let tilePos = RENDER.screenPos(tile.x+0.5,tile.y+0.5,tile.z+0.5); //are tiles stored somewhere already as objects with their screenpos? can their screenpos be added to their object to optomize this? could it be chunked instead of sorting through everything?
                 
-                tilesWithinRadius[tilesWithinRadius.length] = tile;
+                let point = {
+                    x: tilePos.x,
+                    y: tilePos.y + 8 //why plus 8?
+                };
+
+                const isInsideRenderDistance = Math.abs(tile.x-YOU.x) < 60 && Math.abs(tile.y-YOU.y) < 60; //60 is render distance
+                const isInsideRadius = RENDER.distance(click, point) < radius;
+                
+                if (isInsideRenderDistance && isInsideRadius) {
+                    
+                    tilesWithinRadius[tilesWithinRadius.length] = tile;
+                }
             }
         }
+
+        //detect radius
+        // for (i = TILES.array.length-1; i >= 0; i--) { 
+        //     //what does this do
+        // }
 
         return tilesWithinRadius;
         

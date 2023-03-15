@@ -20,17 +20,19 @@ There are 24 days remaining, 17 features to add 💀
 ✅-paste characters
 ✅-some solution to spam
 ✅-server coordinates, they change at a set max rate
-
-MATRIX SYSTEM
 ✅-have each chunk contain it's own matrix. 2d matrix of 1d matrix? might make sense for optimized rendering
--find an optimized ordering tiles method
--fix selecting tiles
--
-✅-When a tile is placed on another tile, the first tile should be deleted*
+✅-When a tile is placed on another tile, the first tile should be deleted
 ✅-copy
 ✅-cut
-✅-backspace, space, & delete should delete tiles.*
-✅-Backspace should move the cursor backwards*
+✅-backspace, space, & delete should delete tiles.
+✅-Backspace should move the cursor backwards
+
+MATRIX SYSTEM
+
+-find an optimized ordering tiles method
+-create an optimized select tile
+-if nothing is clicked, find the chunk polygon your mouse intersects with, and then overlay the ground with 2d dummy polygons, and do intersection tests.
+^is there a more optomized way? can you divide a polygon? find how relatively far it is from a line?
 
 DATABASE
 -have the server read from db on startup
@@ -47,7 +49,7 @@ UI / UX
 -notify the user that mobile support is planned
 -controls hints system
 -information tab
--balance speed of scrolling
+-fix speed & zoom & things affected by fontPx
 
 TESTING
 -host on typetobuild.com
@@ -66,31 +68,35 @@ Advertise at college? on the story & stuff
 
 ---BONUS FEATURES---
 
-[May] The On The Go Update
 
+CREATIVE FEATURES
+
+Object culling
 ~mobile support
 See yourself & other players
-See Player Cursors
 3d lines instead of / < - | _ : ctx.lineCap = 'round';
 Dark Mode
 Colors
-Cursor colors
-copy null errors
-#feedback
-
-[June] 1.2 The Survival Update
-
-flying in creativewith middle click? maybe in survival it's looking up and down
 world generation
+-
+See Player Cursors
+Cursor colors
+Integrate feedback
+flying in creativewith middle click? maybe in survival it's looking up and down
+ctrl+arrow should do an animation that rotates the screen 90 degrees
+-
+copy null errors
+can tiles just keep track of their character and data if they're in a matrix?
+
+SURVIVAL FEATURES
 stamina bar
 energy & food
-
-[July] 1.3 The Scars of The Past Update
 events
 
 
 
 -Code Maintence-
+Split up server index.js
 learn proper comment standards
 break up main functions?
 use requestAnimationFrame

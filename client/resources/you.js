@@ -18,8 +18,8 @@ var YOU = {
     
     move: function (x,y) {
 
-        x = Math.floor(YOU.x);
-        y = Math.floor(YOU.y);
+        x = Math.floor(YOU.x / 8);
+        y = Math.floor(YOU.y / 8);
 
         if (x > 0) {
             x = "+" + x;
