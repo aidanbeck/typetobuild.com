@@ -29,7 +29,7 @@ There are 24 days remaining, 17 features to add 💀
 
 MATRIX SYSTEM
 
--find an optimized ordering tiles method
+-find an optimized ordering tiles method. Should chunks be 2d matrixes with a 1d matrix inside?
 -create an optimized select tile
 -if nothing is clicked, find the chunk polygon your mouse intersects with, and then overlay the ground with 2d dummy polygons, and do intersection tests.
 ^is there a more optomized way? can you divide a polygon? find how relatively far it is from a line?
@@ -104,3 +104,5 @@ use requestAnimationFrame
 use for...of (?) for iterating over arrays
 "Avoid unnecessary calculations and lookups in loops by storing frequently used values in variables."
 error handling code
+
+"special" tile can have an outline

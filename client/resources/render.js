@@ -148,7 +148,7 @@ var RENDER = {
     character: function (tile, i) {
         
         context.fillStyle = tile.color;
-        context.font = RENDER.fontPx + "px Courier"; //can this be cut for optimization?
+        context.font = RENDER.fontPx + "px Courier New"; //can this be cut for optimization?
 
         let canvasCoordinate = RENDER.screenPos(tile.x+0.5,tile.y+0.5,tile.z);
         const half = context.measureText(tile.char).width / 2;

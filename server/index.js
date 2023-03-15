@@ -29,42 +29,7 @@ const worldTiles = JSON.parse(database).world; //eventually read worldChunks fro
 
 //CHUNKS
 worldChunks = {
-    '0,0': [
-        // {char: 'box', color: 'rgb(100, 0, 100)', x: 0, y: 0, z:0},
-        // {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 0},
-        // {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 1},
-        // {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 2},
-        // {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 3},
-        // {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 4},
-        // {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 5},
-        // {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 6},
-        // {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 7},
-        // {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 8},
-        // {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 9},
-        // {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 10},
-        // {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 11},
-        // {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 12},
-        // {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 13},
-        // {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 14},
-        // {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 15},
-        // {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 16},
-        // {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 17},
-        // {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 18},
-        // {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 19},
-        // {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 20},
-        // {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 21},
-        // {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 22},
-        // {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 23},
-        // {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 24},
-        // {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 25},
-        // {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 26},
-        // {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 27},
-        // {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 28},
-        // {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 29},
-        // {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 30},
-        // {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 31},
-        // {char: '▋', color: 'rgb(0, 0, 0)', x: 0, y: 0, z: 32}
-    ]
+
 },
 
 chunkSize = 8;
@@ -173,7 +138,7 @@ io.on('connection', (socket) => { //listen to connection
         var isSpamming = (socket.data.tilesPlacedRecently > 32);
 
         //socket.emit("tileUpload", {char:char,color:color,x:x,y:y,z:z});
-        var charIsValid = (typeof tile.char === 'string' && (tile.char.length === 1 || tile.char == "remove"));
+        var charIsValid = true;//(typeof tile.char === 'string' && (tile.char.length === 1 || tile.char == "remove"));
         var xIsValid = (typeof tile.x === 'number'); //todo: check if in bounds
         var yIsValid = (typeof tile.y === 'number'); //todo: check if in bounds
         var zIsValid = (typeof tile.z === 'number'); //todo: check if in bounds
@@ -186,8 +151,12 @@ io.on('connection', (socket) => { //listen to connection
             sanitizedTile.x = tile.x;
             sanitizedTile.y = tile.y;
             sanitizedTile.z = tile.z;
-            sanitizedTile.color = {red:0,blue:0,green:0}; //temporarily black only
+            sanitizedTile.color = tile.color;//{red:0,blue:0,green:0}; //temporarily black only
 
+            if (tile.color = 'rgb(232,236,251)') {
+                tile.color = 'rgb(255,255,255)'
+            }
+            
             if (sanitizedTile.char == "remove") {
                 removeTile(sanitizedTile);
             } else {
@@ -212,3 +181,18 @@ function distance (point1, point2) {
 
 
 http.listen(8080, () => console.log('listening on http://localhost:8080'));
+
+
+// const json = '{"noPedestrianSign":"\\uD83D\\udeb7"}'; // JSON string with surrogate pair representation of 🚷 character
+// const data = JSON.parse(json, (key, value) => {
+//   if (typeof value === 'string') {
+//     return value.replace(/\\uD83D\\u([0-9a-f]{2})(\\uD[0-9a-f]{2})/gi, (match, p1, p2) => {
+//       const high = parseInt(p1, 16);
+//       const low = parseInt(p2.substr(2), 16);
+//       return String.fromCharCode((high - 0xD800) * 0x400 + low - 0xDC00 + 0x10000);
+//     });
+//   }
+//   return value;
+// });
+
+// TILES.add(data.noPedestrianSign);
