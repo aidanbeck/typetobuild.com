@@ -11,7 +11,10 @@ var KEYBOARD = {
         
         RENDER.update();
         
-        event.preventDefault(); //colors can use f5's and stuff now!
+        if (!event.ctrlKey) {
+            event.preventDefault(); //colors can use f5's and stuff now!
+        }
+        
         let key = event.key;
         
         //if delete
@@ -104,9 +107,19 @@ var KEYBOARD = {
             }
 
         }
+
+        // //if ctrl + c
+        // else if (key == "c" && event.ctrlKey) {
+
+        //     const selectedTile = {char:"▋"}; //todo detect tile
+        //     navigator.clipboard.writeText(selectedTile.char);
+
+        // }
+
         
+
         //else, add key
-        else if (key.length == 1) {
+        else if (key.length == 1 && !event.ctrlKey) {
             TILES.add(key);
             CURSOR.moveSelect(1,0); //move cursor one to the right
         }
@@ -181,7 +194,30 @@ var KEYBOARD = {
             }
         }
         
+    },
+
+    copy: function (event) {
+
+    },
+
+    cut: function (event) {
+
+    },
+
+    paste: function (event) {
+        
+        const clipboardData = event.clipboardData;
+        const pastedData = clipboardData.getData('text');
+
+        TILES.add(pastedData[0]);
+        CURSOR.moveSelect(1,0); //move cursor one to the right
+
     }
+
 }
+
+document.addEventListener('copy', KEYBOARD.copy);
+document.addEventListener('cut', KEYBOARD.cut);
+document.addEventListener('paste', KEYBOARD.paste);
 
 document.addEventListener('keydown', KEYBOARD.main);

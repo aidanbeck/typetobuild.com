@@ -29,8 +29,8 @@ Better UI and controls
 ✅-left & right should change as you rotate the screen *rehash cursor.js
 ✅-the cursor should not move until it has confirmed the tile placement
 ✅-fix squiggly tiles
+✅-tile 0 is offset for some strange reason
 
--tile 0 is offset for some strange reason
 -copy and paste characters
 
 Information
