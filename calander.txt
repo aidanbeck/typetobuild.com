@@ -26,6 +26,8 @@ There are 24 days remaining, 17 features to add 💀
 ✅-cut
 ✅-backspace, space, & delete should delete tiles.
 ✅-Backspace should move the cursor backwards
+✅-have the server read from db on startup
+✅-have the server make a backup every day and week saved to a backups folder
 
 MATRIX SYSTEM
 
@@ -33,11 +35,6 @@ MATRIX SYSTEM
 -create an optimized select tile
 -if nothing is clicked, find the chunk polygon your mouse intersects with, and then overlay the ground with 2d dummy polygons, and do intersection tests.
 ^is there a more optomized way? can you divide a polygon? find how relatively far it is from a line?
-
-DATABASE
--have the server read from db on startup
--have the server make a backup every day and week saved to a backups folder
--when you click on the ground in your square it should let you
 
 CHUNK RANGE
 -have a client keep track of chunks it should be loading & request chunks, that are then checked and granted.~
@@ -61,7 +58,7 @@ TESTING
 ✅Youtube channel branding
 Host the server
 Should it be an open or closed alpha?
-Make Youtube Videos?
+Make Youtube Videos? <beginner's guide < nin ghosts < firewatch
 Advertise to Reddit?
 Make a Trailer?
 Advertise at college? on the story & stuff

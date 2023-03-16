@@ -1,11 +1,12 @@
 const { readFile, readFileSync } = require("fs").promises; 
-
+const path = require('path'); //needed?
 
 
 
 const express = require('express');
 const app = express();
 const http = require('http').createServer(app);
+
 
 app.use(express.static('../client'));
 app.get("/", async (request, response) => {
@@ -25,12 +26,80 @@ const fs = require('fs');
 
 // Read the data from the file
 const database = fs.readFileSync('db.json');
-const worldTiles = JSON.parse(database).world; //eventually read worldChunks from file
+const worldChunks = JSON.parse(database).world;
 
-//CHUNKS
-worldChunks = {
 
-},
+//BACKUPS
+
+// create backups folder if it does not exist
+const backupsDir = path.join(__dirname, 'backups');
+if (!fs.existsSync(backupsDir)) {
+  fs.mkdirSync(backupsDir);
+}
+
+setInterval(() => { //save server every 10 minutes
+
+    // Convert the object to a JSON string
+    const jsonData = JSON.stringify({ world: worldChunks });
+
+    // Write the JSON string to data.json
+    fs.writeFileSync('db.json', jsonData);
+  
+}, 1000*60*10);
+
+
+setInterval(() => { // create backup every day
+    
+    createBackup('db-');
+    
+}, 24 * 60 * 60 * 1000);
+
+setInterval(() => { // create backup every week
+    
+    createBackup('📆db-');
+    
+}, 7 * 24 * 60 * 60 * 1000);
+
+  
+function createBackup(type) {
+    
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    const hour = String(now.getHours()).padStart(2, '0');
+    const minute = String(now.getMinutes()).padStart(2, '0');
+    const second = String(now.getSeconds()).padStart(2, '0');
+
+    const filePath = './backups/' + type + `${year}-${month}-${day}-${hour}h${minute}m${second}s` + '.json';
+    
+    const jsonData = JSON.stringify({ world: worldChunks });
+
+    fs.writeFile(filePath, jsonData, function (err) {
+
+        if (err) throw err;
+        console.log(type + ' backup created: ' + filePath);
+      
+    });
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 chunkSize = 8;
 
@@ -80,18 +149,6 @@ function removeTile(tile) {
     }
 
 }
-
-// Parse the JSON data into a JavaScript object
-setInterval(() => {
-
-    // Convert the object to a JSON string
-    const jsonData = JSON.stringify({ world: worldChunks });
-
-    // Write the JSON string to data.json
-    fs.writeFileSync('db.json', jsonData);
-  
-}, 1000*60*10);
-
 
 io.on('connection', (socket) => { //listen to connection
 
