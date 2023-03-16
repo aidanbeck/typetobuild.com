@@ -150,9 +150,8 @@ var MOUSE = {
             
         }
         else if (event.button === 0) { //left click
-            CURSOR.selectTile(CURSOR.radiusTiles[CURSOR.radiusTiles.length-1]);
 
-            
+            CURSOR.selectTile(CURSOR.radiusTiles[CURSOR.radiusTiles.length-1]);
 
             MOUSE.drag.origin = MOUSE.getCursorPosition(worldCanvas, event);
             MOUSE.drag.endPoint = MOUSE.getCursorPosition(worldCanvas, event);
@@ -252,3 +251,93 @@ document.addEventListener('mouseup', MOUSE.mouseUp);
 document.addEventListener('mousemove', MOUSE.mouseMove);
 document.addEventListener("dblclick", MOUSE.mouseDouble);
 document.addEventListener('wheel', MOUSE.mouseWheel);
+
+worldCanvas.focus();
+var MOBILE = {
+
+    touchDown: function (event) {
+
+        CURSOR.selectTile(CURSOR.radiusTiles[CURSOR.radiusTiles.length-1]);
+
+        MOUSE.drag.origin.x = event.touches[0].clientX;
+        MOUSE.drag.origin.y = event.touches[0].clientY;
+
+        MOUSE.drag.endPoint.x = event.touches[0].clientX;
+        MOUSE.drag.endPoint.y = event.touches[0].clientY;
+
+        MOUSE.startViewX = YOU.x; //why do these need to be here?
+        MOUSE.startViewY = YOU.y;
+
+        MOUSE.startRot = RENDER.rotation; //why do these need to be here?
+        MOUSE.startTilt = RENDER.tilt;
+
+        MOUSE.leftClickDown = true;
+
+        
+
+        RENDER.update();
+    },
+      
+    touchMove: function (event) {
+        if (!MOUSE.leftClickDown && !MOUSE.rightClickDown) {
+          return;
+        }
+      
+        MOUSE.drag.endPoint.x = event.touches[0].clientX;
+        MOUSE.drag.endPoint.y = event.touches[0].clientY;
+
+        MOUSE.position.x = event.touches[0].clientX;
+        MOUSE.position.y = event.touches[0].clientX;
+
+        MOUSE.hasMoved = true;
+        RENDER.update();
+    },
+      
+    touchUp: function (event) {
+        MOUSE.leftClickDown = false;
+        MOUSE.rightClickDown = false;
+
+        RENDER.update();
+    }
+}
+
+document.addEventListener("touchstart", MOBILE.touchDown); //🏈
+document.addEventListener("touchmove", MOBILE.touchMove);
+document.addEventListener("touchend", MOBILE.touchUp);
+
+// Check if the user is on a mobile device
+var isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+
+if (isMobile) {
+
+    RENDER.rotation = 35; //the rotation at the start of a mouse drag
+    RENDER.tilt = 75; //the tilt at the start of a mouse drag
+    RENDER.tileRes = 60;
+
+  // Create the popup element
+  var popup = document.createElement('div');
+  popup.style.position = 'fixed';
+  popup.style.top = '12.5%';
+  popup.style.left = '12.5%';
+  popup.style.width = '50%';
+  popup.style.height = '30%';
+  popup.style.backgroundColor = 'rgba(0, 0, 0, 0.1)';
+  popup.style.display = 'flex';
+  popup.style.alignItems = 'center';
+  popup.style.justifyContent = 'center';
+  popup.style.zIndex = '9999';
+  popup.style.textAlign = 'center';
+
+  // Create the message element
+  var message = document.createElement('h1');
+  message.textContent = "Mobile support is currently in development and is likely to be SUPER janky. Expect proper support by May 7th at the latest. Sorry!";
+  popup.addEventListener('click', function() {
+    popup.remove();
+  });
+
+  // Add the message and button elements to the popup
+  popup.appendChild(message);
+
+  // Add the popup to the document
+  document.body.appendChild(popup);
+}

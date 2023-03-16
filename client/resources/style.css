@@ -4,12 +4,18 @@ html, body {
     margin: 0px;
     height: 100%;
     cursor: crosshair;
+    
+    /*might be able to remove*/
+    position: fixed;
+    top: 0;
+    left: 0;
 }
 
 /* JS CANVAS */
 #worldCanvas {
     width: 100%;
     float: left;
+    overflow: hidden;
 }
 
 .context-menu {
