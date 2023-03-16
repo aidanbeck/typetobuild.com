@@ -195,7 +195,7 @@ io.on('connection', (socket) => { //listen to connection
         var isSpamming = (socket.data.tilesPlacedRecently > 32);
 
         //socket.emit("tileUpload", {char:char,color:color,x:x,y:y,z:z});
-        var charIsValid = true;//(typeof tile.char === 'string' && (tile.char.length === 1 || tile.char == "remove"));
+        var charIsValid = (typeof tile.char === 'string' && (tile.char.length === 1 || tile.char == "remove"));
         var xIsValid = (typeof tile.x === 'number'); //todo: check if in bounds
         var yIsValid = (typeof tile.y === 'number'); //todo: check if in bounds
         var zIsValid = (typeof tile.z === 'number'); //todo: check if in bounds
@@ -208,7 +208,7 @@ io.on('connection', (socket) => { //listen to connection
             sanitizedTile.x = tile.x;
             sanitizedTile.y = tile.y;
             sanitizedTile.z = tile.z;
-            sanitizedTile.color = tile.color;//{red:0,blue:0,green:0}; //temporarily black only
+            sanitizedTile.color = {red:0,blue:0,green:0}; //temporarily black only
 
             if (tile.color = 'rgb(232,236,251)') {
                 tile.color = 'rgb(255,255,255)'
