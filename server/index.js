@@ -194,11 +194,15 @@ io.on('connection', (socket) => { //listen to connection
         
         var isSpamming = (socket.data.tilesPlacedRecently > 32);
 
+        var YOU = socket.data.coords;
+
         //socket.emit("tileUpload", {char:char,color:color,x:x,y:y,z:z});
-        var charIsValid = (typeof tile.char === 'string' && (tile.char.length === 1 || tile.char == "remove"));
-        var xIsValid = (typeof tile.x === 'number'); //todo: check if in bounds
-        var yIsValid = (typeof tile.y === 'number'); //todo: check if in bounds
-        var zIsValid = (typeof tile.z === 'number'); //todo: check if in bounds
+        var charIsValid = (typeof tile.char === 'string' && (tile.char.length === 1 || tile.char == "remove" || tile.char == "box"));
+        var xIsValid = (typeof tile.x === 'number' && Number.isInteger(tile.x) && Math.abs(tile.x-YOU.x) < 60);
+        var yIsValid = (typeof tile.y === 'number' && Number.isInteger(tile.y) && Math.abs(tile.y-YOU.y) < 60);
+        var zIsValid = (typeof tile.z === 'number' && Number.isInteger(tile.z) && tile.z > -1 && tile.z < 64);
+
+        //Math.abs(tile.x-YOU.x) < 60 && Math.abs(tile.y-YOU.y) < 60
 
         if (charIsValid && xIsValid && yIsValid && zIsValid && !isSpamming) {
             

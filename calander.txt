@@ -4,6 +4,7 @@ There are 37 days remaining
 There are 26 days remaining, 11 features to add
 There are 24 days remaining, 17 features to add 💀
 There are 23 days remaining, 10 features to add + testing
+There are 22 days remaining, 9 features to add + testing
 
 ✅Node.JS packet system
 ✅-scrolling should JUST change zoom
@@ -30,6 +31,7 @@ There are 23 days remaining, 10 features to add + testing
 ✅-have the server read from db on startup
 ✅-have the server make a backup every day and week saved to a backups folder
 ✅-notify the user that mobile support is planned
+✅-you should only be able to place objects in a range of you
 
 MATRIX SYSTEM
 
@@ -42,12 +44,13 @@ CHUNK RANGE
 -have a client keep track of chunks it should be loading & request chunks, that are then checked and granted.~
 -send tile updates to clients loading the chunk that it's in, no others. Each chunk should keep track of the players loading it?
 -server should only send objects you can see~
--you should only be able to place objects in a range of you~
 
 UI / UX
 -controls hints system
 -information tab
 -fix speed & zoom & things affected by fontPx
+
+-large #s of objects make the game unplayable
 
 TESTING
 -host on typetobuild.com

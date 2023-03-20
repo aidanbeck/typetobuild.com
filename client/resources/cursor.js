@@ -33,9 +33,9 @@ var CURSOR = {
 
         if (MOUSE.hasMoved) {
 
-            CURSOR.tilesWithinRadius = CURSOR.getTilesWithinMouseRadius(MOUSE.position);
+            //CURSOR.tilesWithinRadius = CURSOR.getTilesWithinMouseRadius(MOUSE.position);
 
-            CURSOR.getTilesFaces(MOUSE.position,CURSOR.tilesWithinRadius);
+            //CURSOR.getTilesFaces(MOUSE.position,CURSOR.tilesWithinRadius);
 
             CURSOR.plane.facing = MOUSE.facing;
             MOUSE.hasMoved = false;
@@ -269,7 +269,7 @@ var CURSOR = {
             y1=polygon[i].y;
             y2=polygon[i+1].y;
 
-            if(y < y1 != y < y2 && x < (x2-x1) * (y-y1) / (y2-y1) + x1){
+            if(y < y1 != y < y2 && x < (x2-x1) * (y-y1) / (y2-y1) + x1) {
                 is_in=!is_in;
             }
         }
