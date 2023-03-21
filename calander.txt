@@ -5,6 +5,7 @@ There are 26 days remaining, 11 features to add
 There are 24 days remaining, 17 features to add 💀
 There are 23 days remaining, 10 features to add + testing
 There are 22 days remaining, 9 features to add + testing
+There are 19 days remaining, 10 features to add + testing
 
 ✅Node.JS packet system
 ✅-scrolling should JUST change zoom
@@ -32,6 +33,7 @@ There are 22 days remaining, 9 features to add + testing
 ✅-have the server make a backup every day and week saved to a backups folder
 ✅-notify the user that mobile support is planned
 ✅-you should only be able to place objects in a range of you
+✅-launchable by .bat
 
 MATRIX SYSTEM
 
