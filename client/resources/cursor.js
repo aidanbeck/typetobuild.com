@@ -33,9 +33,9 @@ var CURSOR = {
 
         if (MOUSE.hasMoved) {
 
-            //CURSOR.tilesWithinRadius = CURSOR.getTilesWithinMouseRadius(MOUSE.position);
+            CURSOR.tilesWithinRadius = CURSOR.getTilesWithinMouseRadius(MOUSE.position);
 
-            //CURSOR.getTilesFaces(MOUSE.position,CURSOR.tilesWithinRadius);
+            CURSOR.getTilesFaces(MOUSE.position,CURSOR.tilesWithinRadius);
 
             CURSOR.plane.facing = MOUSE.facing;
             MOUSE.hasMoved = false;
