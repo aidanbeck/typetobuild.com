@@ -6,141 +6,138 @@ var EVENT = {
     
     main: function () {
 
-        //walls
-        EVENT.event[0] = new EVENT.class.Wall(0,null,null); //top
-        EVENT.event[1] = new EVENT.class.Wall(1,null,null); //right
-        EVENT.event[2] = new EVENT.class.Wall(2,null,null); //bottom
-        EVENT.event[3] = new EVENT.class.Wall(3,null,null); //left
-        //floor and ceiling
-        EVENT.event[4] = new EVENT.class.FloorCeiling(4,null,null); //floor
-        EVENT.event[5] = new EVENT.class.FloorCeiling(5,null,null); //ceiling
-        //node
-        EVENT.event[6] = new EVENT.class.SectorNode(6,[0,1,2,3,4,5,13]); //13 is door added at end
-        //link up walls
-        EVENT.event[0].link1 = 7;
-        EVENT.event[1].link1 = 7;
-        EVENT.event[2].link1 = 7;
-        EVENT.event[3].link1 = 7;
-        //link up foor and ceiling
-        EVENT.event[4].link1 = 7;
-        EVENT.event[5].link2 = 7; //link 2 means that this object is this room's ceiling
+        EVENT.event[0] = new EVENT.class.Node(0,[],"room 1","room description");
+        EVENT.event[1] = new EVENT.class.Path(1,[],"path");
+        EVENT.linkObjects(EVENT.event[0],EVENT.event[1]);
 
-        //walls for room 2, which is to the right
-        EVENT.event[7] =  new EVENT.class.Wall(7,null,null); //top
-        EVENT.event[8] =  new EVENT.class.Wall(8,null,null); //right
-        EVENT.event[9] =  new EVENT.class.Wall(9,null,null); //bottom
-        //left is object 1
-        //floor and ceiling
-        EVENT.event[10] = new EVENT.class.FloorCeiling(10,null,null); //floor
-        EVENT.event[11] = new EVENT.class.FloorCeiling(11,null,null); //ceiling
-        //node 2
-        EVENT.event[12] = new EVENT.class.SectorNode(12,[7,8,9,1,10,11,13]); //13 is door added at end
-        //link up walls
-        EVENT.event[7].link1 = 7;
-        EVENT.event[8].link1 = 8;
-        EVENT.event[9].link1 = 9;
-        EVENT.event[1].link1 = 1;
-        //link up foor and ceiling
-        EVENT.event[10].link1 = 10;
-        EVENT.event[11].link2 = 11; //link 2 means that this object is this room's ceiling
+        EVENT.event[2] = new EVENT.class.Node(2,[],"room 2","room description 2");
+        EVENT.linkObjects(EVENT.event[1],EVENT.event[2]);
 
-        //door in between
-        EVENT.event[13] = new EVENT.class.Door(13,6,12,1);
+        EVENT.eventScreenBuilder(EVENT.event[0]);
 
     },
 
     event: [],
 
-    link: function (a,b) {
+    eventScreenBuilder: function (node) {
 
-        if (a.class == "SectorNode") {
-            a.links[a.links.length] = b.id;
-        }
+        console.log("");
+        console.log(node.title);
+        console.log(node.description);
 
-        if (a.class == "") {
+        for (let i = 0; i < node.links.length; i++) {
 
-        }
+            const object = EVENT.event[node.links[i]];
+
+            console.log(object.class + ": " + object.title);
         
-        //this is so confusing, and unfinished. I'd like for it to take arguments of "a" and "b" and add them both as links to eachother
-        //but currently, the links system is different for each class. SectorNode just has a links array, but the other classes have a link1, link2, and sometimes link3 variable
+        }
+
+        //if i is a path, run pathbuilder
 
     },
 
-    logSectorLinks: function (sector, type) {
-        for (i = 0; i < sector.links.length; i++) {
-            let linkedClass = EVENT.event[sector.links[i]].class;
-            let linkedId = EVENT.event[sector.links[i]].id;
+    pathBuilder: function () {
+        //take the path
+        //loop through it's links
+        //find out how path should appear & behave
+        //what it should look like, where it should go, what should happen if gone through, what else can be done to it
 
-            if (type == linkedClass || type == "*") {
-                console.log(linkedClass, linkedId);
+        //should paths also be able to link to objects? but wouldn't that just make them also nodes? is that okay?
+    },
+
+    addNode: function () {
+
+    },
+
+    //link two objects together
+    linkObjects: function (a,b) {
+
+        //currently only nodes and paths can link to things.
+
+        if (a.class == "Node" || a.class == "Path") {
+
+            if (!EVENT.isLinkedTo(a,b)) {
+                console.log(b.id);
+                a.links[a.links.length] = b.id;
             }
 
         }
+
+        if (b.class == "Node" || b.class == "Path") {
+
+            if (!EVENT.isLinkedTo(b,a)) {
+
+                console.log(a.id);
+                b.links[b.links.length] = a.id;
+
+            }
+        }
+
+    },
+
+    isLinkedTo: function (a, b) { //returns if a links to b
+
+        for (let i = 0; i < a.links.length; i++) {
+
+            if (a.links[i] == b.id) {
+                return true;
+            }
+        
+        }
+
+        return false;
     },
 
     class: {
 
-        SectorNode: function (id,links) { //a "room" object that keeps track of all the objects within that perspective point
+        Node: function (id,links,title,description) { //a point the player can be, also keeps track of objects the player can see from this point
             
-            this.class = "SectorNode";
+            this.class = "Node";
             this.id = id;
 
-            //this.title = title;
-            //this.description = description;
+            this.title = title;
+            this.description = description;
+
             this.links = links; //array of numbers, which refer to the positions of other objects in the main event array;
 
         },
 
-        Wall: function (id,link1, link2) { //horizontally separates two sector nodes
+        Path: function (id,links,title) { //bridges two points. Can link to other objects which changes it's behavior
+            
+            this.class = "Path";
+            this.id = id;
+
+            this.title = title;
+            //this.description = description;
+
+            this.links = links; //array of numbers, which refer to the positions of other objects in the main event array;
+
+        },
+
+        Wall: function (id,title) { //horizontally separates two sector nodes
             
             this.class = "Wall";
             this.id = id;
-
-            this.link1 = link1;
-            this.link2 = link2; //is it okay that a wall only separates two sectors?
+            
+            this.title = title
 
             //material, health, maxhealth, destroyed?, seethrough, 
 
         },
 
-        FloorCeiling: function (id,link1,link2) { //vertically separates two sector nodes
-            
-            this.class = "FloorCeiling";
-            this.id = id;
-
-            this.link1 = link1;
-            this.link2 = link2; //should it differentiate what is above and what is below?
-
-        },
-
-        Door: function (id,link1,link2,link3) { //standard door
+        Door: function (id,title) { //standard door
             
             this.class = "Door";
             this.id = id;
 
-            this.link1 = link1; //first node
-            this.link2 = link2; //second node
-            this.link3 = link3; //wall
+            this.title = title;
 
             //opened, closed, locked, jammed
             //wooden door, metal door, glass door, garage door, locked door, vault door, vent?
 
         },
 
-        Element: function (id,a,b,c,d) { //test element
-            
-            this.class = "Element";
-            this.id = id;
-
-            this.a = a;
-            this.b = b;
-            this.c = c;
-            this.d = d;
-
-            //zombie, computer, loot, dirt, debri, water, washing machine, electrical panel (attached), pipes & wires (attached to walls/ceilings),
-
-        },
-        
     },
 
 
@@ -155,3 +152,24 @@ var EVENT = {
 //ladder: can be placed and lets you climb
 //sledge hammer: destroy walls (structural integrity?)
 //something to increase structural integrity?
+
+
+//ELEMENTS
+//node: a place to be
+
+//exit: enter event / leave event
+//clearable exits: you can unlock a door, open an alternate exit, break a window, and be let out or back inside. Different kind of normal exit?
+
+//loot: the thing you want
+
+//path: move between nodes
+//collapsing path: a path that can be disabled. Triggered by walking through it or something else. ?should all paths be collapseable but just not have the trigger? should you be able to clear a collapsed path?
+
+//wall: becomes a path if destroyed
+
+//broken glass: causes noise when walked across. Alerts zombies, maybe damages feet. ?should this be on a node, or on a path? either? can it be brushed away?
+
+//door: placed in a path. has to be opened to be walked through? keeps zombies out? can be jammed? reduces noise?
+//locked door: cannot be opened without a key item
+
+//zombie: will deal damage if in the same room as you when a turn is taken. If you use a path, it will attempt to follow upon the next path.
