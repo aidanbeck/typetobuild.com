@@ -330,7 +330,7 @@ if (isMobile) {
 
   // Create the message element
   var message = document.createElement('h1');
-  message.textContent = "Mobile support is currently in development and is likely to be SUPER janky. Expect proper support by May 7th at the latest. Sorry!";
+  message.textContent = "Mobile use is not currently operational, sorry!! Please feel free to play on a desktop until we get it working.";
   popup.addEventListener('click', function() {
     popup.remove();
   });
