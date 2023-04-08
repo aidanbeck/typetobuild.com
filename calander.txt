@@ -36,9 +36,7 @@ There are 19 days remaining, 10 features to add + testing
 ✅-launchable by .bat
 ✅-host on typetobuild.com
 ✅-ask Kry to test latency
-
-JANKY BUILD
--esc goes to 0,0
+✅-esc goes to 0,0
 
 CHUNK RANGE
 -have a client keep track of chunks it should be loading & request chunks, that are then checked and granted.~

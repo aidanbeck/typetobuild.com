@@ -65,7 +65,7 @@ header {
   display: flex;
 }
 
-.header-buttons span {
+.header-buttons-span {
   padding: 1px 10px;
   border: none;
   cursor: pointer;
@@ -73,6 +73,11 @@ header {
     background-image: linear-gradient(to bottom, rgb(245, 245, 245), white);
 }
 
-.header-buttons span:hover {
+.version {
+  padding: 1px 20px;
+  border: none;
+}
+
+.header-buttons-span:hover {
     background-image: linear-gradient(to bottom, rgb(200, 200, 200), white);
 }
