@@ -34,40 +34,38 @@ There are 19 days remaining, 10 features to add + testing
 ✅-notify the user that mobile support is planned
 ✅-you should only be able to place objects in a range of you
 ✅-launchable by .bat
+✅-host on typetobuild.com
+✅-ask Kry to test latency
 
-MATRIX SYSTEM
-
--find an optimized ordering tiles method. Should chunks be 2d matrixes with a 1d matrix inside?
--create an optimized select tile
--if nothing is clicked, find the chunk polygon your mouse intersects with, and then overlay the ground with 2d dummy polygons, and do intersection tests.
-^is there a more optomized way? can you divide a polygon? find how relatively far it is from a line?
+JANKY BUILD
+-esc goes to 0,0
 
 CHUNK RANGE
 -have a client keep track of chunks it should be loading & request chunks, that are then checked and granted.~
 -send tile updates to clients loading the chunk that it's in, no others. Each chunk should keep track of the players loading it?
 -server should only send objects you can see~
 
+OPTIMOZATION
+-find an optimized ordering tiles method. Should chunks be 2d matrixes with a 1d matrix inside?
+-let LightningWB stress test 
+
+SELECT TILE
+-create an optimized select tile
+-if nothing is clicked, divide the world polygon to find the ground tile
+
 UI / UX
 -controls hints system
 -information tab
 -fix speed & zoom & things affected by fontPx
 
--large #s of objects make the game unplayable
-
-TESTING
--host on typetobuild.com
--let LightningWB stress test 
--ask Kry to test latency
-
-
 ---PROMOTIONAL---
 ✅Youtube channel branding
-Host the server
-Should it be an open or closed alpha?
+✅Host the server
+✅Should it be an open or closed alpha?
 Make Youtube Videos? <beginner's guide < nin ghosts < firewatch
 Advertise to Reddit?
 Make a Trailer?
-Advertise at college? on the story & stuff
+Advertise at college? on the story & stuff? real life fliers?
 
 ---BONUS FEATURES---
 

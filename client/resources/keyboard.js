@@ -97,7 +97,7 @@ var KEYBOARD = {
         
         //if esc
         else if (key == "Escape") {
-            CURSOR.selectTile(0);
+            CURSOR.selectTile({x:YOU.x,y:YOU.y,z:0});
         }
         
         //tab box
