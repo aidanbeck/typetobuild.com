@@ -161,8 +161,6 @@ io.on('connection', (socket) => { //listen to connection
 
     setInterval(() => {
         socket.data.tilesPlacedRecently = 0;
-
-        io.emit('data update', socket.data.tilesPlacedRecently);
       
     }, 1000);
 

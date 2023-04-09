@@ -81,3 +81,35 @@ header {
 .header-buttons-span:hover {
     background-image: linear-gradient(to bottom, rgb(200, 200, 200), white);
 }
+
+
+.tutorial {
+  position: fixed;
+  top: 50px;
+  left: 50px;
+  width: 350px;
+  background: linear-gradient(to bottom right, #ffffff, #e6e6e6);
+  border-radius: 10px;
+  opacity: 0.9;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+  padding: 5px;
+  z-index: 9999;
+  display: show; /* Initially hidden */
+}
+
+.tutorial .tip-image {
+  max-width: 10%;
+  display: inline-block;
+  margin-left: 10px;
+  height: auto;
+}
+
+.tutorial .tip-text {
+  font-size: 18px; /* Change this to adjust the size of the text */
+  margin: 0;
+  line-height: 1.5;
+}
+
+.tutorial.show {
+  display: block;
+}

@@ -1,4 +1,7 @@
-const socket = io('http://localhost:8080'); //create connection. Eventually set this to address
+
+var online = true;
+//const socket = io('http://typetobuild.com');
+const socket = io('http://localhost:8080');
 
 socket.on('worldDownload', worldChunks => {
 

@@ -38,6 +38,11 @@ There are 19 days remaining, 10 features to add + testing
 ✅-ask Kry to test latency
 ✅-esc goes to 0,0
 
+✅-moved online flag & added commented socket const
+✅-fix esc to select center bug
+✅-remove bloat images
+✅-removed redundant socket line thanks to lightningWB
+
 CHUNK RANGE
 -have a client keep track of chunks it should be loading & request chunks, that are then checked and granted.~
 -send tile updates to clients loading the chunk that it's in, no others. Each chunk should keep track of the players loading it?
@@ -67,8 +72,9 @@ Advertise at college? on the story & stuff? real life fliers?
 
 ---BONUS FEATURES---
 
-
-CREATIVE FEATURES
+FEEDBACK
+occasional losing editing abilities bug
+tiles dont load right away
 
 Object culling
 ~mobile support

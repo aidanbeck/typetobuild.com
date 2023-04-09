@@ -35,6 +35,7 @@ var RENDER = {
 
             DEBUG.drawScreen();
             
+            TUTORIAL.main();
         }
 
         //requestAnimationFrame(RENDER.main);
