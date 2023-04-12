@@ -13,7 +13,7 @@ var EVENT = {
         EVENT.event[2] = new EVENT.class.Node(2,[],"room 2","room description 2");
         EVENT.linkObjects(EVENT.event[1],EVENT.event[2]);
 
-        EVENT.eventScreenBuilder(EVENT.event[0]);
+        //EVENT.eventScreenBuilder(EVENT.event[0]);
 
     },
 
