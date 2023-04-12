@@ -3,7 +3,7 @@
 // this file is kind of messy, but it doesn't need to be perfect
 // I should probably clean it up at some point so I can test things faster, and add an in game interface
 
-var DEBUG = {
+const DEBUG = {
     mode: false,
     screen: false,
     

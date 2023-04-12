@@ -1,7 +1,7 @@
 // tiles.js
 // handles client side tiles
 
-var TILES = {
+const TILES = {
 
     array: [{char: 'w', color: 'rgb(0,0,0)', x: 0, y: 0, z: 0}],
     

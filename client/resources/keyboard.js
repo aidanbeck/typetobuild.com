@@ -5,7 +5,7 @@
 //
 // listeners: keydown
 
-var KEYBOARD = {
+const KEYBOARD = {
     
     main: function(event) {
         

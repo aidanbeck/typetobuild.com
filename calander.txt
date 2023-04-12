@@ -45,6 +45,7 @@ ALPHA 0.8
 ✅-removed redundant socket line thanks to lightningWB
 ✅-fixed debug mode being accidentally left on
 ✅-remove events console.log
+✅-use const and let variables
 
 ⏰-have a client keep track of chunks it should be loading & request chunks, that are then checked and granted.~
 ⏰-send tile updates to clients loading the chunk that it's in, no others. Each chunk should keep track of the players loading it?
@@ -54,7 +55,7 @@ ALPHA 0.8
 ---BONUS FEATURES---
 
 CODE
-⭐use const and let
+
 ⭐ssh tunneling & installing updated from github directly
 can tiles just keep track of their character and data if they're in a matrix?
 find an optimized ordering tiles method. Should chunks be 2d matrixes with a 1d matrix inside?

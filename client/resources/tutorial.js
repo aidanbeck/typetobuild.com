@@ -2,7 +2,7 @@
 // handles button prompts
 // uses mental checkpoint's textures https://thoseawesomeguys.com/prompts/
 
-var TUTORIAL = {
+const TUTORIAL = {
 
     rightDragCount: 0,
     leftDragCount: 0,

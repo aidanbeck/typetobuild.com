@@ -16,6 +16,6 @@
 //   contextMenu.style.display = "none";
 // });
 
-var MENU = {
+const MENU = {
     
 }

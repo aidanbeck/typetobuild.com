@@ -3,7 +3,7 @@
 // currently this is just their coordinates
 // eventually it will be username, inventory, stats, etc
 
-var YOU = {
+const YOU = {
     
     x:0,
     y:0,

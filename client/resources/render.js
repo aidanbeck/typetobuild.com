@@ -2,7 +2,7 @@
 // handles rendering of all sorts
 // also handles rotation, distance, and box code
 
-var RENDER = {    
+const RENDER = {    
     
     //perspective vars
     tileRes: 30,

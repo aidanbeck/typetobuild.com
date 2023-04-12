@@ -1,5 +1,5 @@
 
-var online = true;
+const online = true;
 //const socket = io('http://typetobuild.com');
 const socket = io('http://localhost:8080');
 

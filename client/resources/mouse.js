@@ -6,7 +6,7 @@
 
 //this also deals a lot with viewing angle
 
-var MOUSE = {
+const MOUSE = {
     
     drag: {
         origin: {
@@ -253,7 +253,7 @@ document.addEventListener("dblclick", MOUSE.mouseDouble);
 document.addEventListener('wheel', MOUSE.mouseWheel);
 
 worldCanvas.focus();
-var MOBILE = {
+const MOBILE = {
 
     touchDown: function (event) {
 
@@ -306,7 +306,7 @@ document.addEventListener("touchmove", MOBILE.touchMove);
 document.addEventListener("touchend", MOBILE.touchUp);
 
 // Check if the user is on a mobile device
-var isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
 
 if (isMobile) {
 
@@ -315,7 +315,7 @@ if (isMobile) {
     RENDER.tileRes = 60;
 
   // Create the popup element
-  var popup = document.createElement('div');
+  let popup = document.createElement('div');
   popup.style.position = 'fixed';
   popup.style.top = '12.5%';
   popup.style.left = '12.5%';
@@ -329,7 +329,7 @@ if (isMobile) {
   popup.style.textAlign = 'center';
 
   // Create the message element
-  var message = document.createElement('h1');
+  let message = document.createElement('h1');
   message.textContent = "Mobile use is not currently operational, sorry!! Please feel free to play on a desktop until we get it working.";
   popup.addEventListener('click', function() {
     popup.remove();

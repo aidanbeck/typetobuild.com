@@ -2,7 +2,7 @@
 // handles the text adventure locations system
 
 //links should be array for everything, and certain classes will let certain indexes have certain purposes
-var EVENT = {
+const EVENT = {
     
     main: function () {
 

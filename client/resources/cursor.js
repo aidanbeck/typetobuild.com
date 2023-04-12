@@ -1,7 +1,7 @@
 // cursor.js
 // handles the selection cursor
 
-var CURSOR = {
+const CURSOR = {
     
     select: {x:0, y:0, z:0, color: "rgb(232,236,251)"},
 
