@@ -45,8 +45,8 @@ ALPHA 0.8
 ✅-removed original array of tiles
 ✅-have a client keep track of chunks it should be loading
 ✅-have the client only render chunks it is currently loading
+✅-remove initial world download
 
-⏰-have the server only send spawn chunks initially
 ⏰-have client request chunks, that are then checked and sent
 ⏰-send tile updates to clients loading the chunk that it's in, no others. (Each chunk should keep track of the players loading it?)
 ⏰-if nothing is clicked, divide the world polygon to find the ground tile

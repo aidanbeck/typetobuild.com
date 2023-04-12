@@ -75,7 +75,7 @@ const MOUSE = {
         let y = MOUSE.startViewY - (MOUSE.drag.origin.y/speed - MOUSE.drag.endPoint.y/speed);
 
         let rotated = RENDER.rotate(MOUSE.startViewX, MOUSE.startViewY, x, y, -RENDER.rotation);
-
+        
         YOU.x = rotated.x;
         YOU.y = rotated.y;
         
