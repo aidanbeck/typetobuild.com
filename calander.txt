@@ -38,65 +38,57 @@ There are 19 days remaining, 10 features to add + testing
 ✅-ask Kry to test latency
 ✅-esc goes to 0,0
 
+ALPHA 0.8
 ✅-moved online flag & added commented socket const
 ✅-fix esc to select center bug
 ✅-remove bloat images
 ✅-removed redundant socket line thanks to lightningWB
+✅-fixed debug mode being accidentally left on
 
-CHUNK RANGE
--have a client keep track of chunks it should be loading & request chunks, that are then checked and granted.~
--send tile updates to clients loading the chunk that it's in, no others. Each chunk should keep track of the players loading it?
--server should only send objects you can see~
-
-OPTIMOZATION
--find an optimized ordering tiles method. Should chunks be 2d matrixes with a 1d matrix inside?
--let LightningWB stress test 
-
-SELECT TILE
--create an optimized select tile
--if nothing is clicked, divide the world polygon to find the ground tile
-
-UI / UX
--controls hints system
--information tab
--fix speed & zoom & things affected by fontPx
-
----PROMOTIONAL---
-✅Youtube channel branding
-✅Host the server
-✅Should it be an open or closed alpha?
-Make Youtube Videos? <beginner's guide < nin ghosts < firewatch
-Advertise to Reddit?
-Make a Trailer?
-Advertise at college? on the story & stuff? real life fliers?
+⏰-have a client keep track of chunks it should be loading & request chunks, that are then checked and granted.~
+⏰-send tile updates to clients loading the chunk that it's in, no others. Each chunk should keep track of the players loading it?
+⏰-if nothing is clicked, divide the world polygon to find the ground tile
+⏰-controls hints system. should WAIT before notifying player
 
 ---BONUS FEATURES---
 
-FEEDBACK
+CODE
+⭐use const and let
+⭐events console.log
+⭐ssh tunneling & installing updated from github directly
+can tiles just keep track of their character and data if they're in a matrix?
+find an optimized ordering tiles method. Should chunks be 2d matrixes with a 1d matrix inside?
+create an optimized select tile
+
+BUGS
 occasional losing editing abilities bug
 tiles dont load right away
+alt does weird things on browsers
+fix speed & zoom & things affected by fontPx
+server should not send objects/updates unless they are in render distance
 
+FEATURES
+⭐See yourself & other players
+⭐3d lines instead of / < - | _ : ctx.lineCap = 'round';
 Object culling
-~mobile support
-See yourself & other players
-3d lines instead of / < - | _ : ctx.lineCap = 'round';
+mobile support
 Dark Mode
 Colors
 world generation
--
+What if there was some ui thing to make special characters more convenient to use
 See Player Cursors
 Cursor colors
-Integrate feedback
 flying in creativewith middle click? maybe in survival it's looking up and down
 ctrl+arrow should do an animation that rotates the screen 90 degrees
--
-copy null errors
-can tiles just keep track of their character and data if they're in a matrix?
+"special" tile can have an outline
+information tab?
 
 SURVIVAL FEATURES
-stamina bar
-energy & food
-events
+⭐stamina
+looting + temporary inventory
+inventory
+crafting
+events?
 
 
 
@@ -109,5 +101,3 @@ use requestAnimationFrame
 use for...of (?) for iterating over arrays
 "Avoid unnecessary calculations and lookups in loops by storing frequently used values in variables."
 error handling code
-
-"special" tile can have an outline
