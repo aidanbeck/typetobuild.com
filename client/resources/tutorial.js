@@ -18,7 +18,7 @@ const TUTORIAL = {
 
             if (TUTORIAL.rightDragCount < 20) {
 
-                context.fillStyle = gradient;
+                //context.fillStyle = gradient;
                 context.fillRect(0, 0, 250, 200);
 
                 context.fillStyle = "black";

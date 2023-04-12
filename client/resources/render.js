@@ -168,9 +168,9 @@ const RENDER = {
     },
     
     chunks: function() {
-        for (let i in TILES.chunks) {
+        for (let i in YOU.loadedChunks) {
 
-            RENDER.objects(TILES.chunks[i]);
+            RENDER.objects(TILES.chunks[YOU.loadedChunks[i]]);
 
         }
     },

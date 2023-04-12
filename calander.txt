@@ -41,9 +41,14 @@ ALPHA 0.8
 ✅-fixed debug mode being accidentally left on
 ✅-remove events console.log
 ✅-use const and let variables
+✅-replaced "Chunk 0" with "loading tiles"
+✅-removed original array of tiles
+✅-have a client keep track of chunks it should be loading
+✅-have the client only render chunks it is currently loading
 
-⏰-have a client keep track of chunks it should be loading & request chunks, that are then checked and granted.~
-⏰-send tile updates to clients loading the chunk that it's in, no others. Each chunk should keep track of the players loading it?
+⏰-have the server only send spawn chunks initially
+⏰-have client request chunks, that are then checked and sent
+⏰-send tile updates to clients loading the chunk that it's in, no others. (Each chunk should keep track of the players loading it?)
 ⏰-if nothing is clicked, divide the world polygon to find the ground tile
 ⏰-controls hints system. should WAIT before notifying player
 
@@ -55,10 +60,10 @@ create an optimized select tile
 
 BUGS
 occasional losing editing abilities bug
-tiles dont load right away
 alt does weird things on browsers
 fix speed & zoom & things affected by fontPx
 server should not send objects/updates unless they are in render distance
+weird box rendered to the side
 
 FEATURES
 ⭐See yourself & other players
@@ -82,8 +87,14 @@ looting + temporary inventory
 inventory
 crafting
 events?
+accounts
 
-
+OTHER
+-get SSL certificate
+-host on aws?
+-use cloudfare
+-create tumblr dev log
+-advertise
 
 -Code Maintence-
 Split up server index.js

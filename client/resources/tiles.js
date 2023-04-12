@@ -4,6 +4,7 @@
 const TILES = {
 
     chunkSize: 8,
+    chunkRange: 8+1,
 
     chunks: {
         '0,0': [{char: 'Loading Tiles...', color: 'rgb(0,0,0)', x: 0, y: 0, z: 0}]

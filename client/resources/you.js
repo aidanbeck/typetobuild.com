@@ -8,18 +8,28 @@ const YOU = {
     x:0,
     y:0,
     z:0,
-    
+
     target: {
-        x: 0,
-        y: 0,
-        z: 0
+        x:0,
+        y:0,
+        z:0
     },
     
+    loadedChunks: ["0|0"],
     
     move: function (x,y) {
 
-        x = Math.floor(YOU.x / 8);
-        y = Math.floor(YOU.y / 8);
+        x = Math.floor(YOU.x / TILES.chunkSize);
+        y = Math.floor(YOU.y / TILES.chunkSize);
+
+        YOU.loadedChunks = [];
+
+        for (let i = x-TILES.chunkRange+1; i < x+TILES.chunkRange; i++) {
+            for (let j = y-TILES.chunkRange+1; j < y+TILES.chunkRange; j++) {
+                YOU.loadedChunks[YOU.loadedChunks.length] = i + "," + j;
+            }
+        }
+
 
         if (x > 0) {
             x = "+" + x;
