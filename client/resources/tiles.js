@@ -3,12 +3,10 @@
 
 const TILES = {
 
-    array: [{char: 'w', color: 'rgb(0,0,0)', x: 0, y: 0, z: 0}],
-    
     chunkSize: 8,
 
     chunks: {
-        '0,0': [{char: 'CHUNK 0', color: 'rgb(0,0,0)', x: 0, y: 0, z: 0}]
+        '0,0': [{char: 'Loading Tiles...', color: 'rgb(0,0,0)', x: 0, y: 0, z: 0}]
     },
 
     doesChunkExist: function (x,y) { //temporarily needed, because if chunk does not exist on user side it needs to be made on user side

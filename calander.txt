@@ -1,12 +1,4 @@
-What needs to get done before the alpha launches?
-There are 40 days remaining
-There are 37 days remaining
-There are 26 days remaining, 11 features to add
-There are 24 days remaining, 17 features to add 💀
-There are 23 days remaining, 10 features to add + testing
-There are 22 days remaining, 9 features to add + testing
-There are 19 days remaining, 10 features to add + testing
-
+BEFORE PUBLIC RELEASE
 ✅Node.JS packet system
 ✅-scrolling should JUST change zoom
 ✅-left click + drag should pan screen
@@ -38,6 +30,9 @@ There are 19 days remaining, 10 features to add + testing
 ✅-ask Kry to test latency
 ✅-esc goes to 0,0
 
+What needs to get done before alpha 0.8 launches?
+There are technically 26 days remaining, and 8 features to add
+
 ALPHA 0.8
 ✅-moved online flag & added commented socket const
 ✅-fix esc to select center bug
@@ -52,11 +47,8 @@ ALPHA 0.8
 ⏰-if nothing is clicked, divide the world polygon to find the ground tile
 ⏰-controls hints system. should WAIT before notifying player
 
----BONUS FEATURES---
-
 CODE
-
-⭐ssh tunneling & installing updated from github directly
+⭐ssh tunneling & installing update from github directly
 can tiles just keep track of their character and data if they're in a matrix?
 find an optimized ordering tiles method. Should chunks be 2d matrixes with a 1d matrix inside?
 create an optimized select tile
