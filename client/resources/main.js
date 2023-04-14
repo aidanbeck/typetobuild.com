@@ -14,6 +14,7 @@ document.body.style.cursor = "&";
 
 const context = worldCanvas.getContext("2d");
 context.lineWidth = 1;
+context.lineCap = 'round';
 
 //run once
 EVENT.main();

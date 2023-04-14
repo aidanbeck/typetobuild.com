@@ -204,7 +204,7 @@ const RENDER = {
     },
     
     //draws a shape from vertices
-    drawFace: function (vertices) {
+    drawShape: function (vertices) {
         
         context.beginPath();
   
@@ -216,6 +216,25 @@ const RENDER = {
           }
   
         context.stroke();
+    },
+
+    drawLine: function (start, end, thickness) {
+        context.lineWidth = thickness;
+        
+        context.moveTo(start.x, start.y);
+        context.lineTo(end.x, end.y);
+        context.stroke();
+
+        context.lineWidth = 1;
+    },
+
+    generateCharModel: function(x,y,z,char) {
+
+        const underscoreNorthSouth = {
+            start: 0,
+            end: 0,
+        }
+
     },
     
     generateBox: function (x,y,z,length,width,height) {
@@ -279,7 +298,7 @@ const RENDER = {
                     faces[a][j].z
                 );
             }
-            RENDER.drawFace(faces[a]);
+            RENDER.drawShape(faces[a]);
         }
         
     },

@@ -48,27 +48,34 @@ ALPHA 0.8
 ✅-remove initial world download
 ✅-removed "guideance" box
 
-⏰-have client request chunks, that are then checked and sent
-⏰-send tile updates to clients loading the chunk that it's in, no others. (Each chunk should keep track of the players loading it?)
-⏰-if nothing is clicked, divide the world polygon to find the ground tile
-⏰-controls hints system. should WAIT before notifying player
-
 CODE
 ⭐ssh tunneling & installing update from github directly
+⏰-have client request chunks, that are then checked and sent
+⏰-send tile updates to clients loading the chunk that it's in, no others. (Each chunk should keep track of the players loading it?)
 can tiles just keep track of their character and data if they're in a matrix?
 find an optimized ordering tiles method. Should chunks be 2d matrixes with a 1d matrix inside?
 create an optimized select tile
 
 BUGS
+⭐fix shift + enter
+⏰fix speed & zoom & things affected by fontPx
 occasional losing editing abilities bug
 alt does weird things on browsers
-fix speed & zoom & things affected by fontPx
 server should not send objects/updates unless they are in render distance
 weird box rendered to the side
 
+FEEDBACK
+make text further away smaller & lighter
+larger/adjustable view distance
+make text perspective projected
+make text true 3d, placeable at any angle
+
 FEATURES
+⭐-if nothing is clicked, divide the world polygon to find the ground tile
+⭐compass, some way to tell direction
 ⭐See yourself & other players
 ⭐3d lines instead of / < - | _ : ctx.lineCap = 'round';
+⏰-controls hints system. should WAIT before notifying player
 Object culling
 mobile support
 Dark Mode
