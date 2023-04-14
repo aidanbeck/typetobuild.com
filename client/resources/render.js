@@ -322,7 +322,7 @@ const RENDER = {
 
         
         if (typeof CURSOR.radiusTiles[0] !== 'undefined') {
-            RENDER.drawFace(CURSOR.radiusTiles[CURSOR.radiusTiles.length-1].face);
+            RENDER.drawShape(CURSOR.radiusTiles[CURSOR.radiusTiles.length-1].face);
         }
         
         context.strokeStyle = "black";//'#E8ECFB';

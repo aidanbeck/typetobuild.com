@@ -34,6 +34,14 @@ What needs to get done before alpha 0.8 launches?
 There are technically 26 days remaining, and 8 features to add
 
 ALPHA 0.8
+
+-significantly increased optimization by only rendering visible chunks
+-pressing esc now centers the cursor, previously it would break typing
+-"Loading Tiles..." now displays instead of "CHUNK 0" while the world is downloading
+-removed the smaller perspective guidance square
+-other internal fixes and organization
+
+
 ✅-moved online flag & added commented socket const
 ✅-fix esc to select center bug
 ✅-remove bloat images
