@@ -55,6 +55,7 @@ ALPHA 0.8
 ✅-have the client only render chunks it is currently loading
 ✅-remove initial world download
 ✅-removed "guideance" box
+✅-changed default zoom
 
 CODE
 ⭐ssh tunneling & installing update from github directly

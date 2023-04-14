@@ -5,7 +5,7 @@
 const RENDER = {    
     
     //perspective vars
-    tileRes: 30,
+    tileRes: 50,
     fontPx: worldCanvas.height / 15, //30
     rotation: 0,
     tilt: 1,
