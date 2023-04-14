@@ -40,7 +40,8 @@ ALPHA 0.8
 -"Loading Tiles..." now displays instead of "CHUNK 0" while the world is downloading
 -removed the smaller perspective guidance square
 -other internal fixes and organization
-
+-changed default zoom
+-added a link to tumblr, which will act as a devlog and changelog history
 
 ✅-moved online flag & added commented socket const
 ✅-fix esc to select center bug
@@ -56,6 +57,7 @@ ALPHA 0.8
 ✅-remove initial world download
 ✅-removed "guideance" box
 ✅-changed default zoom
+✅-added (but hid) some tutorial code in tutorial.js
 
 CODE
 ⭐ssh tunneling & installing update from github directly

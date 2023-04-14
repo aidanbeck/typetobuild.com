@@ -18,25 +18,25 @@ const TUTORIAL = {
 
             if (TUTORIAL.rightDragCount < 20) {
 
-                //context.fillStyle = gradient;
-                context.fillRect(0, 0, 250, 200);
+                // //context.fillStyle = gradient;
+                // context.fillRect(0, 0, 250, 200);
 
-                context.fillStyle = "black";
+                // context.fillStyle = "black";
 
-                context.font = "25px Courier New";
-                context.fillText(
-                    "Rotate Screen",
-                    25,
-                    65
-                );
+                // context.font = "25px Courier New";
+                // context.fillText(
+                //     "Rotate Screen",
+                //     25,
+                //     65
+                // );
 
-                context.font = "bold 30px Courier New";
-                context.drawImage(mouseRightKeyDark, 20, 40+40, 40, 40)
-                context.fillText(
-                    " + DRAG",
-                    50,
-                    65+40
-                );
+                // context.font = "bold 30px Courier New";
+                // context.drawImage(mouseRightKeyDark, 20, 40+40, 40, 40)
+                // context.fillText(
+                //     " + DRAG",
+                //     50,
+                //     65+40
+                // );
 
             }
             else if (TUTORIAL.leftDragCount < 20) {
