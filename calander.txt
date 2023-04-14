@@ -58,6 +58,7 @@ ALPHA 0.8
 ✅-removed "guideance" box
 ✅-changed default zoom
 ✅-added (but hid) some tutorial code in tutorial.js
+✅-game renders on world download
 
 CODE
 ⭐ssh tunneling & installing update from github directly
