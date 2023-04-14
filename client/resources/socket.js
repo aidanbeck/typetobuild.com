@@ -9,7 +9,7 @@ socket.on('worldDownload', worldChunks => {
     TILES.chunks = worldChunks;
   }
   
-
+  RENDER.update();
 
 });
 

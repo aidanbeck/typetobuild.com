@@ -32,3 +32,5 @@ setInterval(function() {
     
     
 }, 50);
+
+RENDER.update();
