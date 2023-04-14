@@ -46,6 +46,7 @@ ALPHA 0.8
 ✅-have a client keep track of chunks it should be loading
 ✅-have the client only render chunks it is currently loading
 ✅-remove initial world download
+✅-removed "guideance" box
 
 ⏰-have client request chunks, that are then checked and sent
 ⏰-send tile updates to clients loading the chunk that it's in, no others. (Each chunk should keep track of the players loading it?)

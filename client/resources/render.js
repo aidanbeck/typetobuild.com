@@ -308,7 +308,7 @@ const RENDER = {
         
         context.strokeStyle = "black";//'#E8ECFB';
 
-        RENDER.box(YOU.x-15,YOU.y-15,0,31,31,0);
+        //RENDER.box(YOU.x-15,YOU.y-15,0,31,31,0);
         
         RENDER.box(YOU.x-(15*4),YOU.y-(15*4),0,2*(15*4),2*(15*4),0);
     },
