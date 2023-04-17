@@ -165,18 +165,16 @@ io.on('connection', (socket) => { //listen to connection
 
     socket.on('moveUpload', (coords) => {
 
-
-
         const vector = distance(coords, socket.data.coords);
         if (vector > 500) {
             
             //temporary code, push 500 towards the intended goal.
-            let unitX = (socket.data.coords.x - coords.x) / vector;
-            let unitY = (socket.data.coords.y - coords.y) / vector;
-            let displacementX = unitX * 500;
-            let displacementY = unitY * 500;
-            socket.data.coords.x = coords.x + displacementX;
-            socket.data.coords.y = coords.y + displacementY;
+            // let unitX = (socket.data.coords.x - coords.x) / vector;
+            // let unitY = (socket.data.coords.y - coords.y) / vector;
+            // let displacementX = unitX * 500;
+            // let displacementY = unitY * 500;
+            // socket.data.coords.x = coords.x + displacementX;
+            // socket.data.coords.y = coords.y + displacementY;
 
             socket.emit('rubberBand', socket.data.coords);
         } else {

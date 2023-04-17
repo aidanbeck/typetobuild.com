@@ -69,10 +69,10 @@ find an optimized ordering tiles method. Should chunks be 2d matrixes with a 1d 
 create an optimized select tile
 
 BUGS
-⭐fix shift + enter
+⭐fix shift + enter AND change to pgUp & pgDn
 ⏰fix speed & zoom & things affected by fontPx
 occasional losing editing abilities bug
-alt does weird things on browsers
+alt does weird things on browsers, defocuses tab on firefox. tab?
 server should not send objects/updates unless they are in render distance
 weird box rendered to the side
 
@@ -81,6 +81,19 @@ make text further away smaller & lighter
 larger/adjustable view distance
 make text perspective projected
 make text true 3d, placeable at any angle
+-
+some way to see tall structures past render distance
+change vertical distance between characters (slider? fixed with 3d?)
+player gets pulled back towards center
+teleporting hacks work
+retina displays break movement speed, coherent fixed
+make backspace work like ywot?
+moving cursor off screen makes you move
+doesn't work with chrome trackpad, zooms in and out
+we want enter key functionality
+-
+ctrl+arrow keys should rotate the camera
+something else should move you
 
 FEATURES
 ⭐-if nothing is clicked, divide the world polygon to find the ground tile
@@ -125,3 +138,6 @@ use requestAnimationFrame
 use for...of (?) for iterating over arrays
 "Avoid unnecessary calculations and lookups in loops by storing frequently used values in variables."
 error handling code
+
+use WebGl for rendering?
+cache characters instead of rasterizing them each time
