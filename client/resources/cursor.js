@@ -64,23 +64,25 @@ const CURSOR = {
            CURSOR.select.z = 0;
        }
 
-       //the reason I am commenting this out is because the cursor being outside the box can be a handy visual indicator of movement if the space is empty
+       const flooredX = Math.floor(YOU.x);
+       const flooredY = Math.floor(YOU.y);
 
-    //    if (CURSOR.select.z > 30) {
-    //        CURSOR.select.z = 30;
-    //    }
-    //    if (CURSOR.select.x < -15) {
-    //        CURSOR.select.x = -15;
-    //    }
-    //    if (CURSOR.select.x > 15) {
-    //        CURSOR.select.x = 15;
-    //    }
-    //    if (CURSOR.select.y < -15) {
-    //        CURSOR.select.y = -15;
-    //    }
-    //    if (CURSOR.select.y > 15) {
-    //        CURSOR.select.y = 15;
-    //    }
+       //the rest of these moves you
+       if (CURSOR.select.z > 64) {
+           CURSOR.select.z = 64;
+       }
+       if (CURSOR.select.x == flooredX - 60) {
+           YOU.x -= 1;
+       }
+       if (CURSOR.select.x == flooredX + 60) {
+        YOU.x += 1;
+       }
+       if (CURSOR.select.y == flooredY - 60) {
+        YOU.y -= 1;
+       }
+       if (CURSOR.select.y == flooredY + 60) {
+        YOU.y += 1;
+       }
         
     },
     

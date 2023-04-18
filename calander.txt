@@ -56,22 +56,28 @@ ALPHA 0.9
 ✅-Disabled pinch to zoom, which messed up the actual zoom
 ✅-fixed zoom speed on retina displays (thanks coherent)
 ✅-switched localhosting to port 80
+✅-moving a cursor off screen with arrow keys now moves you
+✅-RENDER.viewDistance is now a changable variable
+✅-removed ghost cursor
+✅-Tab now toggles the cursor axis
+✅-added an indicator line pointing north
+✅-changed the color of the border square
+✅-added highlighter mode
+✅-changed depth moving from shift and enter to pageUp and pageDown
+✅-fixed depth moving issues
 
 CODE
-⭐ssh tunneling & installing update from github directly
-⏰-have client request chunks, that are then checked and sent
-⏰-send tile updates to clients loading the chunk that it's in, no others. (Each chunk should keep track of the players loading it?)
-can tiles just keep track of their character and data if they're in a matrix?
-find an optimized ordering tiles method. Should chunks be 2d matrixes with a 1d matrix inside?
+🔁ssh tunneling & installing update from github directly
+🔁-have client request chunks, that are then checked and sent
+🔁-send tile updates to clients loading the chunk that it's in, no others. (Each chunk should keep track of the players loading it?)
+🔁can tiles just keep track of their character and data if they're in a matrix?
+🔁find an optimized ordering tiles method. Should chunks be 2d matrixes with a 1d matrix inside?
 create an optimized select tile
 
 BUGS
-⭐fix shift + enter AND change to pgUp & pgDn
 ⏰fix speed & zoom & things affected by fontPx
 occasional losing editing abilities bug
-alt does weird things on browsers, defocuses tab on firefox. tab?
-server should not send objects/updates unless they are in render distance
-weird box rendered to the side
+🔁server should not send objects/updates unless they are in render distance
 
 FEEDBACK
 make text further away smaller & lighter
@@ -79,17 +85,14 @@ make text perspective projected
 make text true 3d, placeable at any angle
 some way to see tall structures past render distance
 something else should move you
-options menu
--
-larger/adjustable view distance
-player gets pulled back towards center
-moving cursor off screen should make you move
+options menu: view distance, debug, backspace, RENDER.tileScale.z
 doesn't work with chrome trackpad, zooms in and out
-we want enter key functionality
 -
+player gets pulled back towards center
+we want enter key functionality
 ctrl+arrow keys should rotate the camera
-a way to dim all characters not on your cursor's plane
 browser zoom is janky and weird
+-button for highlighter mode
 
 FEATURES
 ⭐-if nothing is clicked, divide the world polygon to find the ground tile

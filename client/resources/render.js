@@ -11,6 +11,10 @@ const RENDER = {
     tilt: 1,
     renderTilt: 1,
 
+    viewDistance: 60,
+
+    highlighterMode: true,
+
     tileScale: {
         x: 0.6,
         y: 0.6,
@@ -35,8 +39,9 @@ const RENDER = {
             RENDER.setFont();
             RENDER.setupFrame();
             RENDER.tiltPerspective();
-            RENDER.chunks();
+            
             RENDER.selected();
+            RENDER.chunks();
             RENDER.UI();
 
             DEBUG.drawScreen();
@@ -154,14 +159,25 @@ const RENDER = {
     //render a single character
     character: function (tile, i) {
         
-        context.fillStyle = tile.color;
+        context.fillStyle = "black";//tile.color;
         context.font = RENDER.fontPx + "px Courier New"; //can this be cut for optimization?
 
         let canvasCoordinate = RENDER.screenPos(tile.x+0.5,tile.y+0.5,tile.z);
         const half = context.measureText(tile.char).width / 2;
         canvasCoordinate.x -= half;
         
-        if (Math.abs(tile.x-YOU.x) < 60 && Math.abs(tile.y-YOU.y) < 60) { //if within render distance
+        const withinRenderDistance = Math.abs(tile.x-YOU.x) < RENDER.viewDistance && Math.abs(tile.y-YOU.y) < RENDER.viewDistance;
+
+        const horizontalOutlier = CURSOR.plane.mode == "horizontal" && tile.z != CURSOR.select.z;
+        const xOutlier = CURSOR.plane.mode == "vertical" && CURSOR.plane.facing[1] == "x" && tile.x != CURSOR.select.x;
+        const yOutlier = CURSOR.plane.mode == "vertical" && CURSOR.plane.facing[1] == "y" && tile.y != CURSOR.select.y;
+        const outlier = horizontalOutlier || xOutlier || yOutlier;
+    
+        if (RENDER.highlighterMode && outlier) {
+            context.fillStyle = '#e6e6e6';
+        }
+
+        if (withinRenderDistance) {
 
             context.fillText(
                 tile.char,
@@ -198,7 +214,7 @@ const RENDER = {
 
             if (tile.char == "box") {
                 context.strokeStyle = "black";//tile.color;
-                RENDER.box(tile.x,tile.y,tile.z,1,1,1);
+                //RENDER.box(tile.x-YOU.x,tile.y-YOU.y,tile.z,1,1,1);
             } else {
                 RENDER.character(trueTile,i);
             }
@@ -312,6 +328,10 @@ const RENDER = {
     //cursor and selected plane
     selected: function() {
         
+        context.strokeStyle = "#bfbfbf";//'#E8ECFB';
+        RENDER.box(YOU.x-(15*4),YOU.y-(15*4),0,2*(15*4),2*(15*4),0); //box
+        RENDER.box(YOU.x,YOU.y+(15*4)-2,0,4,0,0); //notch
+
         context.strokeStyle = "black";//CURSOR.select.color;
         
         //3d cursor
@@ -331,11 +351,7 @@ const RENDER = {
             RENDER.drawShape(CURSOR.radiusTiles[CURSOR.radiusTiles.length-1].face);
         }
         
-        context.strokeStyle = "black";//'#E8ECFB';
-
-        //RENDER.box(YOU.x-15,YOU.y-15,0,31,31,0);
         
-        RENDER.box(YOU.x-(15*4),YOU.y-(15*4),0,2*(15*4),2*(15*4),0);
     },
     
 }

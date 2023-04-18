@@ -41,43 +41,49 @@ const KEYBOARD = {
         }
         
         //if enter
-        else if (key == "Enter") { //could instead use a depth mover in cursor
+        else if (key == "PageUp") { //could instead use a depth mover in cursor
 
             if (CURSOR.plane.mode == "horizontal") {
                 CURSOR.select.z += 1;
             }
-    
-            else if (CURSOR.plane.facing[0] == "-") {
-                CURSOR.select.z -= 1;
-            }
-    
-            else if (CURSOR.plane.facing[1] == "x") {
+            else if (CURSOR.plane.facing == "+x") {
                 CURSOR.select.x += 1;
             }
-            else {
+            else if (CURSOR.plane.facing == "-x") {
+                CURSOR.select.x -= 1;
+            }
+            else if (CURSOR.plane.facing == "+y") {
                 CURSOR.select.y += 1;
             }
+            else if (CURSOR.plane.facing == "-y") {
+                CURSOR.select.y -= 1;
+            }
+
+            CURSOR.correctSelect();
         }
 
         //if Right Shift
-        else if (event.code == "ShiftRight") { //could instead use a depth mover in cursor
+        else if (event.code == "PageDown") { //could instead use a depth mover in cursor
 
 
 
             if (CURSOR.plane.mode == "horizontal") {
                 CURSOR.select.z += -1;
             }
-    
-            else if (CURSOR.plane.facing[0] == "-") {
-                CURSOR.select.z -= -1;
-            } 
-    
-            else if (CURSOR.plane.facing[1] == "x") {
-                CURSOR.select.x += -1;
+            else if (CURSOR.plane.facing == "+x") {
+                CURSOR.select.x -= 1;
             }
-            else {
-                CURSOR.select.y += -1;
+            else if (CURSOR.plane.facing == "-x") {
+                CURSOR.select.x += 1;
             }
+            else if (CURSOR.plane.facing == "+y") {
+                CURSOR.select.y -= 1;
+            }
+            else if (CURSOR.plane.facing == "-y") {
+                CURSOR.select.y += 1;
+            }
+
+            CURSOR.correctSelect();
         }
 
         //if arrow
@@ -104,14 +110,8 @@ const KEYBOARD = {
             });
         }
         
-        //tab box
-        else if (key == "Tab") {
-            TILES.add("box");
-            CURSOR.moveSelect(1,0); //move cursor one to the right
-        }
-
         //if Alt
-        else if (key == "Alt") {
+        else if (key == "Alt" || key == "Tab") {
 
             if (CURSOR.plane.mode == "horizontal") {
                 CURSOR.plane.mode = "vertical";
