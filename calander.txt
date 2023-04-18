@@ -62,9 +62,10 @@ ALPHA 0.9
 ✅-Tab now toggles the cursor axis
 ✅-added an indicator line pointing north
 ✅-changed the color of the border square
-✅-added highlighter mode
+✅-added highlighter mode using insert button
 ✅-changed depth moving from shift and enter to pageUp and pageDown
 ✅-fixed depth moving issues
+✅-ctrl+arrow keys rotate camera
 
 CODE
 🔁ssh tunneling & installing update from github directly
@@ -87,12 +88,10 @@ some way to see tall structures past render distance
 something else should move you
 options menu: view distance, debug, backspace, RENDER.tileScale.z
 doesn't work with chrome trackpad, zooms in and out
--
-player gets pulled back towards center
-we want enter key functionality
-ctrl+arrow keys should rotate the camera
 browser zoom is janky and weird
--button for highlighter mode
+-
+player gets pulled back towards center: need to test
+we want enter key functionality
 
 FEATURES
 ⭐-if nothing is clicked, divide the world polygon to find the ground tile
@@ -112,6 +111,7 @@ flying in creativewith middle click? maybe in survival it's looking up and down
 ctrl+arrow should do an animation that rotates the screen 90 degrees
 "special" tile can have an outline
 information tab?
+less jankey ctrl+arrows
 
 SURVIVAL FEATURES
 ⭐stamina

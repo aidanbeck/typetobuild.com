@@ -39,6 +39,15 @@ const KEYBOARD = {
         else if (key[0] == "F" && key.length > 1) {
             KEYBOARD.fnKey(key);
         }
+
+        //if insert
+        else if (key == "Insert") {
+            if (RENDER.highlighterMode) {
+                RENDER.highlighterMode = false;
+            } else {
+                RENDER.highlighterMode = true;
+            }
+        }
         
         //if enter
         else if (key == "PageUp") { //could instead use a depth mover in cursor
@@ -90,7 +99,20 @@ const KEYBOARD = {
         else if (key.startsWith("Arrow")) {
             
             if (event.ctrlKey) { //eventually this could be used to skip spaces, like in text docs
-                KEYBOARD.arrow(key);
+                
+                if (key == "ArrowRight") {
+                    RENDER.rotation += 2;
+                }
+                else if (key == "ArrowLeft") {
+                    RENDER.rotation -= 2;
+                }
+                else if (key == "ArrowUp") {
+                    RENDER.tilt += 2;
+                }
+                else if (key == "ArrowDown") {
+                    RENDER.tilt -= 2;
+                }
+
             }
             else if (event.shiftKey) { //eventually this could be used to highlight spaces, like in text docs
                 KEYBOARD.arrow(key);

@@ -13,7 +13,7 @@ const RENDER = {
 
     viewDistance: 60,
 
-    highlighterMode: true,
+    highlighterMode: false,
 
     tileScale: {
         x: 0.6,
