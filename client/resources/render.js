@@ -10,6 +10,12 @@ const RENDER = {
     rotation: 0,
     tilt: 1,
     renderTilt: 1,
+
+    tileScale: {
+        x: 0.6,
+        y: 0.6,
+        z: 0.7
+    },
     
     //optimization
     override: false,
@@ -103,9 +109,9 @@ const RENDER = {
         y -= YOU.y;
 
         //change tile dimensions
-        x *= 0.6; //12/8 looks good, 1.5 feels good, should probably be variable at the top
-        y *= 0.6; //12/8
-        z *= 0.7; //12/10
+        x *= RENDER.tileScale.x; //12/8 looks good, 1.5 feels good, should probably be variable at the top
+        y *= RENDER.tileScale.y; //12/8
+        z *= RENDER.tileScale.z; //12/10
         
         const trueCenter = 0.5; //0.5 to truly center everything. update wtf does this mean?
         

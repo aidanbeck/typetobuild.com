@@ -25,8 +25,8 @@ const KEYBOARD = {
         
         //if backspace
         else if (key == "Backspace") {
+            CURSOR.moveSelect(-1,0); //move cursor one to the left
             TILES.add("remove");
-            CURSOR.moveSelect(-1,0); //move cursor one to the right
         }
 
         //space
@@ -191,20 +191,6 @@ const KEYBOARD = {
         }
         else if (key == "F10") {
             CURSOR.select.color = CURSOR.colors[9];
-        }
-        else if (key == "F11") {
-            if (DEBUG.screen) {
-                DEBUG.screen = false;
-            } else {
-                DEBUG.screen = true;
-            }
-        }
-        else if (key == "F12") {
-            if (DEBUG.rain) {
-                DEBUG.rain = false;
-            } else {
-                DEBUG.rain = true;
-            }
         }
         
     },

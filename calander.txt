@@ -30,19 +30,7 @@ BEFORE PUBLIC RELEASE
 ✅-ask Kry to test latency
 ✅-esc goes to 0,0
 
-What needs to get done before alpha 0.8 launches?
-There are technically 26 days remaining, and 8 features to add
-
 ALPHA 0.8
-
--significantly increased optimization by only rendering visible chunks
--pressing esc now centers the cursor, previously it would break typing
--"Loading Tiles..." now displays instead of "CHUNK 0" while the world is downloading
--removed the smaller perspective guidance square
--other internal fixes and organization
--changed default zoom
--added a link to tumblr, which will act as a devlog and changelog history
-
 ✅-moved online flag & added commented socket const
 ✅-fix esc to select center bug
 ✅-remove bloat images
@@ -59,6 +47,15 @@ ALPHA 0.8
 ✅-changed default zoom
 ✅-added (but hid) some tutorial code in tutorial.js
 ✅-game renders on world download
+
+ALPHA 0.9
+✅-Probably fixed teleporting hacks
+✅-RENDER.tileScale.z is now a variable that can be changed. Test around to see what looks best.
+✅-Backspace is now standard
+✅-removed f11 debug screen
+✅-Disabled pinch to zoom, which messed up the actual zoom
+✅-fixed zoom speed on retina displays (thanks coherent)
+✅-switched localhosting to port 80
 
 CODE
 ⭐ssh tunneling & installing update from github directly
@@ -78,22 +75,21 @@ weird box rendered to the side
 
 FEEDBACK
 make text further away smaller & lighter
-larger/adjustable view distance
 make text perspective projected
 make text true 3d, placeable at any angle
--
 some way to see tall structures past render distance
-change vertical distance between characters (slider? fixed with 3d?)
+something else should move you
+options menu
+-
+larger/adjustable view distance
 player gets pulled back towards center
-teleporting hacks work
-retina displays break movement speed, coherent fixed
-make backspace work like ywot?
-moving cursor off screen makes you move
+moving cursor off screen should make you move
 doesn't work with chrome trackpad, zooms in and out
 we want enter key functionality
 -
 ctrl+arrow keys should rotate the camera
-something else should move you
+a way to dim all characters not on your cursor's plane
+browser zoom is janky and weird
 
 FEATURES
 ⭐-if nothing is clicked, divide the world polygon to find the ground tile

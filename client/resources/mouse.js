@@ -130,8 +130,8 @@ const MOUSE = {
     
     getCursorPosition: function (canvas, event) { //returns mouse position, I stole most of this
         const rect = canvas.getBoundingClientRect() //get clickable element
-        const x = event.clientX - rect.left //get x coord
-        const y = event.clientY - rect.top //get y coord
+        const x = event.clientX * window.devicePixelRatio - rect.left //get x coord
+        const y = event.clientY * window.devicePixelRatio - rect.top //get y coord
 
         return {x:x,y:y}; //return coord pair
     },
