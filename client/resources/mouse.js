@@ -152,6 +152,7 @@ const MOUSE = {
         else if (event.button === 0) { //left click
 
             CURSOR.selectTile(CURSOR.radiusTiles[CURSOR.radiusTiles.length-1]);
+            CURSOR.enterSelect = Object.assign({}, CURSOR.select);
 
             MOUSE.drag.origin = MOUSE.getCursorPosition(worldCanvas, event);
             MOUSE.drag.endPoint = MOUSE.getCursorPosition(worldCanvas, event);

@@ -4,6 +4,7 @@
 const CURSOR = {
     
     select: {x:0, y:0, z:0, color: "rgb(232,236,251)"},
+    enterSelect: {x:0, y:0, z:0},
 
     plane: { //what is plane?
         mode: "horizontal", //can these be made more intuitive?

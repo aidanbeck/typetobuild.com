@@ -236,7 +236,7 @@ function distance (point1, point2) {
   }
 
 
-http.listen(80, () => console.log('listening on http://localhost:80'));
+http.listen(80, () => console.log('listening on port 80'));
 
 
 // const json = '{"noPedestrianSign":"\\uD83D\\udeb7"}'; // JSON string with surrogate pair representation of 🚷 character

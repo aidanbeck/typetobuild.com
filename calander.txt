@@ -49,6 +49,33 @@ ALPHA 0.8
 ✅-game renders on world download
 
 ALPHA 0.9
+
+Feedback for Features, Fixes, & Functionality
+
+FEATURES
+-Backspace now deletes what is behind the cursor
+-Moving a cursor out of the border will now move you with it
+-Pressing tab now changes your cursor's axis in addition to Alt
+-added an indicator line to point north
+-changed the color of the border square
+-removed debug screen
+-added highlighter mode toggleable with INSERT. This might look a bit janky because there is no depth buffer yet
+-Changing depth is now down with the Page Up and Page Down keys
+-Pressing Control and an arrow key now rotates the view angle
+-Pressing Enter now lets you type paragraphs easier
+
+FIXES
+-Teleporting hacks should no longer allow you to place tiles
+-disabled pinch to zoom, should reduce jankiness on some devices
+-fixed movement speed on retina displays (thanks Coherent)
+-removed ghost cursors from our mortal realm
+-Changing depth no longer lets you go underground
+-Changing depth now works properly no matter the view angle
+
+FUNCTIONALITY
+-the height of tiles can now be changed with variable RENDER.tileScale.z
+-render distance can now be changed with variables RENDER.viewDistance and TILES.chunkRange
+
 ✅-Probably fixed teleporting hacks
 ✅-RENDER.tileScale.z is now a variable that can be changed. Test around to see what looks best.
 ✅-Backspace is now standard
@@ -66,19 +93,22 @@ ALPHA 0.9
 ✅-changed depth moving from shift and enter to pageUp and pageDown
 ✅-fixed depth moving issues
 ✅-ctrl+arrow keys rotate camera
+✅-pressing enter now works like it does in YWOT
+✅-fixed enter not working with mouse click
 
 CODE
 🔁ssh tunneling & installing update from github directly
-🔁-have client request chunks, that are then checked and sent
-🔁-send tile updates to clients loading the chunk that it's in, no others. (Each chunk should keep track of the players loading it?)
+⭐🔁-have client request chunks, that are then checked and sent
+⭐🔁-send tile updates to clients loading the chunk that it's in, no others. (Each chunk should keep track of the players loading it?)
 🔁can tiles just keep track of their character and data if they're in a matrix?
 🔁find an optimized ordering tiles method. Should chunks be 2d matrixes with a 1d matrix inside?
 create an optimized select tile
 
 BUGS
-⏰fix speed & zoom & things affected by fontPx
-occasional losing editing abilities bug
-🔁server should not send objects/updates unless they are in render distance
+fix speed & zoom & things affected by fontPx
+occasional losing editing abilities bug?
+⭐🔁server should not send objects/updates unless they are in render distance
+players slowly get pulled back to center
 
 FEEDBACK
 make text further away smaller & lighter
@@ -89,16 +119,13 @@ something else should move you
 options menu: view distance, debug, backspace, RENDER.tileScale.z
 doesn't work with chrome trackpad, zooms in and out
 browser zoom is janky and weird
--
-player gets pulled back towards center: need to test
-we want enter key functionality
+hate speech filter
 
 FEATURES
 ⭐-if nothing is clicked, divide the world polygon to find the ground tile
-⭐compass, some way to tell direction
 ⭐See yourself & other players
-⭐3d lines instead of / < - | _ : ctx.lineCap = 'round';
-⏰-controls hints system. should WAIT before notifying player
+⭐-controls hints system. should WAIT before notifying player
+3d lines instead of / < - | _ : ctx.lineCap = 'round';
 Object culling
 mobile support
 Dark Mode
@@ -108,7 +135,6 @@ What if there was some ui thing to make special characters more convenient to us
 See Player Cursors
 Cursor colors
 flying in creativewith middle click? maybe in survival it's looking up and down
-ctrl+arrow should do an animation that rotates the screen 90 degrees
 "special" tile can have an outline
 information tab?
 less jankey ctrl+arrows

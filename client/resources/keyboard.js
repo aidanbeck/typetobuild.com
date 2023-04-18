@@ -34,6 +34,14 @@ const KEYBOARD = {
             TILES.add("remove");
             CURSOR.moveSelect(1,0); //move cursor one to the right
         }
+
+        else if (key == "Enter") {
+
+            CURSOR.select = CURSOR.enterSelect;
+            CURSOR.moveSelect(0,-1);
+            CURSOR.enterSelect = Object.assign({}, CURSOR.select);
+
+        }
         
         //if functionkey
         else if (key[0] == "F" && key.length > 1) {
@@ -49,7 +57,7 @@ const KEYBOARD = {
             }
         }
         
-        //if enter
+        //if page up
         else if (key == "PageUp") { //could instead use a depth mover in cursor
 
             if (CURSOR.plane.mode == "horizontal") {
@@ -69,9 +77,10 @@ const KEYBOARD = {
             }
 
             CURSOR.correctSelect();
+            CURSOR.enterSelect = Object.assign({}, CURSOR.select);
         }
 
-        //if Right Shift
+        //if page down
         else if (event.code == "PageDown") { //could instead use a depth mover in cursor
 
 
@@ -93,6 +102,7 @@ const KEYBOARD = {
             }
 
             CURSOR.correctSelect();
+            CURSOR.enterSelect = Object.assign({}, CURSOR.select);
         }
 
         //if arrow
@@ -119,8 +129,10 @@ const KEYBOARD = {
             } 
             else {
                 KEYBOARD.arrow(key);
+                CURSOR.enterSelect = Object.assign({}, CURSOR.select);
             }
-        
+            
+            
         }
         
         //if esc
@@ -175,11 +187,6 @@ const KEYBOARD = {
         else if (key == "ArrowDown") {
             CURSOR.moveSelect(0,-1);
         }
-
-        else if (key == "Enter") {
-
-        }
-    
     },
     
     fnKey: function (key) {
