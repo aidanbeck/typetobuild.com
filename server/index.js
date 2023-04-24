@@ -152,7 +152,7 @@ function removeTile(tile) {
 io.on('connection', (socket) => { //listen to connection
 
     console.log(socket.id + ' connected');
-    //socket.emit('worldDownload', worldChunks);
+    socket.emit('worldDownload', worldChunks);
 
     //eventually should this be in a player object? should it be tied to an account, and the token is given to the client as a cookie?
     socket.data.tilesPlacedRecently = 0;

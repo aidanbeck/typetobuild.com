@@ -1,0 +1,25 @@
+petrified_wood
+scrap_metal
+
+hammer
+wrench
+knife
+axe (hatchet)
+screwdriver
+riot shield
+
+molotov cocktail
+c4
+smoke grenade?
+
+pistol
+toothbrush
+
+flash_drive
+
+grass
+cloth
+
+bandage
+pad
+tampon

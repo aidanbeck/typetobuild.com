@@ -74,8 +74,8 @@ const MOUSE = {
         let x = MOUSE.startViewX + (MOUSE.drag.origin.x/speed - MOUSE.drag.endPoint.x/speed);
         let y = MOUSE.startViewY - (MOUSE.drag.origin.y/speed - MOUSE.drag.endPoint.y/speed);
 
-        let rotated = RENDER.rotate(MOUSE.startViewX, MOUSE.startViewY, x, y, -RENDER.rotation);
-        
+        const rotated = RENDER.rotate(MOUSE.startViewX, MOUSE.startViewY, x, y, -RENDER.rotation);
+
         YOU.x = rotated.x;
         YOU.y = rotated.y;
         
@@ -185,6 +185,10 @@ const MOUSE = {
 
         if (MOUSE.rightClickDown || MOUSE.leftClickDown) {
             MOUSE.drag.endPoint = MOUSE.getCursorPosition(worldCanvas, event) //update current mouse position
+
+            if (YOU.stamina < 1) {
+                MOUSE.mouseUp();
+            }
         }
         
         if (event.clientX < 0 || event.clientX > window.innerWidth || event.clientY < 0 || event.clientY > window.innerHeight) {

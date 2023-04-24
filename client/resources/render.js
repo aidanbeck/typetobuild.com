@@ -223,6 +223,34 @@ const RENDER = {
     
     UI: function () {
         
+        context.font = 20 + "px Courier New"; //can this be cut for optimization?
+
+        context.fillText(
+            "Health",
+            18,
+            45
+        );
+
+        context.fillText(
+            "Stamina",
+            18,
+            95
+        );
+
+        context.fillText(
+            "Hunger",
+            18,
+            145
+        );
+        
+        context.fillRect(20,50,YOU.health*2,10);
+        context.strokeRect(20-1, 50-1, 100*2+2, 10+2);
+
+        context.fillRect(20,100,YOU.stamina*2,10);
+        context.strokeRect(20-1, 100-1, 100*2+2, 10+2);
+
+        context.fillRect(20,150,YOU.hunger*2,10);
+        context.strokeRect(20-1, 150-1, 100*2+2, 10+2);
     },
     
     //draws a shape from vertices

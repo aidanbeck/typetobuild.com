@@ -49,33 +49,6 @@ ALPHA 0.8
 ✅-game renders on world download
 
 ALPHA 0.9
-
-Feedback for Features, Fixes, & Functionality
-
-FEATURES
--Backspace now deletes what is behind the cursor
--Moving a cursor out of the border will now move you with it
--Pressing tab now changes your cursor's axis in addition to Alt
--added an indicator line to point north
--changed the color of the border square
--removed debug screen
--added highlighter mode toggleable with INSERT. This might look a bit janky because there is no depth buffer yet
--Changing depth is now down with the Page Up and Page Down keys
--Pressing Control and an arrow key now rotates the view angle
--Pressing Enter now lets you type paragraphs easier
-
-FIXES
--Teleporting hacks should no longer allow you to place tiles
--disabled pinch to zoom, should reduce jankiness on some devices
--fixed movement speed on retina displays (thanks Coherent)
--removed ghost cursors from our mortal realm
--Changing depth no longer lets you go underground
--Changing depth now works properly no matter the view angle
-
-FUNCTIONALITY
--the height of tiles can now be changed with variable RENDER.tileScale.z
--render distance can now be changed with variables RENDER.viewDistance and TILES.chunkRange
-
 ✅-Probably fixed teleporting hacks
 ✅-RENDER.tileScale.z is now a variable that can be changed. Test around to see what looks best.
 ✅-Backspace is now standard
@@ -96,36 +69,38 @@ FUNCTIONALITY
 ✅-pressing enter now works like it does in YWOT
 ✅-fixed enter not working with mouse click
 
+ALPHA 1.0
+✅-fixed copy cut paste?
+
 CODE
-🔁ssh tunneling & installing update from github directly
-⭐🔁-have client request chunks, that are then checked and sent
-⭐🔁-send tile updates to clients loading the chunk that it's in, no others. (Each chunk should keep track of the players loading it?)
-🔁can tiles just keep track of their character and data if they're in a matrix?
-🔁find an optimized ordering tiles method. Should chunks be 2d matrixes with a 1d matrix inside?
+⭐have client request chunks, that are then checked and sent
+⭐send tile updates to clients loading the chunk that it's in, no others. (Each chunk should keep track of the players loading it?)
+server should not send objects/updates unless they are in render distance
+can tiles just keep track of their character and data if they're in a matrix?
+find an optimized ordering tiles method. Should chunks be 2d matrixes with a 1d matrix inside?
 create an optimized select tile
 
 BUGS
 fix speed & zoom & things affected by fontPx
-occasional losing editing abilities bug?
-⭐🔁server should not send objects/updates unless they are in render distance
-players slowly get pulled back to center
 
 FEEDBACK
+⭐panel for buttons. options menu: view distance, debug, backspace, RENDER.tileScale.z
+⭐give a bit of wiggle room to fix border typing
+⭐doesn't work with chrome trackpad, zooms in and out
+⭐browser zoom is janky and weird
+⭐players slowly get pulled back to center bug
+3d lines instead of / < - | _ : ctx.lineCap = 'round';
 make text further away smaller & lighter
 make text perspective projected
 make text true 3d, placeable at any angle
 some way to see tall structures past render distance
-something else should move you
-options menu: view distance, debug, backspace, RENDER.tileScale.z
-doesn't work with chrome trackpad, zooms in and out
-browser zoom is janky and weird
 hate speech filter
 
 FEATURES
 ⭐-if nothing is clicked, divide the world polygon to find the ground tile
-⭐See yourself & other players
 ⭐-controls hints system. should WAIT before notifying player
-3d lines instead of / < - | _ : ctx.lineCap = 'round';
+⭐information tab
+See yourself & other players
 Object culling
 mobile support
 Dark Mode
@@ -136,23 +111,30 @@ See Player Cursors
 Cursor colors
 flying in creativewith middle click? maybe in survival it's looking up and down
 "special" tile can have an outline
-information tab?
 less jankey ctrl+arrows
 
 SURVIVAL FEATURES
 ⭐stamina
-looting + temporary inventory
 inventory
+gardening
+trains
+slides
+radios
+pistons
+bikes
 crafting
 events?
 accounts
 
 OTHER
--get SSL certificate
+⭐-get SSL certificate
+-ssh tunneling & installing update from github directly
 -host on aws?
 -use cloudfare
--create tumblr dev log
--advertise
+
+LINEAR ADVERTISEMENTS
+make a youtube video
+tumblr blaze-it post
 
 -Code Maintence-
 Split up server index.js
@@ -163,6 +145,7 @@ use requestAnimationFrame
 use for...of (?) for iterating over arrays
 "Avoid unnecessary calculations and lookups in loops by storing frequently used values in variables."
 error handling code
-
 use WebGl for rendering?
-cache characters instead of rasterizing them each time
+cache characters instead of rasterizing them each time>
+use a character rendering library?
+use svg instead?
