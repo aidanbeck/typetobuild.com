@@ -147,6 +147,8 @@ const KEYBOARD = {
         //if Alt
         else if (key == "Alt" || key == "Tab") {
 
+            TUTORIAL.toggledAltCount += 1;
+
             if (CURSOR.plane.mode == "horizontal") {
                 CURSOR.plane.mode = "vertical";
             } else {
@@ -167,13 +169,17 @@ const KEYBOARD = {
 
         //else, add key
         else if (key.length == 1 && !event.ctrlKey) {
+
             TILES.add(key);
             CURSOR.moveSelect(1,0); //move cursor one to the right
+            TUTORIAL.typeToBuildCount += 1;
         }
         
     },
     
     arrow: function(key) {
+
+        TUTORIAL.arrowKeysCount += 1;
         
         if (key == "ArrowLeft") {
             CURSOR.moveSelect(-1,0);

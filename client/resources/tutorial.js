@@ -2,70 +2,96 @@
 // handles button prompts
 // uses mental checkpoint's textures https://thoseawesomeguys.com/prompts/
 
+
 const TUTORIAL = {
+
+    hint: {
+        icon: "ⓘ",
+        rightDrag: "⚠️ Right Click and Drag to look around. ⚠️",
+        leftDrag: "⚠️ Left Click and Drag to move. ⚠️",
+        typeToBuild: "⚠️ Type to build. ⚠️",
+        arrowKeys: "⚠️ Use Arrow Keys to move the cursor. ⚠️",
+        toggledAlt: "⚠️ Press Tab to change typing axis. ⚠️",
+    },
 
     rightDragCount: 0,
     leftDragCount: 0,
-    typedToBuildCount: 0,
+    typeToBuildCount: 0,
     arrowKeysCount: 0,
     toggledAltCount: 0,
-    selectCount: 0,
+
+    //select?
+    //zoom?
+    //esc?
     
     isInProgress: true,
+    seconds: 0,
+    current: "",
 
     main: function() {
         if (TUTORIAL.isInProgress) {
 
-            if (TUTORIAL.rightDragCount < 20) {
-
-                // //context.fillStyle = gradient;
-                // context.fillRect(0, 0, 250, 200);
-
-                // context.fillStyle = "black";
-
-                // context.font = "25px Courier New";
-                // context.fillText(
-                //     "Rotate Screen",
-                //     25,
-                //     65
-                // );
-
-                // context.font = "bold 30px Courier New";
-                // context.drawImage(mouseRightKeyDark, 20, 40+40, 40, 40)
-                // context.fillText(
-                //     " + DRAG",
-                //     50,
-                //     65+40
-                // );
-
+            if (TUTORIAL.current == "rightDrag" && TUTORIAL.rightDragCount >= 20) {
+                TUTORIAL.finishPhase();
             }
-            else if (TUTORIAL.leftDragCount < 20) {
-
+            if (TUTORIAL.current == "leftDrag" && TUTORIAL.leftDragCount >= 20) {
+                TUTORIAL.finishPhase();
             }
-            else if (TUTORIAL.typedToBuildCount < 20) {
-
+            if (TUTORIAL.current == "typeToBuild" && TUTORIAL.typeToBuildCount >= 2) {
+                TUTORIAL.finishPhase();
             }
-            else if (TUTORIAL.arrowKeysCount < 20) {
-
+            if (TUTORIAL.current == "arrowKeys" && TUTORIAL.arrowKeysCount >= 4) {
+                TUTORIAL.finishPhase();
             }
-            else if (TUTORIAL.toggledAltCount < 20) {
-
+            if (TUTORIAL.current == "toggledAlt" && TUTORIAL.toggledAltCount >= 3) {
+                TUTORIAL.finishPhase();
             }
-            else if (TUTORIAL.selectCount < 20) {
-
-            } else {
-                TUTORIAL.isInProgress = false;
-            }
-
         }
+    },
+
+    intervaled: function() {
+
+        if (TUTORIAL.rightDragCount < 20) {
+            showSubTitle("ⓘ",TUTORIAL.hint.rightDrag);
+            TUTORIAL.current = "rightDrag";
+        }
+        else if (TUTORIAL.leftDragCount < 20) {
+            showSubTitle("ⓘ",TUTORIAL.hint.leftDrag);
+            TUTORIAL.current = "leftDrag";
+        }
+        else if (TUTORIAL.typeToBuildCount < 2) {
+            showSubTitle("ⓘ",TUTORIAL.hint.typeToBuild);
+            TUTORIAL.current = "typeToBuild";
+        }
+        else if (TUTORIAL.arrowKeysCount < 4) {
+            showSubTitle("ⓘ",TUTORIAL.hint.arrowKeys);
+            TUTORIAL.current = "arrowKeys";
+        }
+        else if (TUTORIAL.toggledAltCount < 3) {
+            showSubTitle("ⓘ",TUTORIAL.hint.toggledAlt);
+            TUTORIAL.current = "toggledAlt";
+        } else {
+            TUTORIAL.isInProgress = false;
+        }
+
+    },
+
+    finishPhase: function() {
+        subtitle.classList.remove("show");
+        TUTORIAL.current = "";
+        TUTORIAL.seconds = 0;
     }
 
 }
 
-// prompt images
-let mouseRightKeyDark = new Image(); mouseRightKeyDark.src = "./imgs/KeyPrompts/Mouse_Right_Key_Dark.png";
-let mouseLeftKeyDark = new Image(); mouseLeftKeyDark.src = "/imgs/KeyPrompts/Mouse_Left_Key_Dark.png";
-let questionKeyDark = new Image(); questionKeyDark.src = "/imgs/KeyPrompts/Question_Key_Dark.png";
-//arrow keys could go here ->
-let altKeyDark = new Image(); altKeyDark.src = "imgs/KeyPrompts/Alt_Key_Dark.png";
-//left click reuses
+setInterval(function() { 
+
+    TUTORIAL.seconds += 1;
+
+    if (TUTORIAL.isInProgress && TUTORIAL.seconds > 10) { //10 should be variable? //if tutorialisgoingon
+        TUTORIAL.intervaled();
+    }
+    
+    console.log(TUTORIAL.seconds);
+
+ }, 1000);

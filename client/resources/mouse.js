@@ -189,6 +189,13 @@ const MOUSE = {
             if (YOU.stamina < 1) {
                 MOUSE.mouseUp();
             }
+
+            if (MOUSE.rightClickDown) {
+                TUTORIAL.rightDragCount++;
+            }
+            if (MOUSE.leftClickDown) {
+                TUTORIAL.leftDragCount++;
+            }
         }
         
         if (event.clientX < 0 || event.clientX > window.innerWidth || event.clientY < 0 || event.clientY > window.innerHeight) {
