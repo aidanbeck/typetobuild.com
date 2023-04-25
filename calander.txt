@@ -71,7 +71,9 @@ ALPHA 0.9
 
 ALPHA 1.0
 ✅-fixed copy cut paste?
+✅-Subtitle system
 ✅-Controls hints system, subtitle system
+✅-Press esc to skip tutorial
 
 CODE
 ⭐have client request chunks, that are then checked and sent

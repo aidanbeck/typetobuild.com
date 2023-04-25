@@ -142,6 +142,10 @@ const KEYBOARD = {
                 y:Math.floor(YOU.y),
                 z:0
             });
+
+            //exit tutorial
+            TUTORIAL.isInProgress = false;
+            TUTORIAL.finishPhase();
         }
         
         //if Alt
