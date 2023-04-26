@@ -1,13 +1,11 @@
 // tutorial.js
 // handles button prompts
-// uses mental checkpoint's textures https://thoseawesomeguys.com/prompts/
-
 
 const TUTORIAL = {
 
     hint: {
         icon: "ⓘ",
-        rightDrag: "⚠️ Right Click and Drag to look around. ⚠️",
+        rightDrag: "Right Click and Drag to look around.",
         leftDrag: "⚠️ Left Click and Drag to move. ⚠️",
         typeToBuild: "⚠️ Type to build. ⚠️",
         arrowKeys: "⚠️ Use Arrow Keys to move the cursor. ⚠️",
@@ -91,7 +89,5 @@ setInterval(function() {
     if (TUTORIAL.isInProgress && TUTORIAL.seconds > 10) { //10 should be variable? //if tutorialisgoingon
         TUTORIAL.intervaled();
     }
-    
-    console.log(TUTORIAL.seconds);
 
  }, 1000);

@@ -242,6 +242,12 @@ const RENDER = {
             18,
             145
         );
+
+        context.fillText(
+            "Meals: " + YOU.meals,
+            18,
+            195
+        );
         
         context.fillRect(20,50,YOU.health*2,10);
         context.strokeRect(20-1, 50-1, 100*2+2, 10+2);

@@ -202,6 +202,7 @@ const KEYBOARD = {
     fnKey: function (key) {
         
         if (key == "F1") {
+            tempEat();
             CURSOR.select.color = CURSOR.colors[0];
         }
         else if (key == "F2") {

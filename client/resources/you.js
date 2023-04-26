@@ -19,6 +19,8 @@ const YOU = {
     stamina: 100,
     hunger: 100,
 
+    meals: 24,
+
     target: {
         x:0,
         y:0,
@@ -109,3 +111,10 @@ setInterval(function() {
     }
     
 }, 10);
+
+function tempEat() {
+    if (YOU.meals > 0) {
+        YOU.hunger +=20;
+        YOU.meals -= 1;
+    }
+}

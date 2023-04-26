@@ -71,6 +71,7 @@ ALPHA 0.9
 
 ALPHA 1.0
 ✅-fixed copy cut paste?
+✅-Created weird, janky stamina system
 ✅-Subtitle system
 ✅-Controls hints system, subtitle system
 ✅-Press esc to skip tutorial
@@ -84,14 +85,15 @@ find an optimized ordering tiles method. Should chunks be 2d matrixes with a 1d 
 create an optimized select tile
 
 BUGS
+⭐give a bit of wiggle room to fix border typing
+⭐doesn't work with chrome trackpad, zooms in and out
+⭐browser zoom is janky and weird
+players slowly get pulled back to center bug
 fix speed & zoom & things affected by fontPx
 
 FEEDBACK
 ⭐panel for buttons. options menu: view distance, debug, backspace, RENDER.tileScale.z
-⭐give a bit of wiggle room to fix border typing
-⭐doesn't work with chrome trackpad, zooms in and out
-⭐browser zoom is janky and weird
-⭐players slowly get pulled back to center bug
+⭐information tab
 3d lines instead of / < - | _ : ctx.lineCap = 'round';
 make text further away smaller & lighter
 make text perspective projected
@@ -101,7 +103,6 @@ hate speech filter
 
 FEATURES
 ⭐-if nothing is clicked, divide the world polygon to find the ground tile
-⭐information tab
 See yourself & other players
 Object culling
 mobile support
