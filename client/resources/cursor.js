@@ -70,24 +70,24 @@ const CURSOR = {
            CURSOR.select.z = 0;
        }
 
-       const flooredX = Math.floor(YOU.x);
-       const flooredY = Math.floor(YOU.y);
+       const flooredX = Math.floor(YOU.coords.x);
+       const flooredY = Math.floor(YOU.coords.y);
 
        //the rest of these moves you
        if (CURSOR.select.z > 64) {
            CURSOR.select.z = 64;
        }
        if (CURSOR.select.x == flooredX - 60) {
-           YOU.x -= 1;
+           YOU.coords.x -= 1;
        }
        if (CURSOR.select.x == flooredX + 60) {
-        YOU.x += 1;
+        YOU.coords.x += 1;
        }
        if (CURSOR.select.y == flooredY - 60) {
-        YOU.y -= 1;
+        YOU.coords.y -= 1;
        }
        if (CURSOR.select.y == flooredY + 60) {
-        YOU.y += 1;
+        YOU.coords.y += 1;
        }
         
     },
@@ -177,7 +177,7 @@ const CURSOR = {
                     y: tilePos.y + 8 //why plus 8?
                 };
 
-                const isInsideRenderDistance = Math.abs(tile.x-YOU.x) < 60 && Math.abs(tile.y-YOU.y) < 60; //60 is render distance
+                const isInsideRenderDistance = Math.abs(tile.x-YOU.view.x) < 60 && Math.abs(tile.y-YOU.view.y) < 60; //60 is render distance
                 const isInsideRadius = RENDER.distance(click, point) < radius;
                 
                 if (isInsideRenderDistance && isInsideRadius) {

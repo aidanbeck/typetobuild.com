@@ -78,6 +78,8 @@ ALPHA 1.0
 ✅-context menu only appears when not dragging
 ✅-context menu gathers tile data
 ✅-context menu only has "move here" (for now)
+✅-double clicking does "move here"
+✅-separate view.x, coords.x, and target.x
 
 CODE
 ⭐have client request chunks, that are then checked and sent
@@ -124,7 +126,6 @@ SURVIVAL FEATURES
 
 ⭐-fix "Move Here";
 
-⭐-separate view.x, you.x, and target.x
 ⭐-if location is not target location, move player in straight line towards target
 ⭐-view can only be in a certain radius of the player. Don't let it leave radius, and if the player moves, push the view back.
 

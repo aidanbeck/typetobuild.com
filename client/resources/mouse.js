@@ -76,8 +76,8 @@ const MOUSE = {
 
         const rotated = RENDER.rotate(MOUSE.startViewX, MOUSE.startViewY, x, y, -RENDER.rotation);
 
-        YOU.x = rotated.x;
-        YOU.y = rotated.y;
+        YOU.view.x = rotated.x;
+        YOU.view.y = rotated.y;
         
     },
     
@@ -174,8 +174,8 @@ const MOUSE = {
             MOUSE.drag.origin = MOUSE.getCursorPosition(worldCanvas, event);
             MOUSE.drag.endPoint = MOUSE.getCursorPosition(worldCanvas, event);
             MOUSE.leftClickDown = true;
-            MOUSE.startViewX = YOU.x; //why do these need to be here?
-            MOUSE.startViewY = YOU.y;
+            MOUSE.startViewX = YOU.view.x; //why do these need to be here?
+            MOUSE.startViewY = YOU.view.y;
 
         }
         else if (event.button === 1) { //middle click
@@ -298,8 +298,8 @@ const MOBILE = {
         MOUSE.drag.endPoint.x = event.touches[0].clientX;
         MOUSE.drag.endPoint.y = event.touches[0].clientY;
 
-        MOUSE.startViewX = YOU.x; //why do these need to be here?
-        MOUSE.startViewY = YOU.y;
+        MOUSE.startViewX = YOU.view.x; //why do these need to be here?
+        MOUSE.startViewY = YOU.view.y;
 
         MOUSE.startRot = RENDER.rotation; //why do these need to be here?
         MOUSE.startTilt = RENDER.tilt;

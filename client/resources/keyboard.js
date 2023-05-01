@@ -138,8 +138,8 @@ const KEYBOARD = {
         //if esc
         else if (key == "Escape") {
             CURSOR.selectTile({
-                x:Math.floor(YOU.x),
-                y:Math.floor(YOU.y),
+                x:Math.floor(YOU.coords.x),
+                y:Math.floor(YOU.coords.y),
                 z:0
             });
 

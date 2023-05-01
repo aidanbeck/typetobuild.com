@@ -39,9 +39,9 @@ const TILES = {
     },
 
     add: function (char) { //create new object
-        const x = CURSOR.select.x// - YOU.x; //eventually this should take an x,y,z as well as a char, not just cursor info
-        const y = CURSOR.select.y// - YOU.y;
-        const z = CURSOR.select.z// - YOU.z;
+        const x = CURSOR.select.x //eventually this should take an x,y,z as well as a char, not just cursor info
+        const y = CURSOR.select.y;
+        const z = CURSOR.select.z;
         const color = CURSOR.select.color;
 
         const chunkX = Math.floor(x / TILES.chunkSize);

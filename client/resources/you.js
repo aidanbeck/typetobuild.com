@@ -5,9 +5,17 @@
 
 const YOU = {
     
-    x:0,
-    y:0,
-    z:0,
+    coords: {
+        x:0,
+        y:0,
+        z:0,
+    },
+
+    view: {
+        x:0,
+        y:0,
+        z:0
+    },
 
     target: {
         x:0,
@@ -25,8 +33,8 @@ const YOU = {
     
     move: function (x,y) {
 
-        x = Math.floor(YOU.x / TILES.chunkSize);
-        y = Math.floor(YOU.y / TILES.chunkSize);
+        x = Math.floor(YOU.coords.x / TILES.chunkSize);
+        y = Math.floor(YOU.coords.y / TILES.chunkSize);
 
         YOU.loadedChunks = [];
 
@@ -58,6 +66,6 @@ const YOU = {
 
 setInterval(function() {
     
-    socket.emit('moveUpload', {x:YOU.x, y:YOU.y});
+    socket.emit('moveUpload', {x:YOU.coords.x, y:YOU.coords.y});
     
 }, 1000);

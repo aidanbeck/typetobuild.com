@@ -110,8 +110,8 @@ const RENDER = {
     //returns the 2d XY of 3d coordinates
     screenPos: function (x,y,z) {
         
-        x -= YOU.x;
-        y -= YOU.y;
+        x -= YOU.view.x;
+        y -= YOU.view.y;
 
         //change tile dimensions
         x *= RENDER.tileScale.x; //12/8 looks good, 1.5 feels good, should probably be variable at the top
@@ -166,7 +166,7 @@ const RENDER = {
         const half = context.measureText(tile.char).width / 2;
         canvasCoordinate.x -= half;
         
-        const withinRenderDistance = Math.abs(tile.x-YOU.x) < RENDER.viewDistance && Math.abs(tile.y-YOU.y) < RENDER.viewDistance;
+        const withinRenderDistance = Math.abs(tile.x-YOU.view.x) < RENDER.viewDistance && Math.abs(tile.y-YOU.view.y) < RENDER.viewDistance;
 
         const horizontalOutlier = CURSOR.plane.mode == "horizontal" && tile.z != CURSOR.select.z;
         const xOutlier = CURSOR.plane.mode == "vertical" && CURSOR.plane.facing[1] == "x" && tile.x != CURSOR.select.x;
@@ -205,16 +205,16 @@ const RENDER = {
             const trueTile = array[i]; //define tile
 
             const tile = {
-                x: YOU.x + trueTile.x,
-                y: YOU.y + trueTile.y,
-                z: YOU.z + trueTile.z,
+                x: YOU.view.x + trueTile.x,
+                y: YOU.view.y + trueTile.y,
+                z: YOU.view.z + trueTile.z,
                 char: trueTile.char,
                 color: trueTile.color
             }
 
             if (tile.char == "box") {
                 context.strokeStyle = "black";//tile.color;
-                //RENDER.box(tile.x-YOU.x,tile.y-YOU.y,tile.z,1,1,1);
+                //RENDER.box(tile.x-YOU.view.x,tile.y-YOU.view.y,tile.z,1,1,1);
             } else {
                 RENDER.character(trueTile,i);
             }
@@ -363,8 +363,8 @@ const RENDER = {
     selected: function() {
         
         context.strokeStyle = "#bfbfbf";//'#E8ECFB';
-        RENDER.box(YOU.x-(15*4),YOU.y-(15*4),0,2*(15*4),2*(15*4),0); //box
-        RENDER.box(YOU.x,YOU.y+(15*4)-2,0,4,0,0); //notch
+        RENDER.box(YOU.view.x-(15*4),YOU.view.y-(15*4),0,2*(15*4),2*(15*4),0); //box
+        RENDER.box(YOU.view.x,YOU.view.y+(15*4)-2,0,4,0,0); //notch
 
         context.strokeStyle = "black";//CURSOR.select.color;
         

@@ -36,6 +36,6 @@ socket.on('deletionDownload', data => {
 });
 
 socket.on('rubberBand', coords => {
-  YOU.x = coords.x;
-  YOU.y = coords.y;
+  YOU.coords.x = coords.x;
+  YOU.coords.y = coords.y;
 });

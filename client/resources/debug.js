@@ -62,9 +62,9 @@ const DEBUG = {
             context.fillText("KEYBOARD",200*5,20*1);
             
             context.fillText("YOU",200*6,20*1);
-            context.fillText(".x: " + YOU.x,200*6,20*2);
-            context.fillText(".y: " + YOU.y,200*6,20*3);
-            context.fillText(".z: " + YOU.z,200*6,20*4);
+            context.fillText(".x: " + YOU.view.x,200*6,20*2);
+            context.fillText(".y: " + YOU.view.y,200*6,20*3);
+            context.fillText(".z: " + YOU.view.z,200*6,20*4);
             
             context.fillText("TILES",200*0,300*1);
             let tilestring = JSON.stringify(TILES.array);
