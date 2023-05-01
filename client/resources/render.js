@@ -385,6 +385,25 @@ const RENDER = {
             RENDER.drawShape(CURSOR.radiusTiles[CURSOR.radiusTiles.length-1].face);
         }
         
+
+        //player
+        RENDER.character(
+            {
+                x: YOU.coords.x,
+                y: YOU.coords.y,
+                z: 0,
+                char: "☖"
+            },0
+        );
+
+        RENDER.character(
+            {
+                x: YOU.coords.x,
+                y: YOU.coords.y,
+                z: 1,
+                char: "⚇"
+            },0
+        );
         
     },
     

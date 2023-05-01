@@ -56,6 +56,25 @@ const YOU = {
         document.getElementById("coordinates").innerHTML = x + ", " + y;
         
     },
+    
+    moveReal() {
+        if (YOU.coords.x < YOU.target.x) {
+            YOU.coords.x++;
+        }
+        if (YOU.coords.x > YOU.target.x) {
+            YOU.coords.x--;
+        }
+        if (YOU.coords.y < YOU.target.y) {
+            YOU.coords.y++;
+        }
+        if (YOU.coords.y > YOU.target.y) {
+            YOU.coords.y--;
+        }
+
+        YOU.stamina--;
+        RENDER.update();
+        
+    },
 
     setTarget(newTarget) {
         YOU.target.x = newTarget.x;
@@ -69,3 +88,9 @@ setInterval(function() {
     socket.emit('moveUpload', {x:YOU.coords.x, y:YOU.coords.y});
     
 }, 1000);
+
+setInterval(function() {
+    
+    YOU.moveReal();
+    
+}, 1000 / 8);
