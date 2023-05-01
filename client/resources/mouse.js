@@ -145,6 +145,7 @@ const MOUSE = {
             const dragDistance = RENDER.distance(MOUSE.drag.origin,MOUSE.drag.endPoint);
 
             if (dragDistance < 10) {
+                MENU.select = CURSOR.selectTile(CURSOR.radiusTiles[CURSOR.radiusTiles.length-1]);
                 createContextMenu(event);
             }
 
@@ -168,7 +169,7 @@ const MOUSE = {
         }
         else if (event.button === 0) { //left click
 
-            CURSOR.selectTile(CURSOR.radiusTiles[CURSOR.radiusTiles.length-1]);
+            CURSOR.select = CURSOR.selectTile(CURSOR.radiusTiles[CURSOR.radiusTiles.length-1]);
             CURSOR.enterSelect = Object.assign({}, CURSOR.select);
 
             MOUSE.drag.origin = MOUSE.getCursorPosition(worldCanvas, event);

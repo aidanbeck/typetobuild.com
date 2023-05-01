@@ -75,6 +75,9 @@ ALPHA 1.0
 ✅-Subtitle system
 ✅-Controls hints system, subtitle system
 ✅-Press esc to skip tutorial
+✅-context menu only appears when not dragging
+✅-context menu gathers tile data
+✅-context menu only has "move here" (for now)
 
 CODE
 ⭐have client request chunks, that are then checked and sent
@@ -119,9 +122,6 @@ hate speech filter
 SURVIVAL FEATURES
 ⭐-remove botched stamina
 ⭐-double clicking does "move here"
-
-⭐-context menu gathers tile data
-⭐-context menu only has "move here" (for now)
 
 ⭐-separate view.x, you.x, and target.x
 ⭐-if location is not target location, move player in straight line towards target

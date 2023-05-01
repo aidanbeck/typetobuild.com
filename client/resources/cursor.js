@@ -46,16 +46,21 @@ const CURSOR = {
     
     selectTile: function (tile) {
         
-        if (tile !== undefined) {
-            CURSOR.select.x = tile.x;
-            CURSOR.select.y = tile.y;
-            CURSOR.select.z = tile.z;
+        let selected = {};
 
-            CURSOR.plane.mode = MOUSE.mode;
-            CURSOR.plane.facing = MOUSE.facing;
+        if (tile !== undefined) {
+            selected.x = tile.x;
+            selected.y = tile.y;
+            selected.z = tile.z;
+            selected.char = tile.char;
+
+            //CURSOR.plane.mode = MOUSE.mode;
+            //CURSOR.plane.facing = MOUSE.facing;
             
             CURSOR.correctSelect();
         }
+
+        return selected;
         
     },
     
