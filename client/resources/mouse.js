@@ -140,6 +140,7 @@ const MOUSE = {
 
         RENDER.update();
 
+        //context menu. Should move to menu?
         if (MOUSE.rightClickDown) {
 
             const dragDistance = RENDER.distance(MOUSE.drag.origin,MOUSE.drag.endPoint);
@@ -148,8 +149,6 @@ const MOUSE = {
                 MENU.select = CURSOR.selectTile(CURSOR.radiusTiles[CURSOR.radiusTiles.length-1]);
                 createContextMenu(event);
             }
-
-            
         }
 
         MOUSE.rightClickDown = false;
@@ -223,6 +222,10 @@ const MOUSE = {
     },
     
     mouseDouble: function (event) {
+
+        //move here
+        MENU.select = CURSOR.selectTile(CURSOR.radiusTiles[CURSOR.radiusTiles.length-1]);
+        MENU.moveHere();
 
     },
     

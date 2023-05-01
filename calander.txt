@@ -121,7 +121,8 @@ hate speech filter
 
 SURVIVAL FEATURES
 ⭐-remove botched stamina
-⭐-double clicking does "move here"
+
+⭐-fix "Move Here";
 
 ⭐-separate view.x, you.x, and target.x
 ⭐-if location is not target location, move player in straight line towards target
