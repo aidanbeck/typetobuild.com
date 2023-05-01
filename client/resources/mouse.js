@@ -136,15 +136,32 @@ const MOUSE = {
         return {x:x,y:y}; //return coord pair
     },
     
-    mouseUp: function() {
+    mouseUp: function(event) {
+
         RENDER.update();
+
+        if (MOUSE.rightClickDown) {
+
+            const dragDistance = RENDER.distance(MOUSE.drag.origin,MOUSE.drag.endPoint);
+
+            if (dragDistance < 10) {
+                createContextMenu(event);
+            }
+
+            
+        }
+
         MOUSE.rightClickDown = false;
         MOUSE.leftClickDown = false; //should it specify?
+
+        
+
     },
     
     mouseDown: function(event) {
         
         RENDER.update();
+        removeContextMenu();
         
         if (event.shiftKey == true) { //shift click
             

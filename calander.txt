@@ -91,19 +91,12 @@ BUGS
 players slowly get pulled back to center bug
 fix speed & zoom & things affected by fontPx
 
-FEEDBACK
+FEATURES
 ⭐panel for buttons. options menu: view distance, debug, backspace, RENDER.tileScale.z
 ⭐information tab
-3d lines instead of / < - | _ : ctx.lineCap = 'round';
-make text further away smaller & lighter
-make text perspective projected
-make text true 3d, placeable at any angle
-some way to see tall structures past render distance
-hate speech filter
-
-FEATURES
 ⭐-if nothing is clicked, divide the world polygon to find the ground tile
 See yourself & other players
+3d lines instead of / < - | _ : ctx.lineCap = 'round';
 Object culling
 mobile support
 Dark Mode
@@ -116,8 +109,26 @@ flying in creativewith middle click? maybe in survival it's looking up and down
 "special" tile can have an outline
 less jankey ctrl+arrows
 
+FEEDBACK (for later)
+make text further away smaller & lighter
+make text perspective projected
+make text true 3d, placeable at any angle
+some way to see tall structures past render distance
+hate speech filter
+
 SURVIVAL FEATURES
-⭐stamina
+⭐-remove botched stamina
+⭐-double clicking does "move here"
+
+⭐-context menu gathers tile data
+⭐-context menu only has "move here" (for now)
+
+⭐-separate view.x, you.x, and target.x
+⭐-if location is not target location, move player in straight line towards target
+⭐-view can only be in a certain radius of the player. Don't let it leave radius, and if the player moves, push the view back.
+
+⭐-Server side, 
+
 inventory
 gardening
 trains

@@ -91,3 +91,14 @@ setInterval(function() {
     }
 
  }, 1000);
+
+const subtitle = document.querySelector(".subtitle");
+
+function showSubTitle(header,string) {
+
+    let newHTML = "<strong><div style='font-size:25px'>" + header + "</div> " + string + " </strong>";
+
+    document.getElementsByClassName('subtitle')[0].innerHTML = newHTML;
+
+    subtitle.classList.add("show");
+}

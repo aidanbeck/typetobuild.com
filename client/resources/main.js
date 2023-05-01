@@ -8,7 +8,6 @@ const worldCanvas = document.getElementById("worldCanvas");
 worldCanvas.height = window.innerHeight;
 worldCanvas.width = window.innerWidth; //window.innerHeight / 3 * 4; //4:3
 worldCanvas.style.backgroundColor = "#f8f9fa";
-worldCanvas.addEventListener("contextmenu", function(event) { event.preventDefault(); }); //prevent right click menu
 
 document.body.style.cursor = "&";
 
