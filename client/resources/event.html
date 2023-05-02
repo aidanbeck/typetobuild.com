@@ -1,0 +1,61 @@
+<link href="https://fonts.googleapis.com/css?family=Lato:900" rel="stylesheet">
+
+<head>
+  <style>
+    * {
+      font-family:'Lato';
+    }
+
+    body {
+      display:flex;
+    }
+
+    .scene {
+      width:10em;
+      height:10em;
+      margin:2em;
+      border:3px solid #ccc;
+      
+      /* This is important! for z-axis effects */
+      perspective: 10em;
+    }
+
+    .square {
+
+      position: absolute;
+
+      width:100%;
+      height:100%;
+
+      border: 1px solid black;
+      
+      text-align:center;
+      color:black;
+        
+    }
+
+    .square.one {
+      font-size: 2em;
+      transform: translate3d(2em, 2em, 2em) rotateY(20deg);
+    }
+
+    .square.two {
+      transform: translate3d(12em, 2em, 0em) rotateY(0deg);
+    }
+
+    .square.three {
+      transform: translate3d(20em, 2em, 2em) rotateY(-45deg);
+    }
+
+  </style>
+
+</head>
+
+<body>
+  <div class="scene">
+    <div class="square one">The leftmost wall</div>
+    <div class="square two">the end is never the end</div>
+    <div class="square three">the end is never the end</div>
+  </div>
+
+</body>

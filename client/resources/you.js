@@ -33,8 +33,8 @@ const YOU = {
     
     move: function (x,y) {
 
-        x = Math.floor(YOU.coords.x / TILES.chunkSize);
-        y = Math.floor(YOU.coords.y / TILES.chunkSize);
+        x = Math.floor(YOU.view.x / TILES.chunkSize);
+        y = Math.floor(YOU.view.y / TILES.chunkSize);
 
         YOU.loadedChunks = [];
 
@@ -59,19 +59,19 @@ const YOU = {
     
     moveReal() {
         if (YOU.coords.x < YOU.target.x) {
-            YOU.coords.x++;
+            YOU.coords.x+= 0.1;
         }
         if (YOU.coords.x > YOU.target.x) {
-            YOU.coords.x--;
+            YOU.coords.x-= 0.1;
         }
         if (YOU.coords.y < YOU.target.y) {
-            YOU.coords.y++;
+            YOU.coords.y+= 0.1;
         }
         if (YOU.coords.y > YOU.target.y) {
-            YOU.coords.y--;
+            YOU.coords.y-= 0.1;
         }
 
-        YOU.stamina--;
+        //YOU.stamina--;
         RENDER.update();
         
     },
@@ -93,4 +93,4 @@ setInterval(function() {
     
     YOU.moveReal();
     
-}, 1000 / 8);
+}, 1000 / 8 / 10);

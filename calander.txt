@@ -80,7 +80,9 @@ ALPHA 1.0
 ✅-context menu only has "move here" (for now)
 ✅-double clicking does "move here"
 ✅-separate view.x, coords.x, and target.x
-✅-if location is not target location, move player in straight line towards target
+✅-if location is not target location, move player to target
+✅-remove botched stamina
+
 
 
 CODE
@@ -124,14 +126,12 @@ some way to see tall structures past render distance
 hate speech filter
 
 SURVIVAL FEATURES
-⭐-remove botched stamina
-
 ⭐-fix "Move Here";
-⭐-fix render stuff and weird broken stuff
 
 ⭐-view can only be in a certain radius of the player. Don't let it leave radius, and if the player moves, push the view back.
 
-⭐-Server side, 
+⭐-Send players server side
+⭐-Render all player objects
 
 inventory
 gardening

@@ -203,10 +203,6 @@ const MOUSE = {
         if (MOUSE.rightClickDown || MOUSE.leftClickDown) {
             MOUSE.drag.endPoint = MOUSE.getCursorPosition(worldCanvas, event) //update current mouse position
 
-            if (YOU.stamina < 1) {
-                MOUSE.mouseUp();
-            }
-
             if (MOUSE.rightClickDown) {
                 TUTORIAL.rightDragCount++;
             }
