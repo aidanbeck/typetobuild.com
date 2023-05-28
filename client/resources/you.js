@@ -11,7 +11,7 @@ const YOU = {
         z:0,
     },
 
-    view: {
+    view: { //currently only client side
         x:0,
         y:0,
         z:0

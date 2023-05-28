@@ -1,0 +1,17 @@
+
+Status Effects: negative/neutral/positive
+-oooooo+++
+
+
+Hungry/Well Nourished: stamina regeneration
+Parched/Hydrated: maximum stamina
+Tired/Well Rested: 
+Dirty/Clean
+
+Pain
+Bleeding
+Injured?
+Freezing/Overheating
+Menstruating
+Defecation
+Sick

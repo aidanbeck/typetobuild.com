@@ -83,27 +83,49 @@ ALPHA 1.0
 ✅-if location is not target location, move player to target
 ✅-remove botched stamina
 
+Ideal Changelog:
+-Added tutorial
+-fixed copy paste
+-added a player model
+-added a "move here" right click option.
+-clicking "move here" or double clicking will make the player model target that spot.
++changed site to https
 
+TODO
+⭐Get Cloudflare
+⭐panel for buttons. options menu: view distance, debug, backspace, RENDER.tileScale.z
+⭐information tab
+⭐give a bit of wiggle room to fix border typing
+⭐-fix "Move Here";
 
-CODE
-⭐have client request chunks, that are then checked and sent
-⭐send tile updates to clients loading the chunk that it's in, no others. (Each chunk should keep track of the players loading it?)
+⭐INVENTORY SYSTEM⭐
+-redo clothing slots to just 5 slots
+-create a visual display of slots
+-clicking on a slot will move the item to an invisible "holding" slot
+-clicking on an empty slot will move anything in the "holding" slot to the empty slot, IF it can go there
+-visualize holding slot
+*make feet texture
+
+-allow a slot to hold a count
+-allow a slot to hold multiple items with different metadata
+-visualize multiple items in slot
+
+have client request chunks, that are then checked and sent
+send tile updates to clients loading the chunk that it's in, no others. (Each chunk should keep track of the players loading it?)
 server should not send objects/updates unless they are in render distance
 can tiles just keep track of their character and data if they're in a matrix?
 find an optimized ordering tiles method. Should chunks be 2d matrixes with a 1d matrix inside?
 create an optimized select tile
 
 BUGS
-⭐give a bit of wiggle room to fix border typing
-⭐doesn't work with chrome trackpad, zooms in and out
-⭐browser zoom is janky and weird
+doesn't work with chrome trackpad, zooms in and out
+browser zoom is janky and weird
 players slowly get pulled back to center bug
 fix speed & zoom & things affected by fontPx
 
 FEATURES
-⭐panel for buttons. options menu: view distance, debug, backspace, RENDER.tileScale.z
-⭐information tab
-⭐-if nothing is clicked, divide the world polygon to find the ground tile
+
+if nothing is clicked, divide the world polygon to find the ground tile
 See yourself & other players
 3d lines instead of / < - | _ : ctx.lineCap = 'round';
 Object culling
@@ -126,12 +148,14 @@ some way to see tall structures past render distance
 hate speech filter
 
 SURVIVAL FEATURES
-⭐-fix "Move Here";
+-Create circular stamina system
+-Create map system
+-create events system
 
-⭐-view can only be in a certain radius of the player. Don't let it leave radius, and if the player moves, push the view back.
 
-⭐-Send players server side
-⭐-Render all player objects
+-view can only be in a certain radius of the player. Don't let it leave radius, and if the player moves, push the view back.
+-Send players server side
+-Render all player objects
 
 inventory
 gardening

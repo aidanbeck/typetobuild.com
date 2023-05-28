@@ -194,6 +194,13 @@ const MOUSE = {
     },
     
     mouseMove: function(event) {
+
+        //test function
+        //var ghostItem; = //inventory item
+        //ghostItem.style.left = 0 - event.x + 'px';
+        //ghostItem.style.top = 0 - event.y + 'px';
+        
+
         
         MOUSE.hasMoved = true;
         RENDER.update();

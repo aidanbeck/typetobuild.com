@@ -52,6 +52,13 @@ html, body {
 
 
 
+.inventory-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr; /* Define the number and size of columns */
+  grid-gap: 10px; /* Add a gap between grid cells */
+}
+
+
 
 header {
     position: fixed;
