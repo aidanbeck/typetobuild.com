@@ -61,11 +61,12 @@ html, body {
 
 
 header {
-    position: fixed;
-    top: 0;
-    width: 100%;
-    border-bottom: 1px solid gray;
-    background-color: rgba(255,255,255,.99);;
+  user-select: none;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  border-bottom: 1px solid gray;
+  background-color: rgba(255,255,255,.99);;
 }
 
 .header-buttons {
@@ -90,6 +91,7 @@ header {
 }
 
 .subtitle {
+  user-select: none;
   position: fixed;
   top: 20%;
   left: 50%;
@@ -121,3 +123,34 @@ header {
 .subtitle.show {
   opacity: 1;
 }
+
+
+
+
+
+
+.moveable {
+  user-select: none;
+  position: absolute;
+  z-index: 9;
+  border: 4px double black;
+  top:8px;
+  left:968px;
+}
+
+.grip {
+  padding: 2px;
+  cursor: move;
+  z-index: 9;
+  border-bottom: 1px solid black;
+  text-align: center;
+}
+
+/* #windowControls {
+  top: 500px;
+  left:1400px
+}
+
+#windowInstruct {
+  left: 1050px;
+} */

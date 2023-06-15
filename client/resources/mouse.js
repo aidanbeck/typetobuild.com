@@ -166,7 +166,7 @@ const MOUSE = {
         if (event.shiftKey == true) { //shift click
             
         }
-        else if (event.button === 0) { //left click
+        else if (event.button === 0 && !movingWindow) { //left click
 
             CURSOR.select = CURSOR.selectTile(CURSOR.radiusTiles[CURSOR.radiusTiles.length-1]);
             CURSOR.enterSelect = Object.assign({}, CURSOR.select);

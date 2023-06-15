@@ -10,12 +10,21 @@
     <!--Canvas-->
 	  <canvas id="worldCanvas"></canvas>
     
-    <!--Inventory-->
-    <div class="inventory-container">
-      <div>Item 1</div>
-      <div>Item 2</div>
-      <div>Item 3</div>
-    </div>
+    <!--instructions window-->
+    <div id="windowInstruct" class="moveable">
+
+      <div id="windowInstructHeader" class="grip"><i>Backpack</i></div>
+
+      <!--Inventory-->
+      <div class="inventory-container">
+        <div>Item 1</div>
+        <div>Item 2</div>
+        <div>Item 3</div>
+      </div>
+
+  </div>
+
+    
 
     <!--Header-->
     <header>
@@ -67,6 +76,7 @@
     <!--Testing-->
     <script src="resources/events.js"></script>
     <script src="resources/items.js"></script>
+    <script src="resources/windows.js"></script>
     
     <!--Socket-->
     <script src="https://cdn.socket.io/socket.io-3.0.0.js"></script>

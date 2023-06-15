@@ -83,20 +83,12 @@ ALPHA 1.0
 ✅-if location is not target location, move player to target
 ✅-remove botched stamina
 
-Ideal Changelog:
--Added tutorial
--fixed copy paste
--added a player model
--added a "move here" right click option.
--clicking "move here" or double clicking will make the player model target that spot.
-+changed site to https
-
 TODO
 ⭐Get Cloudflare
 ⭐panel for buttons. options menu: view distance, debug, backspace, RENDER.tileScale.z
 ⭐information tab
 ⭐give a bit of wiggle room to fix border typing
-⭐-fix "Move Here";
+⭐-fix "Move Here"
 
 ⭐INVENTORY SYSTEM⭐
 -redo clothing slots to just 5 slots
@@ -104,11 +96,18 @@ TODO
 -clicking on a slot will move the item to an invisible "holding" slot
 -clicking on an empty slot will move anything in the "holding" slot to the empty slot, IF it can go there
 -visualize holding slot
-*make feet texture
 
 -allow a slot to hold a count
 -allow a slot to hold multiple items with different metadata
 -visualize multiple items in slot
+
+
+
+
+
+
+
+
 
 have client request chunks, that are then checked and sent
 send tile updates to clients loading the chunk that it's in, no others. (Each chunk should keep track of the players loading it?)
@@ -124,7 +123,6 @@ players slowly get pulled back to center bug
 fix speed & zoom & things affected by fontPx
 
 FEATURES
-
 if nothing is clicked, divide the world polygon to find the ground tile
 See yourself & other players
 3d lines instead of / < - | _ : ctx.lineCap = 'round';

@@ -73,6 +73,9 @@ const ITEMS = {
 
     },
 
+
+
+    //Stamina: Energy Pool
     class: {
 
         Player: function() {
