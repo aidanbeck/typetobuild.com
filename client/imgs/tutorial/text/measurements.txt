@@ -1,2 +1,0 @@
-top: 34 (bar was in way)
-left: 15
