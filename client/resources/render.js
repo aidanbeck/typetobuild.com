@@ -188,6 +188,46 @@ const RENDER = {
         }
         
     },
+
+    //render a single image
+    image: function (tile, i) {
+        
+        //context.fillStyle = "black";//tile.color;
+        //context.font = RENDER.fontPx + "px Courier New"; //can this be cut for optimization?
+
+        const size = RENDER.fontPx * 0.8;
+
+        let canvasCoordinate = RENDER.screenPos(tile.x+0.5,tile.y+0.5,tile.z);
+        const half = size / 2;
+        canvasCoordinate.x -= half;
+        canvasCoordinate.y -= size;
+
+        const withinRenderDistance = Math.abs(tile.x-YOU.view.x) < RENDER.viewDistance && Math.abs(tile.y-YOU.view.y) < RENDER.viewDistance;
+
+        const horizontalOutlier = CURSOR.plane.mode == "horizontal" && tile.z != CURSOR.select.z;
+        const xOutlier = CURSOR.plane.mode == "vertical" && CURSOR.plane.facing[1] == "x" && tile.x != CURSOR.select.x;
+        const yOutlier = CURSOR.plane.mode == "vertical" && CURSOR.plane.facing[1] == "y" && tile.y != CURSOR.select.y;
+        const outlier = horizontalOutlier || xOutlier || yOutlier;
+    
+        if (RENDER.highlighterMode && outlier) {
+            context.fillStyle = '#e6e6e6'; //there needs to be a grey out feature
+        }
+
+        const image = document.getElementById(tile.char);
+
+        if (withinRenderDistance) {
+
+            context.drawImage(
+                image,
+                canvasCoordinate.x,
+                canvasCoordinate.y,
+                size,//width
+                size,//height
+            );
+
+        }
+        
+    },
     
     chunks: function() {
         for (let i in YOU.loadedChunks) {
@@ -215,6 +255,8 @@ const RENDER = {
             if (tile.char == "box") {
                 context.strokeStyle = "black";//tile.color;
                 //RENDER.box(tile.x-YOU.view.x,tile.y-YOU.view.y,tile.z,1,1,1);
+            } else if (tile.char.length > 1) {
+                RENDER.image(trueTile,i);
             } else {
                 RENDER.character(trueTile,i);
             }
@@ -223,40 +265,6 @@ const RENDER = {
     
     UI: function () {
         
-        context.font = 20 + "px Courier New"; //can this be cut for optimization?
-
-        context.fillText(
-            "Health",
-            18,
-            45
-        );
-
-        context.fillText(
-            "Stamina",
-            18,
-            95
-        );
-
-        context.fillText(
-            "Hunger",
-            18,
-            145
-        );
-
-        context.fillText(
-            "Meals: " + YOU.meals,
-            18,
-            195
-        );
-        
-        context.fillRect(20,50,YOU.health*2,10);
-        context.strokeRect(20-1, 50-1, 100*2+2, 10+2);
-
-        context.fillRect(20,100,YOU.stamina*2,10);
-        context.strokeRect(20-1, 100-1, 100*2+2, 10+2);
-
-        context.fillRect(20,150,YOU.hunger*2,10);
-        context.strokeRect(20-1, 150-1, 100*2+2, 10+2);
     },
     
     //draws a shape from vertices

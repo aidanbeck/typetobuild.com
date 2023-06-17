@@ -192,7 +192,7 @@ io.on('connection', (socket) => { //listen to connection
         var YOU = socket.data.coords;
 
         //socket.emit("tileUpload", {char:char,color:color,x:x,y:y,z:z});
-        var charIsValid = (typeof tile.char === 'string' && (tile.char.length === 1 || tile.char == "remove" || tile.char == "box"));
+        var charIsValid = true; console.log("UNSAFE TESTING MODE");//(typeof tile.char === 'string' && (tile.char.length === 1 || tile.char == "remove" || tile.char == "box"));
         var xIsValid = (typeof tile.x === 'number' && Number.isInteger(tile.x) && Math.abs(tile.x-YOU.x) < 60);
         var yIsValid = (typeof tile.y === 'number' && Number.isInteger(tile.y) && Math.abs(tile.y-YOU.y) < 60);
         var zIsValid = (typeof tile.z === 'number' && Number.isInteger(tile.z) && tile.z > -1 && tile.z < 64);

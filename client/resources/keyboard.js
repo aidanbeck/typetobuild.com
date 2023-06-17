@@ -202,35 +202,74 @@ const KEYBOARD = {
     fnKey: function (key) {
         
         if (key == "F1") {
-            tempEat();
+
+            TILES.add("backpack");CURSOR.moveSelect(1,0);
+
+            //tempEat();
             CURSOR.select.color = CURSOR.colors[0];
         }
         else if (key == "F2") {
+
+            TILES.add("canopener");CURSOR.moveSelect(1,0);
+
             CURSOR.select.color = CURSOR.colors[1];
         }
         else if (key == "F3") {
+            TILES.add("crowbar");CURSOR.moveSelect(1,0);
+
             CURSOR.select.color = CURSOR.colors[2];
         }
         else if (key == "F4") {
+
+            TILES.add("flashlight");CURSOR.moveSelect(1,0);
+
             CURSOR.select.color = CURSOR.colors[3];
         }
         else if (key == "F5") {
+
+            TILES.add("hammer");CURSOR.moveSelect(1,0);
+
             CURSOR.select.color = CURSOR.colors[4];
         }
         else if (key == "F6") {
+
+            TILES.add("molotov");CURSOR.moveSelect(1,0);
+
             CURSOR.select.color = CURSOR.colors[5];
         }
         else if (key == "F7") {
+
+            TILES.add("nail");CURSOR.moveSelect(1,0);
+
             CURSOR.select.color = CURSOR.colors[6];
         }
         else if (key == "F8") {
+
+            TILES.add("pallet");CURSOR.moveSelect(1,0);
+
             CURSOR.select.color = CURSOR.colors[7];
         }
         else if (key == "F9") {
+
+            TILES.add("pistol");CURSOR.moveSelect(1,0);
+
             CURSOR.select.color = CURSOR.colors[8];
         }
         else if (key == "F10") {
+
+            TILES.add("plank");CURSOR.moveSelect(1,0);
+
             CURSOR.select.color = CURSOR.colors[9];
+        }
+        else if (key == "F11") {
+
+            TILES.add("radio");CURSOR.moveSelect(1,0);
+
+        }
+        else if (key == "F12") {
+
+            TILES.add("trowel");CURSOR.moveSelect(1,0);
+
         }
         
     },

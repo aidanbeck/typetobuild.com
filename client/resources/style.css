@@ -136,6 +136,9 @@ header {
   border: 4px double black;
   top:8px;
   left:968px;
+
+  background-color: rgba(245,245,245,0.95);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.5);
 }
 
 .grip {
