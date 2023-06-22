@@ -49,15 +49,16 @@ const ITEMS = {
         console.log(hotbarString);
 
         //display container
-        let containerString = "Container: ";
+        let containerString = "";
         for (i=0; i < container.contains.length; i++) {
             if (container.contains[i] == 0) {
                 containerString += container.slots[i].icon;
             } else {
                 containerString += container.contains[i].icon;
             }
+            containerString += "<br>"
         }
-        console.log(containerString);
+        document.getElementById("debugFiles").innerHTML = containerString;
 
     },
 

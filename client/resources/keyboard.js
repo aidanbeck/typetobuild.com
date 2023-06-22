@@ -239,7 +239,7 @@ const KEYBOARD = {
         }
         else if (key == "F7") {
 
-            TILES.add("nail");CURSOR.moveSelect(1,0);
+            TILES.add("saw");CURSOR.moveSelect(1,0);
 
             CURSOR.select.color = CURSOR.colors[6];
         }

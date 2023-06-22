@@ -11,55 +11,8 @@ html, body {
     left: 0;
 }
 
-/* JS CANVAS */
-#worldCanvas {
-    width: 100%;
-    float: left;
-    overflow: hidden;
-}
 
-.context-menu {
-  display: none;
-  position: absolute;
-  background-color: rgba(255,255,255,.95);;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-  border: 1px solid gray;
-  z-index: 999;
-    
-    
-}
-
-.context-menu ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.context-menu li {
-  padding: 5px 10px;
-  cursor: pointer;
-}
-
-.context-menu div {
-    padding: 5px 10px;
-    border-bottom: 1px solid gray;
-    background-image: linear-gradient(to bottom, rgb(250, 250, 250), white);
-}
-
-.context-menu li:hover {
-  background-color: rgba(200,200,200,0.5);
-}
-
-
-
-.inventory-container {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr; /* Define the number and size of columns */
-  grid-gap: 10px; /* Add a gap between grid cells */
-}
-
-
-
+/* HEADER */
 header {
   user-select: none;
   position: fixed;
@@ -68,11 +21,9 @@ header {
   border-bottom: 1px solid gray;
   background-color: rgba(255,255,255,.99);;
 }
-
 .header-buttons {
   display: flex;
 }
-
 .header-buttons-span {
   padding: 1px 10px;
   border: none;
@@ -80,16 +31,52 @@ header {
     border-right: 1px solid gray;
     background-image: linear-gradient(to bottom, rgb(245, 245, 245), white);
 }
-
 .version {
   padding: 1px 20px;
   border: none;
 }
-
 .header-buttons-span:hover {
     background-image: linear-gradient(to bottom, rgb(200, 200, 200), white);
 }
 
+
+/* JS CANVAS */
+#worldCanvas {
+    width: 100%;
+    float: left;
+    overflow: hidden;
+}
+
+
+/* CONTEXT MENU*/
+.context-menu {
+  display: none;
+  position: absolute;
+  background-color: rgba(255,255,255,.95);;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  border: 1px solid gray;
+  z-index: 999;
+}
+.context-menu ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.context-menu li {
+  padding: 5px 10px;
+  cursor: pointer;
+}
+.context-menu div {
+  padding: 5px 10px;
+  border-bottom: 1px solid gray;
+  background-image: linear-gradient(to bottom, rgb(250, 250, 250), white);
+}
+.context-menu li:hover {
+  background-color: rgba(200,200,200,0.5);
+}
+
+
+/* SUBTITLE */
 .subtitle {
   user-select: none;
   position: fixed;
@@ -119,7 +106,6 @@ header {
   transition: opacity 0.25s ease-in-out;
 
 }
-
 .subtitle.show {
   opacity: 1;
 }
@@ -128,7 +114,7 @@ header {
 
 
 
-
+/* INVENTORY WINDOWS */
 .moveable {
   user-select: none;
   position: absolute;
@@ -140,20 +126,55 @@ header {
   background-color: rgba(245,245,245,0.95);
   box-shadow: 0 2px 5px rgba(0,0,0,0.5);
 }
-
 .grip {
-  padding: 2px;
   cursor: move;
-  z-index: 9;
-  border-bottom: 1px solid black;
-  text-align: center;
 }
 
-/* #windowControls {
-  top: 500px;
-  left:1400px
-}
 
 #windowInstruct {
   left: 1050px;
-} */
+  width: 500px;
+}
+.inventoryHeader {
+  background-color: rgb(198,152,106,0.8);
+}
+.inventoryContainer {
+  background-color: rgb(184,191,161,1);
+  background-color: rgb(229,211,67,0.4);
+
+  display: grid;
+  grid-template-areas:
+    "address  address  address"
+    "sidebar  files  files";
+  grid-template-columns: 2fr 4fr 4fr;
+  grid-template-rows: 2fr 16fr;
+}
+.inventorySidebar {
+  grid-area: sidebar;
+  background-color: rgb(184,191,161,1);
+}
+
+.inventoryAddress {
+  grid-area: address;
+}
+.inventoryDirectorybar {
+  border: 1px solid black;
+  margin: 2px;
+  padding: 2px;
+  font-size: 120%;
+}
+
+.inventoryFiles {
+  grid-area: files;
+  padding: 5px;
+}
+.inventoryListItem {
+  border: 1px solid black;
+  background-color: rgba(200,200,200,0.5);
+  margin: 5px;
+  padding: 5px;
+  font-size: 120%;
+}
+.inventoryListItem img {
+  vertical-align:middle;
+}

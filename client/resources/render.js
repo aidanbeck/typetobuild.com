@@ -217,12 +217,13 @@ const RENDER = {
 
         if (withinRenderDistance) {
 
+            //context.imageSmoothingEnabled = false;
             context.drawImage(
                 image,
-                canvasCoordinate.x,
-                canvasCoordinate.y,
-                size,//width
-                size,//height
+                Math.round(canvasCoordinate.x),
+                Math.round(canvasCoordinate.y),
+                Math.round(size),//width
+                Math.round(size),//height
             );
 
         }
