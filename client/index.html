@@ -33,16 +33,28 @@
 	  <canvas id="worldCanvas"></canvas>
     
     <!--instructions window-->
-    <div id="windowInstruct" class="moveable">
-
-      <div class="grip inventoryHeader"><i>Backpack</i>[x]</div>
+    <div id="Inventory" class="moveable">
 
       <div class="inventoryContainer">
         
-        <div class="inventorySidebar">sidebar</div>
-        
-        <div class="inventoryAddress">
-          <div class="inventoryDirectorybar grip"><i>You\Backpack\<b>Garbage Bag</b></i></div>
+        <div class="inventoryAddress grip">
+          <div class="inventoryUndo">🡄</div>
+          <div class="inventoryRedo">🡆</div>
+
+          <div class="inventoryDirectorybar"><i>You</i></div>
+          <div class="inventoryDirectorybar">› <i>Backpack</i></div>
+          <div class="inventoryDirectorybar">› <i><b>Garbage Bag</b></i></div>
+
+          <div class="inventoryMinimize">🗕</div>
+          <div class="inventoryExit">✖</div>
+        </div>
+
+        <div class="inventorySidebar">
+          <div class="inventorySideItem">› Options</div>
+          <div class="inventorySideItem">› Self</div>
+          <div class="inventorySideItem" style="padding-left:20px">› <img src="imgs/dust/backpack.png">Backpack</div>
+          <div class="inventorySideItem" style="padding-left:60px"><img src="imgs/dust/crowbar.png">Crowbar</div>
+          <div class="inventorySideItem">› World</div>
         </div>
 
         <div id="debugFiles" class="inventoryFiles">
@@ -51,6 +63,7 @@
           <div class="inventoryListItem"><img src="imgs/dust/canopener.png"> <b>Can Opener</b></div>
           <div class="inventoryListItem"><img src="imgs/dust/crowbar.png"> <b>Crowbar</b></div>
           <div class="inventoryListItem"><img src="imgs/dust/hammer.png"> <b>Hammer</b></div>
+          <div class="inventoryListItem"><img src="imgs/dust/toothbrush.png"> <b>Tooth Brush</b></div>
           <div class="inventoryListItem"><img src="imgs/dust/toothbrush.png"> <b>Tooth Brush</b></div>
         </div>
       

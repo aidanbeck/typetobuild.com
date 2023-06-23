@@ -1,7 +1,7 @@
 //popup window system
         
 //window id's to add. make sure header id's are the same in the HTML, but followed by "Header"
-dragElement(document.getElementById("windowInstruct"));
+dragElement(document.getElementById("Inventory"));
 
 var movingWindow = false;
 
