@@ -1,0 +1,120 @@
+/* INVENTORY WINDOWS */
+.moveable {
+  user-select: none;
+  position: absolute;
+  z-index: 9;
+  
+  top:8px;
+  left:968px;
+
+  background-color: rgba(245,245,245,0.95);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+}
+.grip {
+  cursor: move;
+}
+
+
+#windowInstruct {
+  left: 1050px;
+  width: 500px;
+}
+.inventoryContainer {
+  background-color: rgb(184,191,161,1);
+  background-color: rgb(229,211,67,0.4);
+
+  display: grid;
+  grid-template-areas:
+    "address  address  address"
+    "sidebar  files  files";
+  grid-template-columns: 3fr 4fr 4fr;
+  grid-template-rows: 2fr 16fr;
+}
+
+
+.inventoryAddress {
+  grid-area: address;
+  background-color: rgb(198,152,106,0.8);
+  display: flex;
+}
+.inventoryUndo {
+  padding: 4px;
+  padding-left:8px;
+  padding-right:8px;
+  font-size: 120%;
+  float: left;
+}
+.inventoryRedo {
+  padding: 4px;
+  padding-left:8px;
+  padding-right:8px;
+  font-size: 120%;
+  float: left;
+}
+.inventoryDirectorybar {
+  padding: 4px;
+  font-size: 120%;
+  float: left;
+}
+.inventoryAddress > div:hover {
+  background-image: linear-gradient(to bottom, rgb(168,122,76,0.8), rgb(228,182,136,0.8));
+}
+.inventoryMinimize {
+  padding: 4px;
+  padding-left:8px;
+  padding-right:8px;
+  font-size: 120%;
+
+  margin-left: auto;
+}
+.inventoryExit {
+  padding: 4px;
+  padding-left:8px;
+  padding-right:8px;
+  font-size: 120%;
+
+}
+
+
+.inventorySidebar {
+  grid-area: sidebar;
+  background-color: rgb(184,191,161,1);
+  margin: 5px;
+  margin-right: 0px;
+  padding: 4px;
+  border: 1px solid rgb(198,152,106,0.8);
+}
+.inventorySideItem {
+  background-color: rgb(184,191,161,0.5);
+  margin: 2px;
+  padding: 2px;
+  font-size: 100%;
+}
+.inventorySideItem img {
+  vertical-align: middle;
+  width: 15px;
+  margin-right: 3px;
+}
+.inventorySideItem:hover {
+  background-color: rgb(214,221,191,1);
+}
+
+
+
+.inventoryFiles {
+  grid-area: files;
+  
+}
+.inventoryListItem {
+  border: 1px solid rgb(198,152,106,0.8);
+  background-color: rgb(184,191,161,0.5);
+  margin: 5px;
+  padding: 5px;
+  font-size: 120%;
+}
+.inventoryListItem img {
+  vertical-align:middle;
+}
+.inventoryListItem:hover {
+  background-image: linear-gradient(to bottom, rgb(184,191,161,0.5), rgb(184,191,161,0.8));
+}

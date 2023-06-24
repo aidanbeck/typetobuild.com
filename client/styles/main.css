@@ -1,0 +1,47 @@
+/* FULLSCREEN, COURIER NEW */
+html, body {
+    font-family: "Courier New";
+    margin: 0px;
+    height: 100%;
+    cursor: crosshair;
+    
+    /*might be able to remove*/
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+
+/* HEADER */
+header {
+  user-select: none;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  border-bottom: 1px solid gray;
+  background-color: rgba(255,255,255,.99);;
+}
+.header-buttons {
+  display: flex;
+}
+.header-buttons-span {
+  padding: 1px 10px;
+  border: none;
+  cursor: pointer;
+    border-right: 1px solid gray;
+    background-image: linear-gradient(to bottom, rgb(245, 245, 245), white);
+}
+.version {
+  padding: 1px 20px;
+  border: none;
+}
+.header-buttons-span:hover {
+    background-image: linear-gradient(to bottom, rgb(200, 200, 200), white);
+}
+
+
+/* JS CANVAS */
+#worldCanvas {
+    width: 100%;
+    float: left;
+    overflow: hidden;
+}
