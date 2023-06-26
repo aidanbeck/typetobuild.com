@@ -39,31 +39,43 @@
     <!--Canvas-->
 	  <canvas id="worldCanvas"></canvas>
     
-    <!--instructions window-->
+    <!--Inventory Window-->
     <div id="Inventory" class="moveable">
 
       <div class="inventoryContainer">
         
+        <!--Top Bar-->
         <div class="inventoryAddress grip">
           <div class="inventoryUndo">🡄</div>
           <div class="inventoryRedo">🡆</div>
 
           <div class="inventoryDirectorybar"><i>You</i></div>
-          <div class="inventoryDirectorybar">› <i>Backpack</i></div>
-          <div class="inventoryDirectorybar">› <i><b>Garbage Bag</b></i></div>
+          ›
+          <div class="inventoryDirectorybar"><i>Backpack</i></div>
+          ›
+          <div class="inventoryDirectorybar"><i><b>Garbage Bag</b></i></div>
 
-          <div class="inventoryMinimize">🗕</div>
-          <div class="inventoryExit">✖</div>
+          <div class="inventoryMinimize" onclick="minimizeWindow('Inventory')">🗕</div>
+          <div class="inventoryExit" onclick="exitWindow('Inventory')">✖</div>
         </div>
 
+        <!--Side Bar-->
         <div class="inventorySidebar">
-          <div class="inventorySideItem">› Options</div>
-          <div class="inventorySideItem">› Self</div>
-          <div class="inventorySideItem" style="padding-left:20px">› <img src="imgs/dust/backpack.png">Backpack</div>
-          <div class="inventorySideItem" style="padding-left:60px"><img src="imgs/dust/crowbar.png">Crowbar</div>
-          <div class="inventorySideItem">› World</div>
+          
+          <div class="inventorySidebarContents">
+            <div class="inventorySideItem">› Self</div>
+            <div class="inventorySideItem" style="padding-left:20px">› <img src="imgs/dust/backpack.png">Backpack</div>
+            <div class="inventorySideItem" style="padding-left:60px"><img src="imgs/dust/crowbar.png">Crowbar</div>
+            <div class="inventorySideItem">› Nearby</div>
+          </div>
+          
+          <div class="inventorySidebarToggle">
+            ‹<br><br>
+          </div>
+
         </div>
 
+        <!--Main Section-->
         <div id="debugFiles" class="inventoryFiles">
           <div class="inventoryListItem"><img src="imgs/dust/backpack.png"> <b>Backpack</b></div>
           <div class="inventoryListItem"><img src="imgs/dust/molotov.png"> <b>Molotov</b></div>
@@ -84,20 +96,13 @@
     <header>
       <div class="header-buttons">
 
-        <span class="header-buttons-span" onclick="window.open('https://typetobuild.tumblr.com/', '_blank')">Tumblr</span>
-        <span class="header-buttons-span" onclick="window.open('https://discord.com/invite/Br69cAsCBw', '_blank')">Discord</span>
-        <span class="header-buttons-span" onclick="window.open('https://reddit.com/r/anchored', '_blank')">Reddit</span>
-        
         <strong class="version">Alpha 1.0</strong>
         <strong class="version" id="coordinates"></strong>
 
-        <!--Event Editor-->
-        <!--
-        <span onclick="alert('test')">+SectorNode</span>
-        <span onclick="alert('test')">+Wall</span>
-        <span onclick="alert('test')">+FloorCeiling</span>
-        <span onclick="alert('test')">+Door</span>
-        -->
+        <div id="minimizedTabs">
+          <span id="InventoryTab" class="header-buttons-span" onclick="maximizeWindow('Inventory')">Inventory</span>
+        </div>
+        <span class="header-buttons-span" onclick="buildWindow(YOU.inventory)">🗗</span>
 
       </div>
     </header>

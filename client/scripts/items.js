@@ -16,37 +16,8 @@ const ITEMS = {
         ITEMS.listInventory();
     },
 
-    listInventory: function() {
-        let player = ITEMS.debug.player;
-        let container = ITEMS.debug.container;
-
-        //display clothes
-        let clothesString = "Clothes: ";
-        for (i=0; i < player.contains.length; i++) {
-            if (player.contains[i] == 0) {
-                clothesString += player.slots[i].icon;
-            } else {
-                clothesString += player.contains[i].icon;
-            }
-        }
-        console.log(clothesString);
-
-        //display hotbar
-        let hotbarString = "Hotbar: ";
-        for (i=0; i < player.contains.length; i++) {
-
-
-            if (player.contains[i] != 0) {
-
-                const item = player.contains[i];
-
-                for (j = 0; j < item.slots.length; j++) {
-                    hotbarString += item.slots[j].icon;
-                }
-                
-            }
-        }
-        console.log(hotbarString);
+    buildInventoryWindow: function(object) {
+        let object = ITEMS.debug.player;
 
         //display container
         let containerString = "";
@@ -70,8 +41,7 @@ const ITEMS = {
         //place item at slot 2
         parent2.contains[slot2] = movedItem;
         
-        ITEMS.listInventory();
-
+        //!!! update inventory windows!
     },
 
 
@@ -122,30 +92,15 @@ const ITEMS = {
                     icon: "👖"
                 },
                 {
-                    name: "shoes",
-                    type: "shoes",
+                    name: "feet",
+                    type: "feet",
                     icon: "d"
                 },
 
                 {
                     name: "back",
-                    type: "standard", //let you put anything on your back?
+                    type: "standard",
                     icon: "B"
-                },
-                {
-                    name: "jacket",
-                    type: "jacket",
-                    icon: "☗"
-                },
-                {
-                    name: "waist",
-                    type: "waist",
-                    icon: "-"
-                },
-                {
-                    name: "socks",
-                    type: "socks",
-                    icon: "b"
                 },
             ];
 

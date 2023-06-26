@@ -84,22 +84,36 @@ ALPHA 1.0
 ✅-remove botched stamina
 
 TODO
+
+1. General Fixes/Additions
 ⭐Get Cloudflare
-⭐panel for buttons. options menu: view distance, debug, backspace, RENDER.tileScale.z
+⭐options menu: view distance, debug, backspace, RENDER.tileScale.z
 ⭐information tab
 ⭐give a bit of wiggle room to fix border typing
-⭐-fix "Move Here"
+⭐-fix "Move Here" || remove
+⭐re-check valid character
 
-⭐INVENTORY SYSTEM⭐
--redo clothing slots to just 5 slots
--create a visual display of slots
--clicking on a slot will move the item to an invisible "holding" slot
--clicking on an empty slot will move anything in the "holding" slot to the empty slot, IF it can go there
--visualize holding slot
+2. Inventory System
+✅remove options
+✅Make arrows not highlightable
+⭐Make Arrows same size
+⭐Make window hide buttons
+⭐Make Grid Slot Option
+⭐Fix fadeout animation
 
--allow a slot to hold a count
--allow a slot to hold multiple items with different metadata
--visualize multiple items in slot
+✅Make X work
+✅Make _ work
+✅Make clicking tab run maximizeWindow
+
+⭐create an inventory window builder function
+
+⭐allow a slot to hold a count
+⭐allow a slot to hold multiple items with different metadata
+
+3. Conditions
+
+4. Mini Events
+
 
 
 
