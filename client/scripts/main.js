@@ -24,7 +24,9 @@ setInterval(function() {
     DEBUG.main();
     RENDER.main();
     
-    //YOU.move(YOU.target.x,YOU.target.y);
+    YOU.move(YOU.target.x,YOU.target.y);
     
     
 }, 50);
+
+movingWindow = false; //temporary

@@ -27,6 +27,8 @@ const RENDER = {
     frameCounter: 0,
     lastTilt: 1,
     lastRotation: 0,
+
+    debugCount: 0,
     
     //main
     main: function() {
@@ -45,6 +47,7 @@ const RENDER = {
             RENDER.UI();
 
             DEBUG.drawScreen();
+            
             
             TUTORIAL.main();
         }
@@ -178,7 +181,7 @@ const RENDER = {
         }
 
         if (withinRenderDistance) {
-
+            
             context.fillText(
                 tile.char,
                 canvasCoordinate.x,
@@ -241,8 +244,12 @@ const RENDER = {
     //all objects
     objects: function (array) { //should it really be "array"?
         
+        
+
         for (let i in array) { //sort through the objects
             
+            RENDER.debugCount++;
+
             const trueTile = array[i]; //define tile
 
             const tile = {
@@ -256,7 +263,7 @@ const RENDER = {
             if (tile.char == "box") {
                 context.strokeStyle = "black";//tile.color;
                 //RENDER.box(tile.x-YOU.view.x,tile.y-YOU.view.y,tile.z,1,1,1);
-            } else if (tile.char.length > 1) {
+            } else if (tile.char.length > 1 && tile.char != "Loading Tiles...") {
                 RENDER.image(trueTile,i);
             } else {
                 RENDER.character(trueTile,i);

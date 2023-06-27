@@ -89,10 +89,10 @@ TODO
 ✅give a bit of wiggle room to fix border typing
 ✅re-check valid character
 ✅Get Cloudflare
-✅-fix "Move Here" || remove <-
+✅Why aren't tiles rendering?
+⭐-fix "Move Here" || remove <-
 ⭐options menu: view distance, debug, backspace, RENDER.tileScale.z
 ⭐information tab
-⭐Why aren't tiles rendering?
 ⭐Fix right click menu
 
 2. Inventory System
