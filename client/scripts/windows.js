@@ -35,8 +35,37 @@ const WINDOWS = {
         }, 1);
     },
 
+    dNum:0,
+
     build: function(object) { //this will take an inventory object as an input, and create a new window with it's contents
-        const id = "window" + 0;
+        
+        const template = document.querySelector('#inventoryTemplate');
+        const tabTemplate = document.querySelector('#inventoryTemplateTab');
+        
+        const element = template.cloneNode(true);
+        const elementTab = tabTemplate.cloneNode(true);
+
+        const id = "window" + WINDOWS.dNum;
+        const tabId = "tab" + WINDOWS.dNum;
+        element.id = id;
+        elementTab.id = tabId;
+
+        WINDOWS.dNum++;
+
+
+        //customize
+        //element.querySelector('.window-title').textContent = 'New File Explorer';
+        elementTab.onclick = "WINDOWS.maximize('" + id + "')";
+        
+
+
+
+        const container = document.querySelector('#windows');
+        container.appendChild(element);
+
+        const tabContainer = document.querySelector('#minimizedTabs');
+        tabContainer.appendChild(elementTab);
+
         WINDOWS.dragElement(document.getElementById(id));
     },
 
@@ -57,6 +86,9 @@ const WINDOWS = {
         }
     
         function dragMouseDown(e) {
+
+            element.style.zIndex = "" + RENDER.frameCounter; //should be counted more efficiently
+
             movingWindow = true;
             e = e || window.event;
             e.preventDefault();
@@ -92,4 +124,4 @@ const WINDOWS = {
 
 
 //window id's to add. make sure header id's are the same in the HTML, but followed by "Header"
-WINDOWS.dragElement(document.getElementById("Inventory"));
+//WINDOWS.dragElement(document.getElementById("Inventory"));

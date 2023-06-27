@@ -106,17 +106,17 @@ TODO
 //visual
 ✅Make Grid Slots
 ✅Fix fadeout animation
-⭐Make window hide buttons
 ⭐Make hovering holding item
-⭐visual resizing windows
+~⭐Make window hide buttons
+~⭐visual resizing windows
 
 //internal
 ✅allow a slot to hold a count
 ~allow a slot to hold multiple items with different metadata
 
 //mechanical
-⭐Dragging a window brings it to the front
-⭐create an inventory window builder function
+✅Dragging a window brings it to the front
+✅create an inventory window builder function
 ⭐Detect right click
 ⭐open in new window
 ⭐Drag items into other items, which doesn't drag the main window

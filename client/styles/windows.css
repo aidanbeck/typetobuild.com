@@ -15,9 +15,11 @@
 }
 
 
-#windowInstruct {
-  left: 1050px;
-  width: 500px;
+#inventoryTemplate {
+  display: none;
+}
+#inventoryTemplateTab {
+  display: none;
 }
 
 .inventory {

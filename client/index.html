@@ -39,75 +39,76 @@
     <!--Canvas-->
 	  <canvas id="worldCanvas"></canvas>
     
-    <!--Inventory Window-->
-    <div id="Inventory" class="inventory moveable show">
+    <!--Inventory Windows-->
+    <div id="windows">
+      <div id="inventoryTemplate" class="inventory moveable show">
 
-      <div class="inventoryContainer">
+        <div class="inventoryContainer">
+          
+          <!--Top Bar-->
+          <div class="inventoryAddress grip">
+            <div class="inventoryUndo selectable">🡄</div>
+            <div class="inventoryRedo selectable">🡆</div>
+
+            <div class="inventoryDirectorybar selectable" onclick="WINDOWS.direct()"><i>You</i></div>
+            <div class="inventoryDirectorybar">›</div>
+            <div class="inventoryDirectorybar selectable" onclick="WINDOWS.direct()"><i>Backpack</i></div>
+            <div class="inventoryDirectorybar">›</div>
+            <div class="inventoryDirectorybar selectable" onclick="WINDOWS.direct()"><i><b>Garbage Bag</b></i></div>
+
+            <div class="inventoryMinimize selectable" onclick="WINDOWS.minimize('Inventory')">🗕</div>
+            <div class="inventoryExit selectable" onclick="WINDOWS.exit('Inventory')">✖</div>
+          </div>
+
+          <!--Side Bar-->
+          <div class="inventorySidebar">
+            
+            <div class="inventorySidebarContents">
+              <div class="inventorySideItem">› Self</div>
+              <div class="inventorySideItem" style="padding-left:20px">› <img src="imgs/dust/backpack.png">Backpack</div>
+              <div class="inventorySideItem" style="padding-left:60px"><img src="imgs/dust/crowbar.png">Crowbar</div>
+              <div class="inventorySideItem">› Nearby</div>
+            </div>
+            
+            <div class="inventorySidebarToggle">
+              ‹<br><br>
+            </div>
+
+          </div>
+
+          <!--Main Section-->
+          <div id="debugFiles" class="inventoryFiles">
+
+            <div class="inventoryList">
+              <div class="inventoryListItem"><img src="imgs/dust/backpack.png"> <b>Backpack</b></div>
+              <div class="inventoryListItem"><img src="imgs/dust/molotov.png"> <b>Molotov</b></div>
+              <div class="inventoryListItem"><img src="imgs/dust/canopener.png"> <b>Can Opener</b></div>
+              <div class="inventoryListItem"><img src="imgs/dust/crowbar.png"> <b>Crowbar</b></div>
+              <div class="inventoryListItem"><img src="imgs/dust/hammer.png"> <b>Hammer</b></div>
+              <div class="inventoryListItem"><img src="imgs/dust/toothbrush.png"> <b>Tooth Brush</b></div>
+              <div class="inventoryListItem"><img src="imgs/dust/toothbrush.png"> <b>Tooth Brush</b></div>
+            </div>
+
+            <div class="inventoryGrid">
+              <div class="inventoryGridItem" grid-area="x00"> <img src="imgs/dust/backpack.png"> </div>
+              <div class="inventoryGridItem" grid-area="x01"></div>
+              <div class="inventoryGridItem" grid-area="x02"></div>
+
+              <div class="inventoryGridItem" grid-area="x10"></div>
+              <div class="inventoryGridItem" grid-area="x11"></div>
+              <div class="inventoryGridItem" grid-area="x12"></div>
+
+              <div class="inventoryGridItem" grid-area="x20"> <img src="imgs/dust/backpack.png"> </div>
+              <div class="inventoryGridItem" grid-area="x21"></div>
+              <div class="inventoryGridItem" grid-area="x22"></div>
+            </div>
+            
+          </div>
         
-        <!--Top Bar-->
-        <div class="inventoryAddress grip">
-          <div class="inventoryUndo selectable">🡄</div>
-          <div class="inventoryRedo selectable">🡆</div>
-
-          <div class="inventoryDirectorybar selectable" onclick="WINDOWS.direct()"><i>You</i></div>
-          <div class="inventoryDirectorybar">›</div>
-          <div class="inventoryDirectorybar selectable" onclick="WINDOWS.direct()"><i>Backpack</i></div>
-          <div class="inventoryDirectorybar">›</div>
-          <div class="inventoryDirectorybar selectable" onclick="WINDOWS.direct()"><i><b>Garbage Bag</b></i></div>
-
-          <div class="inventoryMinimize selectable" onclick="WINDOWS.minimize('Inventory')">🗕</div>
-          <div class="inventoryExit selectable" onclick="WINDOWS.exit('Inventory')">✖</div>
         </div>
 
-        <!--Side Bar-->
-        <div class="inventorySidebar">
-          
-          <div class="inventorySidebarContents">
-            <div class="inventorySideItem">› Self</div>
-            <div class="inventorySideItem" style="padding-left:20px">› <img src="imgs/dust/backpack.png">Backpack</div>
-            <div class="inventorySideItem" style="padding-left:60px"><img src="imgs/dust/crowbar.png">Crowbar</div>
-            <div class="inventorySideItem">› Nearby</div>
-          </div>
-          
-          <div class="inventorySidebarToggle">
-            ‹<br><br>
-          </div>
-
-        </div>
-
-        <!--Main Section-->
-        <div id="debugFiles" class="inventoryFiles">
-
-          <div class="inventoryList">
-            <div class="inventoryListItem"><img src="imgs/dust/backpack.png"> <b>Backpack</b></div>
-            <div class="inventoryListItem"><img src="imgs/dust/molotov.png"> <b>Molotov</b></div>
-            <div class="inventoryListItem"><img src="imgs/dust/canopener.png"> <b>Can Opener</b></div>
-            <div class="inventoryListItem"><img src="imgs/dust/crowbar.png"> <b>Crowbar</b></div>
-            <div class="inventoryListItem"><img src="imgs/dust/hammer.png"> <b>Hammer</b></div>
-            <div class="inventoryListItem"><img src="imgs/dust/toothbrush.png"> <b>Tooth Brush</b></div>
-            <div class="inventoryListItem"><img src="imgs/dust/toothbrush.png"> <b>Tooth Brush</b></div>
-          </div>
-
-          <div class="inventoryGrid">
-            <div class="inventoryGridItem" grid-area="x00"> <img src="imgs/dust/backpack.png"> </div>
-            <div class="inventoryGridItem" grid-area="x01"></div>
-            <div class="inventoryGridItem" grid-area="x02"></div>
-
-            <div class="inventoryGridItem" grid-area="x10"></div>
-            <div class="inventoryGridItem" grid-area="x11"></div>
-            <div class="inventoryGridItem" grid-area="x12"></div>
-
-            <div class="inventoryGridItem" grid-area="x20"> <img src="imgs/dust/backpack.png"> </div>
-            <div class="inventoryGridItem" grid-area="x21"></div>
-            <div class="inventoryGridItem" grid-area="x22"></div>
-          </div>
-          
-        </div>
-      
-      </div>
-
+    </div>
   </div>
-
     
 
     <!--Header-->
@@ -118,7 +119,7 @@
         
 
         <div id="minimizedTabs">
-          <span id="InventoryTab" class="header-buttons-span" onclick="WINDOWS.maximize('Inventory')">Inventory</span>
+          <span id="inventoryTemplateTab" class="header-buttons-span" onclick="WINDOWS.maximize('inventoryTemplate')">inventoryTemplate</span>
         </div>
         <span class="header-buttons-span" onclick="WINDOWS.build(YOU.inventory)">🗗</span>
 
