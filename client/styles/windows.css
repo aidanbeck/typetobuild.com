@@ -66,8 +66,9 @@
   font-size: 120%;
   float: left;
 }
-.inventoryAddress > div:hover {
+.inventoryAddress > .selectable:hover {
   background-image: linear-gradient(to bottom, rgb(168,122,76,0.8), rgb(228,182,136,0.8));
+  cursor: pointer;
 }
 .inventoryMinimize {
   padding: 4px;
@@ -115,6 +116,9 @@
   grid-area: files;
   
 }
+.inventoryList {
+  display: none;
+}
 .inventoryListItem {
   border: 1px solid rgb(198,152,106,0.8);
   background-color: rgb(184,191,161,0.5);
@@ -127,4 +131,38 @@
 }
 .inventoryListItem:hover {
   background-image: linear-gradient(to bottom, rgb(184,191,161,0.5), rgb(184,191,161,0.8));
+}
+.inventoryGrid {
+  
+  display: grid;
+  grid-gap: 10px;
+
+  margin: 5px;
+  padding: 5px;
+  margin-top: 1px;
+
+  justify-content: center;
+
+  grid-template-areas:
+    "x00  x01 x02"
+    "x10  x11 x12"
+    "x20  x21 x22";
+  grid-template-columns: repeat(3, 50px);
+  grid-template-rows: repeat(3, 50px);
+}
+.inventoryGridItem {
+  
+  text-align: center;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border: 2px solid rgb(198,152,106,0.8);
+  background-color: rgb(184,191,161,0.5);
+}
+.inventoryGridItem img {
+  vertical-align: middle;
+  width: 80%;
+  height: 80%;
 }

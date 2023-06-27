@@ -13,23 +13,23 @@ const ITEMS = {
         ITEMS.debug.container.contains[0] = new ITEMS.class.Belt();
         ITEMS.debug.container.contains[1] = new ITEMS.class.Umbrella();
 
-        ITEMS.listInventory();
+        //ITEMS.listInventory();
     },
 
     buildInventoryWindow: function(object) {
-        let object = ITEMS.debug.player;
+        // let object = ITEMS.debug.player;
 
-        //display container
-        let containerString = "";
-        for (i=0; i < container.contains.length; i++) {
-            if (container.contains[i] == 0) {
-                containerString += container.slots[i].icon;
-            } else {
-                containerString += container.contains[i].icon;
-            }
-            containerString += "<br>"
-        }
-        document.getElementById("debugFiles").innerHTML = containerString;
+        // //display container
+        // let containerString = "";
+        // for (i=0; i < container.contains.length; i++) {
+        //     if (container.contains[i] == 0) {
+        //         containerString += container.slots[i].icon;
+        //     } else {
+        //         containerString += container.contains[i].icon;
+        //     }
+        //     containerString += "<br>"
+        // }
+        // document.getElementById("debugFiles").innerHTML = containerString;
 
     },
 
@@ -54,6 +54,7 @@ const ITEMS = {
             this.id = "player"; //class name. class behavior?
             this.type = "entity"; //class behavior? class category?
             this.icon = "&";
+            this.count = 1;
             this.fitsInside = []; //neccesary? they cannot be moved
 
             //meta
@@ -115,6 +116,7 @@ const ITEMS = {
             this.type = "placeable";
             this.name = "Small Container";
             this.icon = "◻";
+            this.count = 1;
             this.fitsInside = ["standard"];
 
             this.slots = [
@@ -147,6 +149,7 @@ const ITEMS = {
             this.type = "clothingWaist"; //needed?
             this.name = "Simple Belt"; //meta
             this.icon = "~";
+            this.count = 1;
             this.fitsInside = ["standard","waist"];
 
             this.slots = [
@@ -170,6 +173,7 @@ const ITEMS = {
             this.type = "tool"; //needed?
             this.name = "Umbrella"; //meta
             this.icon = "☂";
+            this.count = 1;
             this.fitsInside = ["standard"];
 
             this.slots = []; //needed?

@@ -15,9 +15,6 @@ const context = worldCanvas.getContext("2d");
 context.lineWidth = 1;
 context.lineCap = 'round';
 
-//run once
-EVENT.main();
-
 //INTERVAL (50 milliseconds)
 setInterval(function() {
     
@@ -27,9 +24,7 @@ setInterval(function() {
     DEBUG.main();
     RENDER.main();
     
-    YOU.move(YOU.target.x,YOU.target.y);
+    //YOU.move(YOU.target.x,YOU.target.y);
     
     
 }, 50);
-
-RENDER.update();

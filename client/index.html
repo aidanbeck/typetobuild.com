@@ -46,17 +46,17 @@
         
         <!--Top Bar-->
         <div class="inventoryAddress grip">
-          <div class="inventoryUndo">🡄</div>
-          <div class="inventoryRedo">🡆</div>
+          <div class="inventoryUndo selectable">🡄</div>
+          <div class="inventoryRedo selectable">🡆</div>
 
-          <div class="inventoryDirectorybar"><i>You</i></div>
-          ›
-          <div class="inventoryDirectorybar"><i>Backpack</i></div>
-          ›
-          <div class="inventoryDirectorybar"><i><b>Garbage Bag</b></i></div>
+          <div class="inventoryDirectorybar selectable" onclick="WINDOWS.direct()"><i>You</i></div>
+          <div class="inventoryDirectorybar">›</div>
+          <div class="inventoryDirectorybar selectable" onclick="WINDOWS.direct()"><i>Backpack</i></div>
+          <div class="inventoryDirectorybar">›</div>
+          <div class="inventoryDirectorybar selectable" onclick="WINDOWS.direct()"><i><b>Garbage Bag</b></i></div>
 
-          <div class="inventoryMinimize" onclick="minimizeWindow('Inventory')">🗕</div>
-          <div class="inventoryExit" onclick="exitWindow('Inventory')">✖</div>
+          <div class="inventoryMinimize selectable" onclick="WINDOWS.minimize('Inventory')">🗕</div>
+          <div class="inventoryExit selectable" onclick="WINDOWS.exit('Inventory')">✖</div>
         </div>
 
         <!--Side Bar-->
@@ -77,13 +77,31 @@
 
         <!--Main Section-->
         <div id="debugFiles" class="inventoryFiles">
-          <div class="inventoryListItem"><img src="imgs/dust/backpack.png"> <b>Backpack</b></div>
-          <div class="inventoryListItem"><img src="imgs/dust/molotov.png"> <b>Molotov</b></div>
-          <div class="inventoryListItem"><img src="imgs/dust/canopener.png"> <b>Can Opener</b></div>
-          <div class="inventoryListItem"><img src="imgs/dust/crowbar.png"> <b>Crowbar</b></div>
-          <div class="inventoryListItem"><img src="imgs/dust/hammer.png"> <b>Hammer</b></div>
-          <div class="inventoryListItem"><img src="imgs/dust/toothbrush.png"> <b>Tooth Brush</b></div>
-          <div class="inventoryListItem"><img src="imgs/dust/toothbrush.png"> <b>Tooth Brush</b></div>
+
+          <div class="inventoryList">
+            <div class="inventoryListItem"><img src="imgs/dust/backpack.png"> <b>Backpack</b></div>
+            <div class="inventoryListItem"><img src="imgs/dust/molotov.png"> <b>Molotov</b></div>
+            <div class="inventoryListItem"><img src="imgs/dust/canopener.png"> <b>Can Opener</b></div>
+            <div class="inventoryListItem"><img src="imgs/dust/crowbar.png"> <b>Crowbar</b></div>
+            <div class="inventoryListItem"><img src="imgs/dust/hammer.png"> <b>Hammer</b></div>
+            <div class="inventoryListItem"><img src="imgs/dust/toothbrush.png"> <b>Tooth Brush</b></div>
+            <div class="inventoryListItem"><img src="imgs/dust/toothbrush.png"> <b>Tooth Brush</b></div>
+          </div>
+
+          <div class="inventoryGrid">
+            <div class="inventoryGridItem" grid-area="x00"> <img src="imgs/dust/backpack.png"> </div>
+            <div class="inventoryGridItem" grid-area="x01"></div>
+            <div class="inventoryGridItem" grid-area="x02"></div>
+
+            <div class="inventoryGridItem" grid-area="x10"></div>
+            <div class="inventoryGridItem" grid-area="x11"></div>
+            <div class="inventoryGridItem" grid-area="x12"></div>
+
+            <div class="inventoryGridItem" grid-area="x20"> <img src="imgs/dust/backpack.png"> </div>
+            <div class="inventoryGridItem" grid-area="x21"></div>
+            <div class="inventoryGridItem" grid-area="x22"></div>
+          </div>
+          
         </div>
       
       </div>
@@ -96,13 +114,13 @@
     <header>
       <div class="header-buttons">
 
-        <strong class="version">Alpha 1.0</strong>
+        <strong class="version">☰ Alpha 1.0</strong>
         <strong class="version" id="coordinates"></strong>
 
         <div id="minimizedTabs">
-          <span id="InventoryTab" class="header-buttons-span" onclick="maximizeWindow('Inventory')">Inventory</span>
+          <span id="InventoryTab" class="header-buttons-span" onclick="WINDOWS.maximize('Inventory')">Inventory</span>
         </div>
-        <span class="header-buttons-span" onclick="buildWindow(YOU.inventory)">🗗</span>
+        <span class="header-buttons-span" onclick="WINDOWS.build(YOU.inventory)">🗗</span>
 
       </div>
     </header>
@@ -110,7 +128,8 @@
     <!--Right Click Context Menu-->
     <div class="context-menu" id="context-menu">
       <ul>
-        <li onclick='MENU.moveHere();''>Move Here</li>
+        <!--li onclick='MENU.moveHere();''>Move Here</li-->
+        <li>   </li>
       </ul>
     </div>
 
@@ -133,7 +152,6 @@
 
 
     <!--Testing-->
-    <script src="scripts/events.js"></script>
     <script src="scripts/items.js"></script>
     <script src="scripts/windows.js"></script>
     
