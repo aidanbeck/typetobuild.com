@@ -7,17 +7,17 @@ const WINDOWS = {
     exit: function(id) {
         const element = document.getElementById(id);
         const tab = document.getElementById(id + "Tab");
-        element.classList.add("inventoryContainerDeleted");
-    
+        element.classList.remove("show");
+        tab.remove();
+
         setTimeout(function() {
             element.remove();
-            tab.remove();
         }, 100);
     },
 
     minimize: function(id) {
         const element = document.getElementById(id);
-        element.classList.add("inventoryContainerDeleted"); //eventually this could be different animation that shows minimizing better
+        element.classList.remove("show"); //eventually this could be different animation that shows minimizing better
     
         setTimeout(function() {
             element.style.display = "none";
@@ -27,11 +27,12 @@ const WINDOWS = {
 
     maximize: function(id) {
         const element = document.getElementById(id);
-        element.classList.add("inventoryContainerUndeleted"); //eventually this could be different animation that shows maximizing better
+        element.style.display = "";
+        
     
         setTimeout(function() {
-            element.style.display = "";
-        }, 100);
+            element.classList.add("show"); //eventually this could be different animation that shows maximizing better
+        }, 1);
     },
 
     build: function(object) { //this will take an inventory object as an input, and create a new window with it's contents

@@ -53,7 +53,7 @@ const YOU = {
             y = "+" + y;
         } 
 
-        document.getElementById("coordinates").innerHTML = x + ", " + y;
+        document.getElementById("coordinates").innerHTML = "" + x + ", " + y;
         
     },
     

@@ -19,6 +19,16 @@
   left: 1050px;
   width: 500px;
 }
+
+.inventory {
+  opacity: 0;
+  transition: opacity 0.1s ease-in-out;
+}
+.show {
+  opacity: 1;
+  transition: opacity 0.1s ease-in-out;
+}
+
 .inventoryContainer {
   background-color: rgb(184,191,161,1);
   background-color: rgb(229,211,67,0.4);
@@ -29,18 +39,8 @@
     "sidebar  files  files";
   grid-template-columns: 3fr 4fr 4fr;
   grid-template-rows: 2fr 16fr;
-}
-.inventoryContainerDeleted { animation: fadeOut 0.1s};
-.inventoryContainerUndeleted {animation: fadeIn 0.1s};
-@keyframes fadeOut { /*this could eventually shrink too*/
-  0% { opacity: 1; }
-  100% { opacity: 0; }
-}
-@keyframes fadeIn { /*this could eventually grow too*/
-  0% { opacity: 0; }
-  100% { opacity: 1; }
-}
 
+}
 
 .inventoryAddress {
   grid-area: address;

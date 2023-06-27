@@ -105,8 +105,8 @@ TODO
 
 //visual
 ✅Make Grid Slots
+✅Fix fadeout animation
 ⭐Make window hide buttons
->⭐Fix fadeout animation
 ⭐Make hovering holding item
 ⭐visual resizing windows
 
