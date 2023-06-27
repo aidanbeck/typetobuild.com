@@ -30,7 +30,7 @@
   grid-template-columns: 3fr 4fr 4fr;
   grid-template-rows: 2fr 16fr;
 }
-.inventoryContainerDeleted { animation: fadeOut 0.1s; };
+.inventoryContainerDeleted { animation: fadeOut 0.1s};
 .inventoryContainerUndeleted {animation: fadeIn 0.1s};
 @keyframes fadeOut { /*this could eventually shrink too*/
   0% { opacity: 1; }
