@@ -7,7 +7,7 @@
 
 const KEYBOARD = {
 
-    rotationIncrement: 45, //controls the degrees incremented by each ctrl+arrow press
+    rotationSnap: 15, //controls the degrees incremented by each ctrl+arrow press
     
     main: function(event) {
         
@@ -112,17 +112,33 @@ const KEYBOARD = {
             
             if (event.ctrlKey) { //eventually this could be used to skip spaces, like in text docs
                 
+                let correctedRotation = RENDER.rotation;
+
+                while (correctedRotation > 360 || correctedRotation < 0) { //could be moved to different function, maybe getFacing?
+                    if (correctedRotation > 360) {
+                        correctedRotation -= 360;
+                    }
+                    if (correctedRotation < 0) {
+                        correctedRotation += 360;
+                    }
+                }
+
+                let newSnap = 0;
+                while (newSnap < correctedRotation) {
+                    newSnap += KEYBOARD.rotationSnap;
+                }
+
                 if (key == "ArrowRight") {
-                    RENDER.rotation += KEYBOARD.rotationIncrement;
+                    RENDER.rotation = newSnap + KEYBOARD.rotationSnap;
                 }
                 else if (key == "ArrowLeft") {
-                    RENDER.rotation -= KEYBOARD.rotationIncrement;
+                    RENDER.rotation = newSnap - KEYBOARD.rotationSnap;
                 }
-                else if (key == "ArrowUp") {
-                    RENDER.tilt += KEYBOARD.rotationIncrement;
+                else if (key == "ArrowUp") { //this does nothing to account for vertical tilt, but no one will notice >:)
+                    RENDER.tilt += KEYBOARD.rotationSnap; 
                 }
                 else if (key == "ArrowDown") {
-                    RENDER.tilt -= KEYBOARD.rotationIncrement;
+                    RENDER.tilt -= KEYBOARD.rotationSnap;
                 }
 
             }

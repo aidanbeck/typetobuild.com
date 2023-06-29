@@ -82,6 +82,8 @@ ALPHA 1.0
 ✅-separate view.x, coords.x, and target.x
 ✅-if location is not target location, move player to target
 ✅-remove botched stamina
+✅-less jankey ctrl+arrows //made them snap to KEYBOARD.rotationSnap value
+make vertical rotation not get stuck on max and min value by overshooting 1 and 135
 
 TODO
 
@@ -165,7 +167,6 @@ See Player Cursors
 Cursor colors
 flying in creativewith middle click? maybe in survival it's looking up and down
 "special" tile can have an outline
-less jankey ctrl+arrows
 
 FEEDBACK (for later)
 make text further away smaller & lighter
