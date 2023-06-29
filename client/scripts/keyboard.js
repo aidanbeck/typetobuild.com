@@ -6,6 +6,8 @@
 // listeners: keydown
 
 const KEYBOARD = {
+
+    rotationIncrement: 45, //controls the degrees incremented by each ctrl+arrow press
     
     main: function(event) {
         
@@ -111,16 +113,16 @@ const KEYBOARD = {
             if (event.ctrlKey) { //eventually this could be used to skip spaces, like in text docs
                 
                 if (key == "ArrowRight") {
-                    RENDER.rotation += 2;
+                    RENDER.rotation += KEYBOARD.rotationIncrement;
                 }
                 else if (key == "ArrowLeft") {
-                    RENDER.rotation -= 2;
+                    RENDER.rotation -= KEYBOARD.rotationIncrement;
                 }
                 else if (key == "ArrowUp") {
-                    RENDER.tilt += 2;
+                    RENDER.tilt += KEYBOARD.rotationIncrement;
                 }
                 else if (key == "ArrowDown") {
-                    RENDER.tilt -= 2;
+                    RENDER.tilt -= KEYBOARD.rotationIncrement;
                 }
 
             }
