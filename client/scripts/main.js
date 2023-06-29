@@ -1,15 +1,12 @@
 // main.js
 // runs the main functions of other javascript files
 // also sets up canvas variables
-// also runs server raindrop code
 
 //CANVAS SETUP (should all of this be moved to render.js?)
 const worldCanvas = document.getElementById("worldCanvas");
 worldCanvas.height = window.innerHeight;
 worldCanvas.width = window.innerWidth; //window.innerHeight / 3 * 4; //4:3
 worldCanvas.style.backgroundColor = "#f8f9fa";
-
-document.body.style.cursor = "&";
 
 const context = worldCanvas.getContext("2d");
 context.lineWidth = 1;
