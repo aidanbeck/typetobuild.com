@@ -48,14 +48,17 @@ const WINDOWS = {
         const id = "window" + WINDOWS.dNum;
         const tabId = "tab" + WINDOWS.dNum;
         element.id = id;
-        elementTab.id = tabId;
+        elementTab.id = id + "Tab";
 
         WINDOWS.dNum++;
 
-
         //customize
-        //element.querySelector('.window-title').textContent = 'New File Explorer';
-        elementTab.onclick = "WINDOWS.maximize('" + id + "')";
+        //element.querySelector('.inventoryContainer.inventoryAddress.inventoryMinimize').onclick = "WINDOWS.minimize('" + id + "')";
+        
+        element.querySelector('.inventoryMinimize').setAttribute('onclick', 'WINDOWS.minimize("' + id + '")');
+        element.querySelector('.inventoryExit').setAttribute('onclick', 'WINDOWS.exit("' + id + '")');
+        
+        elementTab.setAttribute('onclick', 'WINDOWS.maximize("' + id + '")');
         
 
 

@@ -10,10 +10,6 @@
   background-color: rgba(245,245,245,0.95);
   box-shadow: 0 2px 5px rgba(0,0,0,0.5);
 }
-.grip {
-  cursor: move;
-}
-
 
 #inventoryTemplate {
   display: none;
@@ -46,6 +42,7 @@
 
 .inventoryAddress {
   grid-area: address;
+  cursor: move;
   background-color: rgb(198,152,106,0.8);
   display: flex;
 }
@@ -168,7 +165,6 @@
   width: 48px;
   image-rendering: pixelated;
 
-  
   
 }
 .inventoryGridItem:hover {

@@ -117,10 +117,12 @@ TODO
 //mechanical
 ✅Dragging a window brings it to the front
 ✅create an inventory window builder function
+⭐Make builder use specific object
+⭐Update window builds
 ⭐Detect right click
 ⭐open in new window
 ⭐Drag items into other items, which doesn't drag the main window
-⭐Dragging resizing windows
+~⭐Dragging resizing windows
 
 
 3. Conditions
