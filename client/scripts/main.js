@@ -1,11 +1,11 @@
 // main.js
-// runs the main functions of other javascript files
-// also sets up canvas variables
+// sets up canvas variables
+// runs interval that executes main functions of other js files
 
 //CANVAS SETUP (should all of this be moved to render.js?)
 const worldCanvas = document.getElementById("worldCanvas");
 worldCanvas.height = window.innerHeight;
-worldCanvas.width = window.innerWidth; //window.innerHeight / 3 * 4; //4:3
+worldCanvas.width = window.innerWidth; //"window.innerHeight / 3 * 4" for 4:3 aspect ratio
 worldCanvas.style.backgroundColor = "#f8f9fa";
 
 const context = worldCanvas.getContext("2d");
@@ -25,5 +25,3 @@ setInterval(function() {
     
     
 }, 50);
-
-movingWindow = false; //temporary

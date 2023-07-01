@@ -1,5 +1,6 @@
 // cursor.js
-// handles the selection cursor
+// handles the 3D selection cursor
+// NOT to be confused with the COMPUTER cursor, which is handled by mouse.js
 
 const CURSOR = {
     
@@ -64,7 +65,7 @@ const CURSOR = {
         
     },
     
-    correctSelect: function () { //keep selected in bounds
+    correctSelect: function () { //keep 3D cursor in bounds
         
        if (CURSOR.select.z < 0) {
            CURSOR.select.z = 0;
