@@ -119,6 +119,7 @@ TODO
 //mechanical
 ✅Dragging a window brings it to the front
 ✅create an inventory window builder function
+✅Clicking on a tab now toggles minimize/maximize
 ⭐Make builder use specific object
 ⭐Update window builds
 ⭐Detect right click

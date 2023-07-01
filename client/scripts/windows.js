@@ -17,8 +17,10 @@ const WINDOWS = {
 
     minimize: function(id) {
         const element = document.getElementById(id);
+        const tab = document.getElementById(id + "Tab");
         element.classList.remove("show"); //eventually this could be different animation that shows minimizing better
-    
+        tab.setAttribute('onclick', 'WINDOWS.maximize("' + id + '")');
+
         setTimeout(function() {
             element.style.display = "none";
         }, 100);
@@ -27,7 +29,9 @@ const WINDOWS = {
 
     maximize: function(id) {
         const element = document.getElementById(id);
+        const tab = document.getElementById(id + "Tab");
         element.style.display = "";
+        tab.setAttribute('onclick', 'WINDOWS.minimize("' + id + '")');
         
     
         setTimeout(function() {
@@ -58,7 +62,7 @@ const WINDOWS = {
         element.querySelector('.inventoryMinimize').setAttribute('onclick', 'WINDOWS.minimize("' + id + '")');
         element.querySelector('.inventoryExit').setAttribute('onclick', 'WINDOWS.exit("' + id + '")');
         
-        elementTab.setAttribute('onclick', 'WINDOWS.maximize("' + id + '")');
+        elementTab.setAttribute('onclick', 'WINDOWS.minimize("' + id + '")');
         
 
 
