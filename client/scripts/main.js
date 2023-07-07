@@ -25,3 +25,5 @@ setInterval(function() {
     
     
 }, 50);
+
+var movingWindow = false;

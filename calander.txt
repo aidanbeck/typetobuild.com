@@ -13,6 +13,11 @@ VISUAL
 -Create buttons
 
 ENGINE
+✅Remove Header
+✅Fix image errors
+✅Fix movingWindow error
+✅Disable server connection
+✅Disable littleguy
 Disable mouselook
-Remove Header
-Disable server connection
+
+
