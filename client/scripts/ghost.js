@@ -2,21 +2,20 @@
 
 const GHOST = {
     
-    //ghosts, doors, anything possessable
+    //ghosts, anything possessable
     entity: {
+
+        door: function() {
+            this.id = "default"
+            this.to = {
+                id: "defaultTo",
+                room: "defaultRoom"
+            }
+            this.isBarricaded = false;
+        },
         
         "ghost": {
             name: "The Ghost",
-        },
-
-        "door": {
-            id: "",
-            to: {
-                room: "",
-                id: ""
-            },
-            barricaded: false,
-
         },
 
         "witch": {
@@ -109,5 +108,15 @@ const GHOST = {
     moveToRoom: function(roomStart,roomEnd,entity) {
         GHOST.room[roomEnd].entities[entity] = GHOST.room[roomStart].entities[entity]; //clone entity to new room
         delete GHOST.room[roomStart].entities[entity]; //delete entity from first room
-    }
+    },
+
+    useDoor: function (room,entity,door) { //room is the room the entity is in. Can we get that by other means and not require it for the function??
+        
+        if (!door.isBarricaded) {
+            GHOST.moveToRoom(room,door.to.room,entity);
+            //entity.position = door.to.id's position
+        }
+    
+    },
+
 }

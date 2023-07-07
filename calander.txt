@@ -9,7 +9,9 @@ LOGICAL
 -Game tick system, entities interact
 
 VISUAL
--Temp room list render. Console.log?
+✅-Temp room list render. Console.log?
+-load new dust textures
+-Create voxel room render
 -Create buttons
 
 ENGINE
@@ -21,5 +23,5 @@ ENGINE
 ✅Disable outlines
 ✅Disable tutorial
 ✅Disable mouselook
-
-
+Fix socket console msg
+Disable zooming

@@ -5,7 +5,7 @@
 const RENDER = {    
     
     //perspective vars
-    tileRes: 50,
+    tileRes: 9,
     fontPx: worldCanvas.height / 15, //30
     rotation: 0,
     tilt: 1,
@@ -198,7 +198,7 @@ const RENDER = {
         //context.fillStyle = "black";//tile.color;
         //context.font = RENDER.fontPx + "px Courier New"; //can this be cut for optimization?
 
-        const size = RENDER.fontPx * 0.8;
+        const size = RENDER.fontPx * 0.6; //0.6 is about equal to box !!!
 
         let canvasCoordinate = RENDER.screenPos(tile.x+0.5,tile.y+0.5,tile.z);
         const half = size / 2;
@@ -220,7 +220,7 @@ const RENDER = {
 
         if (withinRenderDistance) {
 
-            //context.imageSmoothingEnabled = false;
+            context.imageSmoothingEnabled = false; //!!!optomized?
             context.drawImage(
                 image,
                 Math.round(canvasCoordinate.x),

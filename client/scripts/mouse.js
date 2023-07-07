@@ -248,7 +248,7 @@ const MOUSE = {
         }
 
         //zoom if not selecting anything
-        if (true) {//typeof CURSOR.select.x === 'undefined') {
+        if (false) {//typeof CURSOR.select.x === 'undefined') {
 
             RENDER.tileRes -= mwheel*6;
             RENDER.fontPx = worldCanvas.width / RENDER.tileRes;
