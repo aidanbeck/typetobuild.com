@@ -18,6 +18,8 @@ ENGINE
 ✅Fix movingWindow error
 ✅Disable server connection
 ✅Disable littleguy
-Disable mouselook
+✅Disable outlines
+✅Disable tutorial
+✅Disable mouselook
 
 

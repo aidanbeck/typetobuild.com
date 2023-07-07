@@ -207,16 +207,16 @@ const MOUSE = {
         
         MOUSE.position = MOUSE.getCursorPosition(worldCanvas, event) //update current mouse position
 
-        if (MOUSE.rightClickDown || MOUSE.leftClickDown) {
-            MOUSE.drag.endPoint = MOUSE.getCursorPosition(worldCanvas, event) //update current mouse position
+        // if (MOUSE.rightClickDown || MOUSE.leftClickDown) {
+        //     MOUSE.drag.endPoint = MOUSE.getCursorPosition(worldCanvas, event) //update current mouse position
 
-            if (MOUSE.rightClickDown) {
-                TUTORIAL.rightDragCount++;
-            }
-            if (MOUSE.leftClickDown) {
-                TUTORIAL.leftDragCount++;
-            }
-        }
+        //     if (MOUSE.rightClickDown) {
+        //         TUTORIAL.rightDragCount++;
+        //     }
+        //     if (MOUSE.leftClickDown) {
+        //         TUTORIAL.leftDragCount++;
+        //     }
+        // }
         
         if (event.clientX < 0 || event.clientX > window.innerWidth || event.clientY < 0 || event.clientY > window.innerHeight) {
             MOUSE.rightClickDown = false;

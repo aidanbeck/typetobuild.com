@@ -379,22 +379,22 @@ const RENDER = {
     selected: function() {
         
         context.strokeStyle = "#bfbfbf";//'#E8ECFB';
-        RENDER.box(YOU.view.x-(15*4),YOU.view.y-(15*4),0,2*(15*4),2*(15*4),0); //box
-        RENDER.box(YOU.view.x,YOU.view.y+(15*4)-2,0,4,0,0); //notch
+        //RENDER.box(YOU.view.x-(15*4),YOU.view.y-(15*4),0,2*(15*4),2*(15*4),0); //box
+        //RENDER.box(YOU.view.x,YOU.view.y+(15*4)-2,0,4,0,0); //notch
 
         context.strokeStyle = "black";//CURSOR.select.color;
         
         //3d cursor
-        if (CURSOR.plane.mode == "horizontal") {
-            RENDER.box(CURSOR.select.x,CURSOR.select.y,CURSOR.select.z,1,1,0.5);
-        }
-        else if (CURSOR.plane.facing[1] == "y") {
-            RENDER.box(CURSOR.select.x,CURSOR.select.y+0.25,CURSOR.select.z,0.5,1,1);
-        } else {
-            RENDER.box(CURSOR.select.x+0.25,CURSOR.select.y,CURSOR.select.z,1,0.5,1);
-        }
+        // if (CURSOR.plane.mode == "horizontal") {
+        //     RENDER.box(CURSOR.select.x,CURSOR.select.y,CURSOR.select.z,1,1,0.5);
+        // }
+        // else if (CURSOR.plane.facing[1] == "y") {
+        //     RENDER.box(CURSOR.select.x,CURSOR.select.y+0.25,CURSOR.select.z,0.5,1,1);
+        // } else {
+        //     RENDER.box(CURSOR.select.x+0.25,CURSOR.select.y,CURSOR.select.z,1,0.5,1);
+        // }
         
-        RENDER.box(CURSOR.select.x+0.5,CURSOR.select.y+0.5,CURSOR.select.z,0,0,-CURSOR.select.z); //kinda hacky cursor line, too thick
+        //RENDER.box(CURSOR.select.x+0.5,CURSOR.select.y+0.5,CURSOR.select.z,0,0,-CURSOR.select.z); //kinda hacky cursor line, too thick
 
         
         if (typeof CURSOR.radiusTiles[0] !== 'undefined') {
