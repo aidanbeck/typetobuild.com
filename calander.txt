@@ -1,6 +1,9 @@
 LOGICAL
 ✅-Entity constructions
--Room constructions
+✅-Room constructions
+✅-log rooms
+✅-move entity between rooms
+
 -Item constructions
 -Decisions array, entities make choices
 -Game tick system, entities interact
@@ -12,3 +15,4 @@ VISUAL
 ENGINE
 Disable mouselook
 Remove Header
+Disable server connection

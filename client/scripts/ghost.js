@@ -5,11 +5,11 @@ const GHOST = {
     //ghosts, doors, anything possessable
     entity: {
         
-        ghost: {
-            
+        "ghost": {
+            name: "The Ghost",
         },
 
-        door: {
+        "door": {
             id: "",
             to: {
                 room: "",
@@ -19,7 +19,8 @@ const GHOST = {
 
         },
 
-        witch: {
+        "witch": {
+            name: "The Witch",
             fear: 0,
             alive: true,
             inventory: [],
@@ -30,7 +31,8 @@ const GHOST = {
             ability: "",
         },
 
-        jock: {
+        "jock": {
+            name: "The Jock",
             fear: 0,
             alive: true,
             inventory: [],
@@ -52,22 +54,22 @@ const GHOST = {
     },
 
     room: {
-        family: {
+        "family": {
             name: "family room",
             items: [],
             entities: []
         },
-        dining: {
+        "dining": {
             name: "dining room",
             items: [],
             entities: []
         },
-        kitchen: {
+        "kitchen": {
             name: "kitchen",
             items: [],
             entities: []
         },
-        living: {
+        "living": {
             name: "living room",
             items: [],
             entities: []
@@ -76,5 +78,36 @@ const GHOST = {
 
     item: {
 
+    },
+
+    setup: function() {
+
+        //add ghost and witch to family room
+        GHOST.room.family.entities["ghost"] = GHOST.entity.ghost;
+        GHOST.room.family.entities["witch"] = GHOST.entity.witch;
+    
+        GHOST.logRooms();
+    },
+
+    logRooms: function() {
+        let rooms = GHOST.room;
+
+        for (let i in rooms) {
+            console.log("--"+rooms[i].name+"--");
+
+            let roomEntities = rooms[i].entities;
+            for (let j in roomEntities) {
+                console.log(roomEntities[j].name);
+            }
+
+        }
+
+        
+        
+    },
+
+    moveToRoom: function(roomStart,roomEnd,entity) {
+        GHOST.room[roomEnd].entities[entity] = GHOST.room[roomStart].entities[entity]; //clone entity to new room
+        delete GHOST.room[roomStart].entities[entity]; //delete entity from first room
     }
 }
