@@ -201,8 +201,10 @@ const GHOST = {
 
         },
 
-        "useDoor": function (roomStart,doorId,entity) { //everyone //!!!Can we get starting room by other means and not require it for the function??
+        //GHOST.ability.useDoor("fromLiving","ghost");
+        "useDoor": function (doorId,entity) { //everyone //!!!Can we get starting room by other means and not require it for the function??
 
+            const roomStart = GHOST.entity[entity].body.room;
             const door = GHOST.room[roomStart].items[doorId];
 
             if (!door.isBarricaded) {
@@ -306,6 +308,9 @@ const GHOST = {
         
         //add entity to new room
         GHOST.room[roomEnd].entities[entity] = GHOST.entity[entity]
+
+        //change entity's internal room
+        GHOST.entity[entity].body.room = roomEnd;
 
         //remove entity from old room
         delete GHOST.room[roomStart].entities[entity];

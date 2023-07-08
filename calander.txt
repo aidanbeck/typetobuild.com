@@ -6,6 +6,7 @@ LOGICAL
 ✅-is possessed
 ✅-Item constructions
 ✅-abilities functions (items are added abilities)
+✅-make useDoor not need roomStart
 
 ⭐-create ability builder
 ⭐-code all abilities
