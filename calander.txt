@@ -15,12 +15,12 @@ LOGICAL
 
 VISUAL
 ✅-Temp room list render. Console.log?
+✅-load new dust textures
 
 -Create simple visual room render
 -select objects
 -Create buttons
 
--load new dust textures
 -create word bubbles
 
 ART

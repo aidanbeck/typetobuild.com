@@ -231,7 +231,7 @@ const RENDER = {
         //if tile is an entity tile
         let distanceHeight = 1;
         if (tile.type == "entity") {
-            distanceHeight = RENDER.distance({x:0,y:0},tile) / 3;
+            //!!!distanceHeight = RENDER.distance({x:0,y:0},tile) / 3;
         }
 
         //* image rotation commented out cause it doesn't work :'(
