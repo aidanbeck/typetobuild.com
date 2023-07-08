@@ -25,7 +25,13 @@
 
 ⭐
 ABILITIES
--code all abilities
+-floating
+-special abilities
+-item abilities
+-passive abilities
+
+-polish pacing
+-polish entering room
 
 AI
 -Game tick system, entities interact
@@ -38,7 +44,6 @@ PLAYER
 -select objects
 -Create float buttons
 -only display visible buttons
--polish moving between rooms
 -create word bubbles
 
 WORLD

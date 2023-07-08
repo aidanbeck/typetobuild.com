@@ -29,5 +29,5 @@ setInterval(function() {
 var movingWindow = false;
 
 window.addEventListener('load', function () {
-    GHOST.setup();
+    GLOGIC.setup();
 })

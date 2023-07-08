@@ -1,0 +1,375 @@
+// ghostlogic.js
+
+const GLOGIC = {
+
+    ability: {
+
+        //GLOGIC.ability.useDoor("fromLiving","ghost");
+        "useDoor": function (doorId,entity) { //everyone
+
+            if (typeof doorId === 'undefined') {
+                doorId = prompt("doorId");
+                entity = "ghost";
+            }
+
+            const roomStart = GDATA.entity[entity].body.room;
+            const door = GDATA.room[roomStart].items[doorId];
+
+            if (!door.isBarricaded) {
+                GLOGIC.moveToRoom(roomStart,door.to.room,entity);
+
+                //set entity's coords to the door's coords
+                console.log(roomStart,door.to.id);
+
+                GDATA.entity[entity].body.x = GDATA.room[door.to.room].items[door.to.id].x;
+                GDATA.entity[entity].body.y = GDATA.room[door.to.room].items[door.to.id].y;
+                
+                GLOGIC.buildAbilitiesHtml('ghost');
+                GLOGIC.buildRoom();
+            }
+        
+        },
+
+        "pickupItem": function (itemId,entity) { //everyone, priority
+
+            if (typeof itemId === 'undefined') {
+                itemId = prompt("item");
+                entity = "ghost";
+            }
+
+            const roomStart = GDATA.entity[entity].body.room;
+            const item = GDATA.room[roomStart].items[itemId];
+
+            if (item.type == "item") {
+                GLOGIC.moveToInventory(roomStart,itemId,entity);
+                //!!!item.position = body's position. is this really needed?
+                GLOGIC.buildAbilitiesHtml('ghost');
+                GLOGIC.buildRoom();
+            }
+            
+        },
+
+        "possess": function(bodyStolen,bodyStealer) { //only undead. NPCS can only possess empty hosts?
+            if (typeof bodyStolen === 'undefined') {
+                bodyStolen = prompt("bodyStolen");
+                bodyStealer = "ghost";
+            }
+
+            let shellBody = JSON.parse(JSON.stringify(
+                GDATA.entity[bodyStealer].body
+            ));
+
+            let newBody = JSON.parse(JSON.stringify(
+                GDATA.entity[bodyStolen].body
+            ));
+
+            //add body to stealer
+            GDATA.entity[bodyStealer].body = newBody; //!!! what happens to the ghost body?
+
+            //add lost soul to shell if there is one
+            if (shellBody.image != "Ghost") {
+                GDATA.entity[bodyStolen].body = shellBody;
+            } else {
+                GDATA.entity[bodyStolen].body = {};
+            }
+            
+
+            //remove entity from old room
+            //delete GDATA.room[roomStart].entities[entity];
+
+            GLOGIC.buildAbilitiesHtml('ghost');
+            GLOGIC.buildRoom();
+
+        },
+
+        "pace": function(entityId) { //everyone
+            if (typeof entityId === 'undefined') {
+                entityId = "ghost";
+            }
+
+            
+
+            let entity = GDATA.entity[entityId];
+
+            let validCoordinates = [
+                {x:2,y:2},
+                {x:2,y:1},
+                {x:2,y:0},
+                {x:2,y:-1},
+                {x:2,y:-2},
+
+                {x:-2,y:2},
+                {x:-2,y:1},
+                {x:-2,y:0},
+                {x:-2,y:-1},
+                {x:-2,y:-2},
+
+                {x:-1,y:2},
+                {x:-1,y:-2},
+                {x:1,y:2},
+                {x:1,y:-2},
+            ]
+            
+            let randomSpot = validCoordinates[GLOGIC.random(0,validCoordinates.length-1)]; //!!! this all needs work
+            
+
+            entity.body.x = randomSpot.x;
+            entity.body.y = randomSpot.y;
+
+            GLOGIC.buildAbilitiesHtml('ghost');
+            GLOGIC.buildRoom();
+
+        },
+
+        "speak": function(entity) { //only NPCS
+
+            if (typeof entity === 'undefined') {
+                entity = "ghost";
+            }
+
+            const quotes = GDATA.entity[entity].dialouge;
+
+            const line = quotes[GLOGIC.random(0,quotes.length-1)]; //!!! cases to handle variables & goals. stats based on how often they speak, and when they do, what about.
+
+            //!!! alternate lines for if they know a ghost is listening
+
+            console.log(entity + ": " + line); //!!!word bubble & color
+
+        },
+
+        "float": function () { //only undead
+            //!!! todo add floating node item
+        },
+
+        "implore": function(implorer,speaker) { //only player or close relationships //!!! 0% chance, or chance with condition?
+
+            if (typeof implorer === 'undefined') {
+                speaker = prompt("speaker");
+                implorer = "ghost";
+            }
+
+            //!!! does it succeed? only if you're undetected? only if not over cooldown?
+            GLOGIC.ability.speak(speaker);
+
+
+        },
+
+        "strength": function() { //jock
+
+        },
+
+        "trap": function() { //trapper //!!!how does this work?
+
+        },
+
+        "bite": function(entity) { //dog
+
+            //entity.isAlive = false;
+
+        },
+
+        "lie": function() { //hunter, but only when possessed.
+
+            //if ghost
+                //increase room confidence
+            //else if ghostfloating
+                //decrease room confidence
+            //ekse if ghostposessing
+                //detected!
+
+        },
+
+        "useShortcut": function() { //cheerleader
+
+        },
+
+        "call": function() { //witch
+
+            //on a cooldown, people will pathfind to the witch
+
+
+        },
+
+
+        //PASSIVES
+        //invisible? - undead
+        //accurate - security
+        //smell - dog
+        //detect - hunter
+        //prevent posession - priest
+
+
+        //ITEMS
+        "barricade": function() {
+
+        },
+        "unlockBasement": function() {
+
+        },
+        "unlockAttic": function() {
+
+        },
+        "dig": function() {
+
+        },
+        "instruct": function() {
+
+        },
+        "shoot": function() {
+            console.log("bang!");
+        },
+        "revive": function() {
+
+        },
+    },
+
+    random(min, max) { // min and max included 
+        return Math.floor(Math.random() * (max - min + 1) + min)
+    },
+
+
+
+    setup: function() {
+
+        //add ghost and witch to family room
+        GDATA.room.family.entities["ghost"] = GDATA.entity.ghost;
+        GDATA.room.family.entities["trapper"] = GDATA.entity.trapper;
+        GDATA.room.family.entities["hunter"] = GDATA.entity.hunter;
+        GDATA.room.family.entities["dog"] = GDATA.entity.dog;
+        GDATA.room.family.entities["cheerleader"] = GDATA.entity.cheerleader;
+        GDATA.room.family.entities["jock"] = GDATA.entity.jock;
+
+        GDATA.room.family.items["basementKey"] = GDATA.item.basementKey;
+        GDATA.room.family.items["fromLiving"] = new GDATA.item.door(2,0,"fromLiving","family","living","fromFamily",false);
+        
+        GDATA.room.living.entities["witch"] = GDATA.entity.witch;
+        GDATA.room.living.entities["security"] = GDATA.entity.security;
+        GDATA.room.living.entities["priest"] = GDATA.entity.priest;
+        GDATA.room.living.items["fromFamily"] = new GDATA.item.door(-2,0,"fromFamily","living","family","fromLiving",false);
+
+        GLOGIC.buildRoom();
+        GLOGIC.buildAbilitiesHtml("ghost");
+
+        //animations
+        //window.requestAnimationFrame(GLOGIC.animate);
+    },
+
+    moveToRoom: function(roomStart,roomEnd,entity) {
+        
+        //add entity to new room
+        GDATA.room[roomEnd].entities[entity] = GDATA.entity[entity]
+
+        //change entity's internal room
+        GDATA.entity[entity].body.room = roomEnd;
+
+        //remove entity from old room
+        delete GDATA.room[roomStart].entities[entity];
+
+    },
+
+    moveToInventory: function(roomStart,item,entity) {
+        
+        //add item to inventory
+        GDATA.entity[entity].body.inventory[item] = GDATA.item[item];
+
+        //change item's internal room
+        GDATA.item[item].room = "";
+
+        //remove entity from old room
+        delete GDATA.room[roomStart].items[item];
+
+    },
+
+    buildRoom: function(room) { //!!! eventually this should just update the room the ghost is in, theres no reason to show any other room
+
+        room = GDATA.room[GDATA.entity.ghost.body.room];
+
+        //let room = GDATA.room[roomId];
+        let roomArray = [];
+
+        //background image
+        roomArray[roomArray.length] = {x:0,y:-5.5,z:0,w:11,h:11,type:"bg",char:room.image}
+        
+        for (let i in room.items) {
+            let item = room.items[i];
+
+            roomArray[roomArray.length] = {x:item.x,y:item.y,z:0,w:1,h:1,type:"item",char:item.image}
+        }
+
+        for (let j in room.entities) {
+            let entity = room.entities[j];
+
+            roomArray[roomArray.length] = {x:entity.body.x,y:entity.body.y,z:0,w:3,h:2,type:"entity",char:entity.body.image}; //!!!eventually this will take from their body
+        }
+
+        //!!! should rooms have a possessable too?
+
+        //!!!add arrows if ghost
+
+        TILES.chunks["0,0"] = roomArray;
+
+    },
+
+    buildAbilitiesHtml: function (entityId) {
+
+        let html = "";
+
+        const entity = GDATA.entity[entityId];
+        
+        for (let i in entity.body.actions) {
+            html += "<div onclick='GLOGIC.ability[\"";
+            html += entity.body.actions[i].ability;
+            html += "\"]()'>";
+            html += entity.body.actions[i].ability;
+            html += "</div>";
+        }
+
+        // for (let i in entity.body.inventory) {
+        //     html += "<div>";
+        //     html += entity.body.inventory[i].ability;
+        //     html += "</div>";
+        // }
+
+        document.getElementById("abilityButtons").innerHTML = html;
+
+    },
+
+    choice: function() {
+        //10
+        //20
+        //20
+        //50
+
+        //if <= 10, do ___
+        //else if <= 20, do ___
+        //etc etc to decide choice.
+        
+        //reactions to ghost are done first? then important items
+    },
+
+    animate: function (timeStamp) { //!!! what
+        if (start === undefined) {
+          start = timeStamp;
+        }
+        const elapsed = timeStamp - start;
+      
+        if (previousTimeStamp !== timeStamp) {
+          // Math.min() is used here to make sure the element stops at exactly 200px
+          const count = Math.min(0.1 * elapsed, 200);
+          TILES.chunks["0,0"][1].x += 0.05;
+          if (count === 200) done = true;
+        }
+      
+        if (elapsed < 2000) {
+          // Stop the animation after 2 seconds
+          previousTimeStamp = timeStamp;
+          if (!done) {
+            window.requestAnimationFrame(GLOGIC.animate);
+          }
+        }
+      }
+
+}
+
+let start, previousTimeStamp;
+let done = false;
