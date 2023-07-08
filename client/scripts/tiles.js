@@ -8,8 +8,9 @@ const TILES = {
 
     chunks: {
         '0,0': [
-            {char: 'Room', color: 'rgb(0,0,0)', x: 0, y:-5, z: 0, rez:11},
-            {char: 'Ghost', color: 'rgb(0,0,0)', x: 0, y: 0, z: 0, rez:1}
+            {char: 'Room', color: 'rgb(0,0,0)', x: 0, y: 5, z: 0, w:11, h:11},
+            {char: 'Ghost', color: 'rgb(0,0,0)', x: 0, y: 0, z: 0, w:1, h:1},
+            {char: 'Jock', color: 'rgb(0,0,0)', x: 1, y: 0, z: 0, w:3, h:2}
         ]
     },
 

@@ -5,7 +5,7 @@
 const RENDER = {    
     
     //perspective vars
-    tileRes: 9,
+    tileRes: 6,
     fontPx: worldCanvas.height / 15, //30
     rotation: 0,
     tilt: 1,
@@ -129,7 +129,7 @@ const RENDER = {
         const rotatedY = -rotated.y;
 
         const halfX = worldCanvas.width / 2; //set origin of the world, should probably be variable at the top
-        const halfY = worldCanvas.height / 1.5; //1.5 makes it render a bit further down
+        const halfY = worldCanvas.height / 1.65; //origin set more at middle?
         
         
         const distanceFromCenter = RENDER.distance({x:0,y:0},{x:x,y:y});
@@ -198,10 +198,10 @@ const RENDER = {
         //context.fillStyle = "black";//tile.color;
         //context.font = RENDER.fontPx + "px Courier New"; //can this be cut for optimization?
 
-        const size = (RENDER.fontPx * 0.6) * tile.rez; //0.6 is about equal to box !!!
+        const size = (RENDER.fontPx * 0.6); //0.6 is about equal to box !!!
 
         let canvasCoordinate = RENDER.screenPos(tile.x+0.5,tile.y+0.5,tile.z);
-        const half = size / 2;
+        const half = size * tile.w / 2;
         canvasCoordinate.x -= half;
         canvasCoordinate.y -= size;
 
@@ -225,8 +225,8 @@ const RENDER = {
                 image,
                 Math.round(canvasCoordinate.x),
                 Math.round(canvasCoordinate.y),
-                Math.round(size),//width
-                Math.round(size),//height
+                Math.round(size * tile.w),//width
+                Math.round(size * tile.h),//height
             );
 
         }
