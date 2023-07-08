@@ -42,3 +42,4 @@ ENGINE
 ✅Disable mouselook
 ✅Disable zooming
 Fix socket console msg
+Disable typing
