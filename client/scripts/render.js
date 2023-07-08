@@ -118,8 +118,8 @@ const RENDER = {
     
     },
 
-    //find the angle of a line between two points
-    findLineAngle: function(point1,point2) {
+    //gets the angle of a line between two points
+    getLineAngle: function(point1,point2) {
 
         var dy = point2.y - point1.y;
         var dx = point2.x - point1.x;
@@ -233,6 +233,14 @@ const RENDER = {
         if (tile.type == "entity") {
             distanceHeight = RENDER.distance({x:0,y:0},tile) / 3;
         }
+
+        //* image rotation commented out cause it doesn't work :'(
+        // let scale = 1;
+        // context.save();
+        // context.setTransform(scale, 0, 0, scale, canvasCoordinate.x, canvasCoordinate.y); // sets scale and origin
+        // context.rotate(
+        //     RENDER.getLineAngle({x:0,y:0},canvasCoordinate)
+        // );
         
         context.drawImage(
             image,

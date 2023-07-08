@@ -2,7 +2,7 @@
 // sets up canvas variables
 // runs interval that executes main functions of other js files
 
-//CANVAS SETUP (should all of this be moved to render.js?)
+//CANVAS SETUP //!!! should all of this be moved to render.js?
 const worldCanvas = document.getElementById("worldCanvas");
 worldCanvas.height = window.innerHeight;
 worldCanvas.width = window.innerWidth; //"window.innerHeight / 3 * 4" for 4:3 aspect ratio
@@ -26,4 +26,5 @@ setInterval(function() {
     
 }, 50);
 
+//!!! this probably should not be here, but if I move it things break
 var movingWindow = false;
