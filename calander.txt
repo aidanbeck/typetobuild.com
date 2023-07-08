@@ -9,8 +9,9 @@ LOGICAL
 
 -code all abilities
 -Decisions array, entities make choices
+-list of goals
+-pathfinding?
 -Game tick system, entities interact
-
 -on setup, randomize everyone's fears
 
 
@@ -19,14 +20,12 @@ VISUAL
 ✅-Temp room list render. Console.log?
 ✅-load new dust textures
 ✅-figure out how to rotate
+✅-Create ability buttons
+
+-Create float buttons
 
 -Create simple visual room render
 -select objects
-
-
--Create ability buttons
--Create float buttons
-
 -create word bubbles
 
 ART
