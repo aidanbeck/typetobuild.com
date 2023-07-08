@@ -18,10 +18,11 @@ LOGICAL
 VISUAL
 ✅-Temp room list render. Console.log?
 ✅-load new dust textures
+✅-figure out how to rotate
 
 -Create simple visual room render
 -select objects
--figure out how to rotate
+
 
 -Create ability buttons
 -Create float buttons

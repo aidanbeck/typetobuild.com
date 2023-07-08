@@ -23,9 +23,6 @@ setInterval(function() {
     
     YOU.move(YOU.target.x,YOU.target.y);
     
-    //!!!
-    RENDER.plusDegrees += 1;
-    
 }, 50);
 
 //!!! this probably should not be here, but if I move it things break

@@ -234,74 +234,63 @@ const RENDER = {
         let distanceHeight = 1;
         let degrees = 0;
         if (tile.type == "entity") {
-            //!!!distanceHeight = RENDER.distance({x:0,y:0},tile) / 3;
-            degrees = RENDER.plusDegrees + RENDER.getLineAngle({x:0,y:0},canvasCoordinate);
+            //distanceHeight = RENDER.distance({x:0,y:0},tile) / 3;
+            degrees = 90 + RENDER.getLineAngle({x:0,y:0},canvasCoordinate);
         }
-
-        //* image rotation commented out cause it doesn't work :'(
-        // let scale = 1;
-        // const TO_RADIANS = Math.PI/180; 
-
-        // if (tile.type == "entity") {
-        //     context.rotate(
-            
-        //         (RENDER.getLineAngle({x:0,y:0},canvasCoordinate) * TO_RADIANS)
-        //     );
-        // }
-
-        // context.setTransform(0, scale, -1, 0, worldCanvas.width/1.3, -worldCanvas.width/4) //!!! why 1.3 and - and 4?
-        
-
 
         //save canvas data
         context.save();
-            
-        //set to center of canvas, should probably use different method
-        context.translate(worldCanvas.width/2,worldCanvas.height/2);//halfwayacross-i*height); //what is i*height?
         
-        //draws weapon (image, hold point x, hold point y)
-        //context.drawImage(image,-image.width/2,-44); //what is 44?
-
-
-
-        //True Canvas 0,0
-        context.drawImage(
-            document.getElementById("Origin"),
-            Math.round(0),
-            Math.round(0),
-            Math.round(100),//width
-            Math.round(100),//height
+        //translate to canvas origin
+        context.translate(
+            (worldCanvas.width/2),
+            (worldCanvas.height/2)
         );
 
-        context.font = "30px Courier New";
-        context.fillText(
-            tile.char,
+        //translate to the canvas coordinate
+        context.translate(
             canvasCoordinate.x,
             canvasCoordinate.y
         );
-
-
-        //flips weapon based on degrees, then rotates weapon by degrees
-        //context.translate(canvasCoordinate.x,canvasCoordinate.y);
+        
+        //rotate the screen
         context.rotate((degrees)*Math.PI/180);
 
+        //undo translation
+        context.translate(
+            -canvasCoordinate.x,
+            -canvasCoordinate.y
+        );
+
+        //draw depth image
         context.drawImage(
             image,
             Math.round(canvasCoordinate.x - Math.round((size * tile.w))/2),
-            Math.round(canvasCoordinate.y - Math.round(size * tile.h * distanceHeight)),
+            Math.round(canvasCoordinate.y - 2 - Math.round(size * tile.h * distanceHeight)), //!!! comment better explanation for these
             Math.round(size * tile.w),//width
             Math.round(size * tile.h * distanceHeight),//height
         );
-        
-        context.font = "30px Courier New";
-        context.fillText(
-            "PRO"+tile.char,
-            canvasCoordinate.x + Math.round((size * tile.w))/2,
-            canvasCoordinate.y + Math.round(size * tile.h * distanceHeight)
+
+        //draw image
+        context.drawImage(
+            image,
+            Math.round(canvasCoordinate.x - Math.round((size * tile.w))/2),
+            Math.round(canvasCoordinate.y - Math.round(size * tile.h * distanceHeight)), //!!! comment better explanation for these
+            Math.round(size * tile.w),//width
+            Math.round(size * tile.h * distanceHeight),//height
         );
 
         //restore canvas data
         context.restore();
+
+        //draw image
+        context.drawImage(
+            document.getElementById("Origin"),
+            Math.round(0),
+            Math.round(0),
+            Math.round(10),
+            Math.round(10)
+        );
         
     },
     
