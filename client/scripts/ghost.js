@@ -204,6 +204,12 @@ const GHOST = {
         //GHOST.ability.useDoor("fromLiving","ghost");
         "useDoor": function (doorId,entity) { //everyone //!!!Can we get starting room by other means and not require it for the function??
 
+            if (typeof doorId === 'undefined') {
+                console.log(doorId);
+                doorId = prompt("doorId");
+                entity = "ghost";
+            }
+
             const roomStart = GHOST.entity[entity].body.room;
             const door = GHOST.room[roomStart].items[doorId];
 
@@ -355,7 +361,9 @@ const GHOST = {
         html += '<div>Possess</div>';
         
         for (let i in entity.body.actions) {
-            html += "<div>";
+            html += "<div onclick='GHOST.ability[\"";
+            html += entity.body.actions[i].ability;
+            html += "\"]()'>";
             html += entity.body.actions[i].ability;
             html += "</div>";
         }
