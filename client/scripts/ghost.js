@@ -28,6 +28,7 @@ const GHOST = {
         
         "ghost": {
             name: "The Ghost",
+            ability: "possess"
         },
 
         "witch": {
@@ -52,7 +53,7 @@ const GHOST = {
             goal: "",
             relationships: [],
             actions: [],
-            ability: "kill", //break barricades
+            ability: "strength", //break barricades
             isPossessed: false
         },
 
@@ -96,25 +97,113 @@ const GHOST = {
             this.name = "Wooden Board";
             this.action = "barricade"; //!!! should barricade be an ability function?
         },
+        "basementKey": {
+            name: "Basement Key",
+            action: GHOST.ability
+        },
         "atticKey": {
             name: "Attic Key", //!!! should it be named something more obscure?
             action: "unlockAttic" //!!! ability function?
         },
-        "basementKey": {
-            name: "Basement Key",
-            action: "unlockBasement"
-        },
         "book": {
             name: "Necronomicon",
             action: "intruct" //cant be used by ghost?
+        },
+        "gun": {
+            name: "Pistol",
+            action: "shoot"
+        },
+        "totem": {
+            name: "Totem of Revival",
+            action: "revive"
         }
-
-        //gun
-        //totem of revival
 
     },
 
+    ability: {
 
+        useDoor: function (room,entity,door) { //room is the room the entity is in. Can we get that by other means and not require it for the function??
+        
+            if (!door.isBarricaded) {
+                GHOST.moveToRoom(room,door.to.room,entity);
+                //entity.position = door.to.id's position
+            }
+        
+        },
+
+        pickupItem: function () {
+
+        },
+
+        float: function () {
+
+        },
+
+        implore: function() {
+
+        },
+
+        speak: function() { //NPC's only
+
+        },
+
+        pace: function() {
+
+        },
+
+        possess: function() {
+
+        },
+
+        strength: function() {
+
+        },
+
+        trap: function() { //how does this work?
+
+        },
+
+        bite: function() {
+
+        },
+
+        lie: function() {
+
+        },
+
+        useShortcut: function() {
+
+        },
+
+
+        //PASSIVES
+        //invisible?
+        //accurate
+        //smell
+        //detect
+        //prevent posession
+
+
+        //ITEMS
+        barricade: function() {
+
+        },
+        unlockBasement: function() {
+
+        },
+        unlockAttic: function() {
+
+        },
+        instruct: function() {
+
+        },
+        shoot: function() {
+
+        },
+        revive: function() {
+
+        },
+    },
 
 
 
@@ -152,15 +241,6 @@ const GHOST = {
     moveToRoom: function(roomStart,roomEnd,entity) {
         GHOST.room[roomEnd].entities[entity] = GHOST.room[roomStart].entities[entity]; //clone entity to new room
         delete GHOST.room[roomStart].entities[entity]; //delete entity from first room
-    },
-
-    useDoor: function (room,entity,door) { //room is the room the entity is in. Can we get that by other means and not require it for the function??
-        
-        if (!door.isBarricaded) {
-            GHOST.moveToRoom(room,door.to.room,entity);
-            //entity.position = door.to.id's position
-        }
-    
     },
 
     renderRoom: function (room) {

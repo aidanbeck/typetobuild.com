@@ -5,20 +5,25 @@ LOGICAL
 ✅-move entity between rooms
 ✅-is possessed
 ✅-Item constructions
-
--abilities functions (items are added abilities)
--select objects
+✅-abilities functions (items are added abilities)
 
 -Decisions array, entities make choices
 -Game tick system, entities interact
 
+
+
 VISUAL
 ✅-Temp room list render. Console.log?
--load new dust textures
 
--Create visual room render
--create word bubbles
+-Create simple visual room render
+-select objects
 -Create buttons
+
+-load new dust textures
+-create word bubbles
+
+
+
 
 ENGINE
 ✅Remove Header
