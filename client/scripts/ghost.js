@@ -21,16 +21,23 @@ const GHOST = {
         
         "ghost": {
             name: "The Ghost",
-            alive: false,
+            phobia: "something",
+
+            panicked: false,
+            alive: true,
+            isPossessed: true,
+
+            goals: [],
+            relationships: [],
 
             body: {
                 room: "family",
                 x: 2,
                 y: 1,
-                image: "Ghost", //!!!animations?
+                image: "Ghost",
                 actions: [
                     //special
-                    //{ability:"possess", chance:0, hasButton: true},
+                    {ability:"possess", chance:0, hasButton: true},
 
                     //everyone
                     {ability:"useDoor", chance:0, hasButton: false},
@@ -40,16 +47,53 @@ const GHOST = {
                     //undead
                     {ability:"float",chance:0, hasButton: false},
                 ],
-                inventory: [], //!!!book
-                passives: [],
-            } //!!! ^am i sure about this body format? should some abilities be attached to the soul?
+                inventory: [],
+            }
 
 
         },
 
         "witch": {
             name: "The Witch",
-            phobia: "blood", //!!!2b random
+            phobia: "blood",
+
+            panicked: false,
+            alive: true,
+            isPossessed: false,
+
+            goals: [],
+            relationships: [],
+
+            body: {
+                room: "living",
+                x: -2,
+                y: 2,
+                image: "Witch",
+                specialAbility: "",
+                actions: [
+                    //when possessed
+                    {ability:"possess", chance:0, hasButton: true},
+                    
+                    //special
+                    //{}
+
+                    //everyone
+                    {ability:"useDoor", chance:0, hasButton: false},
+                    {ability:"pace", chance:50, hasButton: false},
+                    {ability:"pickupItem", chance:0, hasButton: false},
+
+                    //undead passive
+                    {ability:"float",chance:0, hasButton: false},
+
+                    //passive
+                ],
+                inventory: [],
+            }
+        },
+
+        "trapper": {
+            name: "The Trapper",
+            phobia: "blood",
 
             panicked: false,
             alive: true,
@@ -60,31 +104,257 @@ const GHOST = {
 
             body: {
                 room: "family",
-                x: -2,
-                y: 2,
-                image: "Witch", //!!!animations?
+                x: 2,
+                y: -1,
+                image: "Trapper",
                 specialAbility: "",
                 actions: [
-                    {ability:"useDoor",chance:20},
-                    {ability:"pace",chance:40},
-                    {ability:"speak",chance:40},
+                    //when possessed
+                    {ability:"possess", chance:0, hasButton: true},
+                    
+                    //special
+                    //{}
+
+                    //everyone
+                    {ability:"useDoor", chance:0, hasButton: false},
+                    {ability:"pace", chance:50, hasButton: false},
+                    {ability:"pickupItem", chance:0, hasButton: false},
+
+                    //undead passive
+                    {ability:"float",chance:0, hasButton: false},
+
+                    //passive
                 ],
-                inventory: [], //!!!book
-                passives: [],
-            } //!!! ^am i sure about this body format?
+                inventory: [],
+            }
+        },
+
+        "security": {
+            name: "The Security",
+            phobia: "blood",
+
+            panicked: false,
+            alive: true,
+            isPossessed: false,
+
+            goals: [],
+            relationships: [],
+
+            body: {
+                room: "living",
+                x: -2,
+                y: -2,
+                image: "Security",
+                specialAbility: "",
+                actions: [
+                    //when possessed
+                    {ability:"possess", chance:0, hasButton: true},
+                    
+                    //special
+                    //{}
+
+                    //everyone
+                    {ability:"useDoor", chance:0, hasButton: false},
+                    {ability:"pace", chance:50, hasButton: false},
+                    {ability:"pickupItem", chance:0, hasButton: false},
+
+                    //undead passive
+                    {ability:"float",chance:0, hasButton: false},
+
+                    //passive
+                ],
+                inventory: [],
+            }
+        },
+
+        "hunter": {
+            name: "The Hunter",
+            phobia: "blood",
+
+            panicked: false,
+            alive: true,
+            isPossessed: false,
+
+            goals: [],
+            relationships: [],
+
+            body: {
+                room: "family",
+                x: -1,
+                y: 2,
+                image: "Hunter",
+                specialAbility: "",
+                actions: [
+                    //when possessed
+                    {ability:"possess", chance:0, hasButton: true},
+                    
+                    //special
+                    //{}
+
+                    //everyone
+                    {ability:"useDoor", chance:0, hasButton: false},
+                    {ability:"pace", chance:50, hasButton: false},
+                    {ability:"pickupItem", chance:0, hasButton: false},
+
+                    //undead passive
+                    {ability:"float",chance:0, hasButton: false},
+
+                    //passive
+                ],
+                inventory: [],
+            }
+        },
+
+        "dog": {
+            name: "The Dog",
+            phobia: "blood",
+
+            panicked: false,
+            alive: true,
+            isPossessed: false,
+
+            goals: [],
+            relationships: [],
+
+            body: {
+                room: "family",
+                x: 1,
+                y: -2,
+                image: "Dog",
+                specialAbility: "",
+                actions: [
+                    //when possessed
+                    {ability:"possess", chance:0, hasButton: true},
+                    
+                    //special
+                    //{}
+
+                    //everyone
+                    {ability:"useDoor", chance:0, hasButton: false},
+                    {ability:"pace", chance:50, hasButton: false},
+                    {ability:"pickupItem", chance:0, hasButton: false},
+
+                    //undead passive
+                    {ability:"float",chance:0, hasButton: false},
+
+                    //passive
+                ],
+                inventory: [],
+            }
+        },
+
+        "cheerleader": {
+            name: "The Cheerleader",
+            phobia: "blood",
+
+            panicked: false,
+            alive: true,
+            isPossessed: false,
+
+            goals: [],
+            relationships: [],
+
+            body: {
+                room: "family",
+                x: 2,
+                y: 2,
+                image: "Cheerleader",
+                specialAbility: "",
+                actions: [
+                    //when possessed
+                    {ability:"possess", chance:0, hasButton: true},
+                    
+                    //special
+                    //{}
+
+                    //everyone
+                    {ability:"useDoor", chance:0, hasButton: false},
+                    {ability:"pace", chance:50, hasButton: false},
+                    {ability:"pickupItem", chance:0, hasButton: false},
+
+                    //undead passive
+                    {ability:"float",chance:0, hasButton: false},
+
+                    //passive
+                ],
+                inventory: [],
+            }
         },
 
         "jock": {
             name: "The Jock",
+            phobia: "blood",
+
             panicked: false,
             alive: true,
-            inventory: [],
-            phobia: "spiders",
-            goal: "",
+            isPossessed: false,
+
+            goals: [],
             relationships: [],
-            actions: [],
-            ability: "strength", //break barricades
-            isPossessed: false
+
+            body: {
+                room: "family",
+                x: 1,
+                y: 2,
+                image: "Jock",
+                specialAbility: "",
+                actions: [
+                    //when possessed
+                    {ability:"possess", chance:0, hasButton: true},
+                    
+                    //special
+                    //{}
+
+                    //everyone
+                    {ability:"useDoor", chance:0, hasButton: false},
+                    {ability:"pace", chance:50, hasButton: false},
+                    {ability:"pickupItem", chance:0, hasButton: false},
+
+                    //undead passive
+                    {ability:"float",chance:0, hasButton: false},
+
+                    //passive
+                ],
+                inventory: [],
+            }
+        },
+
+        "priest": {
+            name: "The Priest",
+            phobia: "blood",
+
+            panicked: false,
+            alive: true,
+            isPossessed: false,
+
+            goals: [],
+            relationships: [],
+
+            body: {
+                room: "living",
+                x: 2,
+                y: -2,
+                image: "Priest",
+                specialAbility: "",
+                actions: [
+                    //when possessed
+                    {ability:"possess", chance:0, hasButton: true},
+                    
+                    //special
+                    //{}
+
+                    //everyone
+                    {ability:"useDoor", chance:0, hasButton: false},
+                    {ability:"pace", chance:50, hasButton: false},
+                    {ability:"pickupItem", chance:0, hasButton: false},
+
+                    //undead passive
+                    {ability:"float",chance:0, hasButton: false},
+
+                    //passive
+                ],
+                inventory: [],
+            }
         },
 
 
@@ -248,7 +518,35 @@ const GHOST = {
             
         },
 
-        "possess": function() { //only undead. NPCS can only possess empty hosts?
+        "possess": function(bodyStolen,bodyStealer) { //only undead. NPCS can only possess empty hosts?
+            if (typeof bodyStolen === 'undefined') {
+                bodyStolen = prompt("bodyStolen");
+                bodyStealer = "ghost";
+            }
+
+            let shellBody = JSON.parse(JSON.stringify(
+                GHOST.entity[bodyStealer].body
+            ));
+
+            let newBody = JSON.parse(JSON.stringify(
+                GHOST.entity[bodyStolen].body
+            ));
+
+            //add body to stealer
+            GHOST.entity[bodyStealer].body = newBody; //!!! what happens to the ghost body?
+
+            //add lost soul to shell if there is one
+            if (shellBody.image != "Ghost") {
+                GHOST.entity[bodyStolen].body = shellBody;
+            } else {
+                GHOST.entity[bodyStolen].body = {};
+            }
+            
+
+            //remove entity from old room
+            //delete GHOST.room[roomStart].entities[entity];
+
+
 
         },
 
@@ -324,10 +622,18 @@ const GHOST = {
 
         //add ghost and witch to family room
         GHOST.room.family.entities["ghost"] = GHOST.entity.ghost;
+        GHOST.room.family.entities["trapper"] = GHOST.entity.trapper;
+        GHOST.room.family.entities["hunter"] = GHOST.entity.hunter;
+        GHOST.room.family.entities["dog"] = GHOST.entity.dog;
+        GHOST.room.family.entities["cheerleader"] = GHOST.entity.cheerleader;
+        GHOST.room.family.entities["jock"] = GHOST.entity.jock;
+
         GHOST.room.family.items["basementKey"] = GHOST.item.basementKey;
         GHOST.room.family.items["fromLiving"] = new GHOST.item.door(2,0,"fromLiving","family","living","fromFamily",false);
-    
+        
         GHOST.room.living.entities["witch"] = GHOST.entity.witch;
+        GHOST.room.living.entities["security"] = GHOST.entity.security;
+        GHOST.room.living.entities["priest"] = GHOST.entity.priest;
         GHOST.room.living.items["fromFamily"] = new GHOST.item.door(-2,0,"fromFamily","living","family","fromLiving",false);
 
         GHOST.buildRoom(GHOST.room.family);
@@ -397,8 +703,6 @@ const GHOST = {
         let html = "";
 
         const entity = GHOST.entity[entityId];
-
-        html += '<div>Possess</div>';
         
         for (let i in entity.body.actions) {
             html += "<div onclick='GHOST.ability[\"";
