@@ -23,7 +23,12 @@ VISUAL
 -load new dust textures
 -create word bubbles
 
-
+ART
+✅Character sprites
+-Character animations
+-Item sprites
+-level
+-UI
 
 
 ENGINE
