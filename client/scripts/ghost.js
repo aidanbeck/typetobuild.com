@@ -99,7 +99,7 @@ const GHOST = {
         },
         "basementKey": {
             name: "Basement Key",
-            action: GHOST.ability
+            action: "unlockBasement"
         },
         "atticKey": {
             name: "Attic Key", //!!! should it be named something more obscure?
@@ -122,7 +122,7 @@ const GHOST = {
 
     ability: {
 
-        useDoor: function (room,entity,door) { //room is the room the entity is in. Can we get that by other means and not require it for the function??
+        "useDoor": function (room,entity,door) { //room is the room the entity is in. Can we get that by other means and not require it for the function??
         
             if (!door.isBarricaded) {
                 GHOST.moveToRoom(room,door.to.room,entity);
@@ -131,47 +131,47 @@ const GHOST = {
         
         },
 
-        pickupItem: function () {
+        "pickupItem": function () {
 
         },
 
-        float: function () {
+        "float": function () {
 
         },
 
-        implore: function() {
+        "implore": function() {
 
         },
 
-        speak: function() { //NPC's only
+        "speak": function() { //NPC's only
 
         },
 
-        pace: function() {
+        "pace": function() {
 
         },
 
-        possess: function() {
+        "possess": function() {
 
         },
 
-        strength: function() {
+        "strength": function() {
 
         },
 
-        trap: function() { //how does this work?
+        "trap": function() { //how does this work?
 
         },
 
-        bite: function() {
+        "bite": function() {
 
         },
 
-        lie: function() {
+        "lie": function() {
 
         },
 
-        useShortcut: function() {
+        "useShortcut": function() {
 
         },
 
@@ -185,22 +185,22 @@ const GHOST = {
 
 
         //ITEMS
-        barricade: function() {
+        "barricade": function() {
 
         },
-        unlockBasement: function() {
+        "unlockBasement": function() {
 
         },
-        unlockAttic: function() {
+        "unlockAttic": function() {
 
         },
-        instruct: function() {
+        "instruct": function() {
 
         },
-        shoot: function() {
-
+        "shoot": function() {
+            console.log("bang!");
         },
-        revive: function() {
+        "revive": function() {
 
         },
     },
@@ -254,6 +254,19 @@ const GHOST = {
 
 
     },
+
+    choice: function() {
+        //10
+        //20
+        //20
+        //50
+
+        //if <= 10, do ___
+        //else if <= 20, do ___
+        //etc etc to decide choice.
+        
+        //reactions to ghost are done first? then important items
+    }
 
 }
 
