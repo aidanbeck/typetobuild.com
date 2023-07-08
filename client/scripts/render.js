@@ -198,7 +198,7 @@ const RENDER = {
         //context.fillStyle = "black";//tile.color;
         //context.font = RENDER.fontPx + "px Courier New"; //can this be cut for optimization?
 
-        const size = RENDER.fontPx * 0.6; //0.6 is about equal to box !!!
+        const size = (RENDER.fontPx * 0.6) * tile.rez; //0.6 is about equal to box !!!
 
         let canvasCoordinate = RENDER.screenPos(tile.x+0.5,tile.y+0.5,tile.z);
         const half = size / 2;
