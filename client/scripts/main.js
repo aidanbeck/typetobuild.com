@@ -27,3 +27,7 @@ setInterval(function() {
 
 //!!! this probably should not be here, but if I move it things break
 var movingWindow = false;
+
+window.addEventListener('load', function () {
+    GHOST.setup();
+})

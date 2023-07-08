@@ -23,13 +23,14 @@ VISUAL
 ✅-load new dust textures
 ✅-figure out how to rotate
 ✅-Create ability buttons
+✅-Create simple visual room render
 
+-polish moving between rooms
+⭐-select objects
+
+-create word bubbles
 -Create float buttons
 -align canvas to center
-
-⭐-Create simple visual room render
-⭐-select objects
--create word bubbles
 
 POLISH
 -widescreen & 4k support

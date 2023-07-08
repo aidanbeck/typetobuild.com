@@ -30,7 +30,7 @@ const GHOST = {
                 image: "Ghost", //!!!animations?
                 actions: [
                     //special
-                    {ability:"possess", chance:0, hasButton: true},
+                    //{ability:"possess", chance:0, hasButton: true},
 
                     //everyone
                     {ability:"useDoor", chance:0, hasButton: false},
@@ -203,11 +203,7 @@ const GHOST = {
 
         "useDoor": function (roomStart,doorId,entity) { //everyone //!!!Can we get starting room by other means and not require it for the function??
 
-            console.log(doorId);
-
             const door = GHOST.room[roomStart].items[doorId];
-
-            console.log(door.to.room);
 
             if (!door.isBarricaded) {
                 GHOST.moveToRoom(roomStart,door.to.room,entity);
@@ -300,6 +296,7 @@ const GHOST = {
         GHOST.room.living.items["fromFamily"] = new GHOST.item.door(0,0,"fromFamily","living","family","fromLiving",false);
 
         GHOST.buildRoom(GHOST.room.family);
+        GHOST.buildAbilitiesHtml("ghost");
 
         //animations
         //window.requestAnimationFrame(GHOST.animate);
@@ -320,8 +317,6 @@ const GHOST = {
 
         //let room = GHOST.room[roomId];
         let roomArray = [];
-
-        console.log(room.image);
 
         //background image
         roomArray[roomArray.length] = {x:0,y:-5.5,z:0,w:11,h:11,type:"bg",char:room.image}
@@ -346,7 +341,29 @@ const GHOST = {
 
     },
 
+    buildAbilitiesHtml: function (entityId) {
 
+        let html = "";
+
+        const entity = GHOST.entity[entityId];
+
+        html += '<div>Possess</div>';
+        
+        for (let i in entity.body.actions) {
+            html += "<div>";
+            html += entity.body.actions[i].ability;
+            html += "</div>";
+        }
+
+        // for (let i in entity.body.inventory) {
+        //     html += "<div>";
+        //     html += entity.body.inventory[i].ability;
+        //     html += "</div>";
+        // }
+
+        document.getElementById("abilityButtons").innerHTML = html;
+
+    },
 
 
 
