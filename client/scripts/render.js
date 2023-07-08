@@ -85,7 +85,7 @@ const RENDER = {
         RENDER.previousRotation = RENDER.rotation;
 
         worldCanvas.height = window.innerHeight;
-        worldCanvas.width = window.innerWidth;
+        worldCanvas.width = window.innerHeight; //* set to square for GhostGame
         
         context.clearRect(0, 0, worldCanvas.width, worldCanvas.height);
        
@@ -282,15 +282,6 @@ const RENDER = {
 
         //restore canvas data
         context.restore();
-
-        //draw image
-        context.drawImage(
-            document.getElementById("Origin"),
-            Math.round(0),
-            Math.round(0),
-            Math.round(10),
-            Math.round(10)
-        );
         
     },
     

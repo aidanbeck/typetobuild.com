@@ -7,7 +7,9 @@ LOGICAL
 ✅-Item constructions
 ✅-abilities functions (items are added abilities)
 
--code all abilities
+⭐-create ability builder
+⭐-code all abilities
+
 -Decisions array, entities make choices
 -list of goals
 -pathfinding?
@@ -23,10 +25,14 @@ VISUAL
 ✅-Create ability buttons
 
 -Create float buttons
+-align canvas to center
 
--Create simple visual room render
--select objects
+⭐-Create simple visual room render
+⭐-select objects
 -create word bubbles
+
+POLISH
+-widescreen & 4k support
 
 ART
 ✅Character sprites

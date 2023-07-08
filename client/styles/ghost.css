@@ -1,3 +1,13 @@
+#canvasContainer {
+  width: 100%;
+  text-align: center;
+  border: 1px solid red;
+}
+
+#worldCanvas {
+  display: inline;
+}
+
 #abilityButtons {
   position: absolute;
   right: 0px;
