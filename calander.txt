@@ -21,7 +21,10 @@ VISUAL
 
 -Create simple visual room render
 -select objects
--Create buttons
+-figure out how to rotate
+
+-Create ability buttons
+-Create float buttons
 
 -create word bubbles
 

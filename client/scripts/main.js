@@ -23,6 +23,8 @@ setInterval(function() {
     
     YOU.move(YOU.target.x,YOU.target.y);
     
+    //!!!
+    RENDER.plusDegrees += 1;
     
 }, 50);
 

@@ -9,7 +9,7 @@ const TILES = {
     chunks: {
         '0,0': [
             {char: 'Room', type: 'bg', x: 0, y: 5, z: 0, w:11, h:11},
-            {char: 'Ghost', type: 'entity', x: 0, y: 0, z: 0, w:3, h:2},
+            {char: 'Jock', type: 'entity', x: 0, y: 0, z: 0, w:3, h:2},
             {char: 'Jock', type: 'entity', x: 1, y: 0, z: 0, w:3, h:2},
             {char: 'Witch', type: 'entity', x: 2, y: 0, z: 0, w:3, h:2},
             {char: 'Hunter', type: 'entity', x: 3, y: 0, z: 0, w:3, h:2},

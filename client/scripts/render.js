@@ -126,7 +126,7 @@ const RENDER = {
         var theta = Math.atan2(dy, dx); // range (-PI, PI]
         theta *= 180 / Math.PI; // rads to degs, range (-180, 180]
         //if (theta < 0) theta = 360 + theta; // range [0, 360)
-        return theta;
+        return theta; //!!! it's 0 to 180 and -0 to -180. Should I make it 360 instead?
 
     },
     
@@ -141,14 +141,14 @@ const RENDER = {
         y *= RENDER.tileScale.y;
         z *= RENDER.tileScale.z;
         
-        const trueCenter = 0.5; //0.5 to truly center everything. // !!! update wtf does this mean?
+        const trueCenter = 0;//.5; //0.5 to truly center everything. // !!! update wtf does this mean?
 
         const rotated = RENDER.rotate(0,0,x-trueCenter,y-trueCenter,RENDER.rotation);
 
         const correctedOrigin = {
 
-            x:  worldCanvas.width / RENDER.originPosition.x,
-            y: worldCanvas.height / RENDER.originPosition.y
+            x: 0, //worldCanvas.width / RENDER.originPosition.x,
+            y: 0//worldCanvas.height / RENDER.originPosition.y
         
         }
         
@@ -211,15 +211,17 @@ const RENDER = {
         
     },
 
+    plusDegrees: 0,
+    plusHeight: 0,
     //render a single image
     image: function (tile, i) {
 
         const size = (RENDER.fontPx * 0.6); //0.6 is about equal to the cursor box
 
-        let canvasCoordinate = RENDER.screenPosition(tile.x+0.5,tile.y+0.5,tile.z);
-        const half = size * tile.w / 2;
-        canvasCoordinate.x -= half;
-        canvasCoordinate.y -= size;
+        let canvasCoordinate = RENDER.screenPosition(tile.x,tile.y,tile.z);
+        //const half = size * tile.w / 2;
+        //canvasCoordinate.x -= half;
+        //canvasCoordinate.y -= size;
 
         if ( RENDER.isOutlier(tile) ) {
             context.globalAlpha = 0.5;
@@ -230,25 +232,76 @@ const RENDER = {
         
         //if tile is an entity tile
         let distanceHeight = 1;
+        let degrees = 0;
         if (tile.type == "entity") {
             //!!!distanceHeight = RENDER.distance({x:0,y:0},tile) / 3;
+            degrees = RENDER.plusDegrees + RENDER.getLineAngle({x:0,y:0},canvasCoordinate);
         }
 
         //* image rotation commented out cause it doesn't work :'(
         // let scale = 1;
-        // context.save();
-        // context.setTransform(scale, 0, 0, scale, canvasCoordinate.x, canvasCoordinate.y); // sets scale and origin
-        // context.rotate(
-        //     RENDER.getLineAngle({x:0,y:0},canvasCoordinate)
-        // );
+        // const TO_RADIANS = Math.PI/180; 
+
+        // if (tile.type == "entity") {
+        //     context.rotate(
+            
+        //         (RENDER.getLineAngle({x:0,y:0},canvasCoordinate) * TO_RADIANS)
+        //     );
+        // }
+
+        // context.setTransform(0, scale, -1, 0, worldCanvas.width/1.3, -worldCanvas.width/4) //!!! why 1.3 and - and 4?
         
+
+
+        //save canvas data
+        context.save();
+            
+        //set to center of canvas, should probably use different method
+        context.translate(worldCanvas.width/2,worldCanvas.height/2);//halfwayacross-i*height); //what is i*height?
+        
+        //draws weapon (image, hold point x, hold point y)
+        //context.drawImage(image,-image.width/2,-44); //what is 44?
+
+
+
+        //True Canvas 0,0
+        context.drawImage(
+            document.getElementById("Origin"),
+            Math.round(0),
+            Math.round(0),
+            Math.round(100),//width
+            Math.round(100),//height
+        );
+
+        context.font = "30px Courier New";
+        context.fillText(
+            tile.char,
+            canvasCoordinate.x,
+            canvasCoordinate.y
+        );
+
+
+        //flips weapon based on degrees, then rotates weapon by degrees
+        //context.translate(canvasCoordinate.x,canvasCoordinate.y);
+        context.rotate((degrees)*Math.PI/180);
+
         context.drawImage(
             image,
-            Math.round(canvasCoordinate.x),
-            Math.round(canvasCoordinate.y),
+            Math.round(canvasCoordinate.x - Math.round((size * tile.w))/2),
+            Math.round(canvasCoordinate.y - Math.round(size * tile.h * distanceHeight)),
             Math.round(size * tile.w),//width
             Math.round(size * tile.h * distanceHeight),//height
         );
+        
+        context.font = "30px Courier New";
+        context.fillText(
+            "PRO"+tile.char,
+            canvasCoordinate.x + Math.round((size * tile.w))/2,
+            canvasCoordinate.y + Math.round(size * tile.h * distanceHeight)
+        );
+
+        //restore canvas data
+        context.restore();
         
     },
     

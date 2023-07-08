@@ -17,12 +17,13 @@ const GHOST = {
         },
 
         //OTHER POSSESSABLES:
-        //piano
+        //piano - loud noise?
         //vacuum cleaner
         //spider web
         //bloody
-        //needle
-        //thunder/lightning
+        //dead body
+        //needle ?
+        //thunder/lightning ?
         //alone
         //trapped
         //germs
