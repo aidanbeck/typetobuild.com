@@ -5,7 +5,7 @@
 const RENDER = {    
     
     //perspective vars
-    tileRes: 50,
+    tileRes: 9,
     fontPx: worldCanvas.height / 15, //30
     rotation: 0,
     tilt: 1,
@@ -198,7 +198,7 @@ const RENDER = {
         //context.fillStyle = "black";//tile.color;
         //context.font = RENDER.fontPx + "px Courier New"; //can this be cut for optimization?
 
-        const size = RENDER.fontPx * 0.8;
+        const size = RENDER.fontPx * 0.6; //0.6 is about equal to box !!!
 
         let canvasCoordinate = RENDER.screenPos(tile.x+0.5,tile.y+0.5,tile.z);
         const half = size / 2;
@@ -220,7 +220,7 @@ const RENDER = {
 
         if (withinRenderDistance) {
 
-            //context.imageSmoothingEnabled = false;
+            context.imageSmoothingEnabled = false; //!!!optomized?
             context.drawImage(
                 image,
                 Math.round(canvasCoordinate.x),
@@ -379,47 +379,27 @@ const RENDER = {
     selected: function() {
         
         context.strokeStyle = "#bfbfbf";//'#E8ECFB';
-        RENDER.box(YOU.view.x-(15*4),YOU.view.y-(15*4),0,2*(15*4),2*(15*4),0); //box
-        RENDER.box(YOU.view.x,YOU.view.y+(15*4)-2,0,4,0,0); //notch
+        //RENDER.box(YOU.view.x-(15*4),YOU.view.y-(15*4),0,2*(15*4),2*(15*4),0); //box
+        //RENDER.box(YOU.view.x,YOU.view.y+(15*4)-2,0,4,0,0); //notch
 
         context.strokeStyle = "black";//CURSOR.select.color;
         
         //3d cursor
-        if (CURSOR.plane.mode == "horizontal") {
-            RENDER.box(CURSOR.select.x,CURSOR.select.y,CURSOR.select.z,1,1,0.5);
-        }
-        else if (CURSOR.plane.facing[1] == "y") {
-            RENDER.box(CURSOR.select.x,CURSOR.select.y+0.25,CURSOR.select.z,0.5,1,1);
-        } else {
-            RENDER.box(CURSOR.select.x+0.25,CURSOR.select.y,CURSOR.select.z,1,0.5,1);
-        }
+        // if (CURSOR.plane.mode == "horizontal") {
+        //     RENDER.box(CURSOR.select.x,CURSOR.select.y,CURSOR.select.z,1,1,0.5);
+        // }
+        // else if (CURSOR.plane.facing[1] == "y") {
+        //     RENDER.box(CURSOR.select.x,CURSOR.select.y+0.25,CURSOR.select.z,0.5,1,1);
+        // } else {
+        //     RENDER.box(CURSOR.select.x+0.25,CURSOR.select.y,CURSOR.select.z,1,0.5,1);
+        // }
         
-        RENDER.box(CURSOR.select.x+0.5,CURSOR.select.y+0.5,CURSOR.select.z,0,0,-CURSOR.select.z); //kinda hacky cursor line, too thick
+        //RENDER.box(CURSOR.select.x+0.5,CURSOR.select.y+0.5,CURSOR.select.z,0,0,-CURSOR.select.z); //kinda hacky cursor line, too thick
 
         
         if (typeof CURSOR.radiusTiles[0] !== 'undefined') {
             RENDER.drawShape(CURSOR.radiusTiles[CURSOR.radiusTiles.length-1].face);
         }
-        
-
-        //player
-        RENDER.character(
-            {
-                x: YOU.coords.x,
-                y: YOU.coords.y,
-                z: 0,
-                char: "☖"
-            },0
-        );
-
-        RENDER.character(
-            {
-                x: YOU.coords.x,
-                y: YOU.coords.y,
-                z: 1,
-                char: "⚇"
-            },0
-        );
         
     },
     

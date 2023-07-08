@@ -85,7 +85,7 @@ const YOU = {
 
 setInterval(function() {
     
-    socket.emit('moveUpload', {x:YOU.coords.x, y:YOU.coords.y});
+    //socket.emit('moveUpload', {x:YOU.coords.x, y:YOU.coords.y});
     
 }, 1000);
 

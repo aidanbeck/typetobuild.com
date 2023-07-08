@@ -82,15 +82,15 @@ const TUTORIAL = {
 
 }
 
-setInterval(function() { 
+// setInterval(function() { 
 
-    TUTORIAL.seconds += 1;
+//     TUTORIAL.seconds += 1;
 
-    if (TUTORIAL.isInProgress && TUTORIAL.seconds > 10) { //10 should be variable? //if tutorialisgoingon
-        TUTORIAL.intervaled();
-    }
+//     if (TUTORIAL.isInProgress && TUTORIAL.seconds > 10) { //10 should be variable? //if tutorialisgoingon
+//         TUTORIAL.intervaled();
+//     }
 
- }, 1000);
+//  }, 1000);
 
 const subtitle = document.querySelector(".subtitle");
 

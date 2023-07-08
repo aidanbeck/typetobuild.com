@@ -1,41 +1,41 @@
 
-const online = true;
-const socket = io('https://typetobuild.com');
+const online = false;
+//const socket = io('https://typetobuild.com');
 //const socket = io('http://localhost:80');
 
-socket.on('worldDownload', worldChunks => {
+// socket.on('worldDownload', worldChunks => {
 
-  if (online) {
-    TILES.chunks = worldChunks;
-  }
+//   if (online) {
+//     TILES.chunks = worldChunks;
+//   }
   
-  RENDER.update();
+//   RENDER.update();
 
-});
+// });
 
-socket.on('tileDownload', tile => {
+// socket.on('tileDownload', tile => {
 
-  const chunkX = Math.floor(tile.x / TILES.chunkSize);
-  const chunkY = Math.floor(tile.y / TILES.chunkSize);
-  const chunkId = chunkX + "," + chunkY;
-  TILES.doesChunkExist(chunkX,chunkY);
+//   const chunkX = Math.floor(tile.x / TILES.chunkSize);
+//   const chunkY = Math.floor(tile.y / TILES.chunkSize);
+//   const chunkId = chunkX + "," + chunkY;
+//   TILES.doesChunkExist(chunkX,chunkY);
 
-  const tileId = tile.x + "," + tile.y + "," + tile.z;
-  TILES.chunks[chunkId][tileId] = tile;
+//   const tileId = tile.x + "," + tile.y + "," + tile.z;
+//   TILES.chunks[chunkId][tileId] = tile;
 
-  RENDER.update();
+//   RENDER.update();
 
-});
+// });
 
-socket.on('deletionDownload', data => {
+// socket.on('deletionDownload', data => {
 
-  delete TILES.chunks[data.chunkId][data.tileId];
+//   delete TILES.chunks[data.chunkId][data.tileId];
 
-  RENDER.update();
+//   RENDER.update();
 
-});
+// });
 
-socket.on('rubberBand', coords => {
-  //YOU.coords.x = coords.x;
-  //YOU.coords.y = coords.y;
-});
+// socket.on('rubberBand', coords => {
+//   //YOU.coords.x = coords.x;
+//   //YOU.coords.y = coords.y;
+// });

@@ -1,14 +1,39 @@
 LOGICAL
 ✅-Entity constructions
--Room constructions
--Item constructions
+✅-Room constructions
+✅-log rooms
+✅-move entity between rooms
+✅-is possessed
+✅-Item constructions
+✅-abilities functions (items are added abilities)
+
+-code specific abilities
 -Decisions array, entities make choices
 -Game tick system, entities interact
 
+
+
 VISUAL
--Temp room list render. Console.log?
+✅-Temp room list render. Console.log?
+
+-Create simple visual room render
+-select objects
 -Create buttons
 
+-load new dust textures
+-create word bubbles
+
+
+
+
 ENGINE
-Disable mouselook
-Remove Header
+✅Remove Header
+✅Fix image errors
+✅Fix movingWindow error
+✅Disable server connection
+✅Disable littleguy
+✅Disable outlines
+✅Disable tutorial
+✅Disable mouselook
+✅Disable zooming
+Fix socket console msg

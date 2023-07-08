@@ -12,24 +12,7 @@
     <link rel="stylesheet" href="styles/windows.css">
     
     <div style="display:none">
-      <img src="imgs/dust/backpack.png" id="backpack"/> 
-      <img src="imgs/dust/c4.png" id="c4"/> 
-      <img src="imgs/dust/cannedfood.png" id="cannedfood"/> 
-      <img src="imgs/dust/canopener.png" id="canopener"/> 
-      <img src="imgs/dust/crowbar.png" id="crowbar"/> 
-      <img src="imgs/dust/flashdrive.png" id="flashdrive"/> 
-      <img src="imgs/dust/flashlight.png" id="flashlight"/> 
-      <img src="imgs/dust/hammer.png" id="hammer"/> 
-      <img src="imgs/dust/knife.png" id="knife"/> 
-      <img src="imgs/dust/molotov.png" id="molotov"/> 
-      <img src="imgs/dust/nail.png" id="nail"/> 
-      <img src="imgs/dust/pallet.png" id="pallet"/> 
-      <img src="imgs/dust/pistol.png" id="pistol"/> 
-      <img src="imgs/dust/plank.png" id="plank"/> 
-      <img src="imgs/dust/radio.png" id="radio"/> 
-      <img src="imgs/dust/saw.png" id="saw"/> 
-      <img src="imgs/dust/toothbrush.png" id="toothbrush"/> 
-      <img src="imgs/dust/trowel.png" id="trowel"/> 
+      <img src="imgs/dust/Ghost.png" id="Ghost"/> 
     </div>
     
 
@@ -65,8 +48,6 @@
             
             <div class="inventorySidebarContents">
               <div class="inventorySideItem">› Self</div>
-              <div class="inventorySideItem" style="padding-left:20px">› <img src="imgs/dust/backpack.png">Backpack</div>
-              <div class="inventorySideItem" style="padding-left:60px"><img src="imgs/dust/crowbar.png">Crowbar</div>
               <div class="inventorySideItem">› Nearby</div>
             </div>
             
@@ -80,17 +61,9 @@
           <div id="debugFiles" class="inventoryFiles">
 
             <div class="inventoryList">
-              <div class="inventoryListItem"><img src="imgs/dust/backpack.png"> <b>Backpack</b></div>
-              <div class="inventoryListItem"><img src="imgs/dust/molotov.png"> <b>Molotov</b></div>
-              <div class="inventoryListItem"><img src="imgs/dust/canopener.png"> <b>Can Opener</b></div>
-              <div class="inventoryListItem"><img src="imgs/dust/crowbar.png"> <b>Crowbar</b></div>
-              <div class="inventoryListItem"><img src="imgs/dust/hammer.png"> <b>Hammer</b></div>
-              <div class="inventoryListItem"><img src="imgs/dust/toothbrush.png"> <b>Tooth Brush</b></div>
-              <div class="inventoryListItem"><img src="imgs/dust/toothbrush.png"> <b>Tooth Brush</b></div>
             </div>
 
             <div class="inventoryGrid">
-              <div class="inventoryGridItem" grid-area="x00"> <img src="imgs/dust/backpack.png"> </div>
               <div class="inventoryGridItem" grid-area="x01"></div>
               <div class="inventoryGridItem" grid-area="x02"></div>
 
@@ -98,7 +71,6 @@
               <div class="inventoryGridItem" grid-area="x11"></div>
               <div class="inventoryGridItem" grid-area="x12"></div>
 
-              <div class="inventoryGridItem" grid-area="x20"> <img src="imgs/dust/backpack.png"> </div>
               <div class="inventoryGridItem" grid-area="x21"></div>
               <div class="inventoryGridItem" grid-area="x22"></div>
             </div>
@@ -112,7 +84,7 @@
     
 
     <!--Header-->
-    <header>
+    <header style="display:none">
       <div class="header-buttons">
 
         <strong class="version">☰ Alpha 1.0 <strong id="coordinates"></strong></strong>
@@ -150,7 +122,8 @@
 
 
 
-
+    <!--Ghost-->
+    <script src="scripts/ghost.js"></script>
 
     <!--Testing-->
     <script src="scripts/items.js"></script>
