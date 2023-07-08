@@ -100,7 +100,7 @@ const GHOST = {
     room: {
         "family": {
             id: "family",
-            image: "basementRoom1", //!!!Room img is temporary. should img be char instead for easy printing?
+            image: "basementRoom1", //!!!Room img is temporary
             items: [],
             entities: []
         },
@@ -137,6 +137,7 @@ const GHOST = {
             this.x = x;
             this.y = y;
             this.image = "Door";
+            this.type = "door";
         },
         board: function(id,room,x,y) { //there could be multiple boards, so it is a function
             this.id = id;
@@ -144,22 +145,25 @@ const GHOST = {
             this.x = x;
             this.y = y;
             this.name = "Wooden Board";
-            this.action = "barricade"; //!!! should barricade be an ability function?
+            this.action = "barricade";
             this.image = "board";
+            this.type = "item";
         },
         "basementKey": {
             name: "Basement Key",
             action: "unlockBasement",
             image: "silverKey",
+            type: "item",
 
             room: "family",
             x:-2,
             y:1
         },
         "atticKey": {
-            name: "Attic Key", //!!! should it be named something more obscure?
-            action: "unlockAttic", //!!! ability function?
+            name: "Attic Key",
+            action: "unlockAttic",
             image: "goldenKey",
+            type: "item",
 
             room:"living",
             x:0,
@@ -169,6 +173,7 @@ const GHOST = {
             name: "Necronomicon",
             action: "intruct", //cant be used by ghost?
             image: "book",
+            type: "item",
 
             room:"kitchen",
             x:0,
@@ -178,6 +183,7 @@ const GHOST = {
             name: "Pistol",
             action: "shoot",
             image: "gun",
+            type: "item",
 
             room:"dining",
             x:0,
@@ -187,6 +193,7 @@ const GHOST = {
             name: "Totem of Revival",
             action: "revive",
             image: "reviveTotem",
+            type: "item",
 
             room:"family",
             x:2,
@@ -197,15 +204,10 @@ const GHOST = {
 
     ability: {
 
-        "pace": function() { //everyone
-
-        },
-
         //GHOST.ability.useDoor("fromLiving","ghost");
-        "useDoor": function (doorId,entity) { //everyone //!!!Can we get starting room by other means and not require it for the function??
+        "useDoor": function (doorId,entity) { //everyone
 
             if (typeof doorId === 'undefined') {
-                console.log(doorId);
                 doorId = prompt("doorId");
                 entity = "ghost";
             }
@@ -215,13 +217,42 @@ const GHOST = {
 
             if (!door.isBarricaded) {
                 GHOST.moveToRoom(roomStart,door.to.room,entity);
-                //!!!entity.position = door.to.id's position
+
+                //set entity's coords to the door's coords
+                console.log(roomStart,door.to.id);
+
+                GHOST.entity[entity].body.x = GHOST.room[door.to.room].items[door.to.id].x;
+                GHOST.entity[entity].body.y = GHOST.room[door.to.room].items[door.to.id].y;
+                
                 GHOST.buildRoom(GHOST.room[door.to.room]); //!!! only if entity is possessed by the player
             }
         
         },
 
-        "pickupItem": function () { //everyone, priority
+        "pickupItem": function (itemId,entity) { //everyone, priority
+
+            if (typeof itemId === 'undefined') {
+                itemId = prompt("item");
+                entity = "ghost";
+            }
+
+            const roomStart = GHOST.entity[entity].body.room;
+            const item = GHOST.room[roomStart].items[itemId];
+
+            if (item.type == "item") {
+                GHOST.moveToInventory(roomStart,itemId,entity);
+                //!!!item.position = body's position. is this really needed?
+                GHOST.buildAbilitiesHtml('ghost'); //!!! only if entity is possessed by the player
+                GHOST.buildRoom(GHOST.room[roomStart]);
+            }
+            
+        },
+
+        "possess": function() { //only undead. NPCS can only possess empty hosts?
+
+        },
+
+        "pace": function() { //everyone
 
         },
 
@@ -234,10 +265,6 @@ const GHOST = {
         },
 
         "implore": function() { //only player or close relationships //!!! 0% chance, or chance with condition?
-
-        },
-
-        "possess": function() { //only undead. NPCS can only possess empty hosts?
 
         },
 
@@ -298,10 +325,10 @@ const GHOST = {
         //add ghost and witch to family room
         GHOST.room.family.entities["ghost"] = GHOST.entity.ghost;
         GHOST.room.family.items["basementKey"] = GHOST.item.basementKey;
-        GHOST.room.family.items["fromLiving"] = new GHOST.item.door(0,0,"fromLiving","family","living","fromFamily",false);
+        GHOST.room.family.items["fromLiving"] = new GHOST.item.door(2,0,"fromLiving","family","living","fromFamily",false);
     
         GHOST.room.living.entities["witch"] = GHOST.entity.witch;
-        GHOST.room.living.items["fromFamily"] = new GHOST.item.door(0,0,"fromFamily","living","family","fromLiving",false);
+        GHOST.room.living.items["fromFamily"] = new GHOST.item.door(-2,0,"fromFamily","living","family","fromLiving",false);
 
         GHOST.buildRoom(GHOST.room.family);
         GHOST.buildAbilitiesHtml("ghost");
@@ -323,7 +350,20 @@ const GHOST = {
 
     },
 
-    buildRoom: function(room) {
+    moveToInventory: function(roomStart,item,entity) {
+        
+        //add item to inventory
+        GHOST.entity[entity].body.inventory[item] = GHOST.item[item];
+
+        //change item's internal room
+        GHOST.item[item].room = "";
+
+        //remove entity from old room
+        delete GHOST.room[roomStart].items[item];
+
+    },
+
+    buildRoom: function(room) { //!!! eventually this should just update the room the ghost is in, theres no reason to show any other room
 
 
         //let room = GHOST.room[roomId];
@@ -378,22 +418,6 @@ const GHOST = {
 
     },
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     choice: function() {
         //10
         //20
@@ -433,4 +457,3 @@ const GHOST = {
 
 let start, previousTimeStamp;
 let done = false;
-//!!!GHOST.setup();

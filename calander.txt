@@ -1,4 +1,3 @@
-LOGICAL
 ✅-Entity constructions
 ✅-Room constructions
 ✅-log rooms
@@ -7,45 +6,12 @@ LOGICAL
 ✅-Item constructions
 ✅-abilities functions (items are added abilities)
 ✅-make useDoor not need roomStart
-
-⭐-create ability builder
-⭐-code all abilities
-
--Decisions array, entities make choices
--list of goals
--pathfinding?
--Game tick system, entities interact
--on setup, randomize everyone's fears
-
-
-
-VISUAL
+✅-create ability builder
 ✅-Temp room list render. Console.log?
 ✅-load new dust textures
 ✅-figure out how to rotate
 ✅-Create ability buttons
 ✅-Create simple visual room render
-
--polish moving between rooms
-⭐-select objects
-
--create word bubbles
--Create float buttons
--align canvas to center
-
-POLISH
--widescreen & 4k support
-
-ART
-✅Character sprites
--make skull float higher up in image
--Character animations
--Item sprites
--level
--UI
-
-
-ENGINE
 ✅Remove Header
 ✅Fix image errors
 ✅Fix movingWindow error
@@ -55,5 +21,39 @@ ENGINE
 ✅Disable tutorial
 ✅Disable mouselook
 ✅Disable zooming
-Fix socket console msg
-Disable typing
+✅using doors sets your coordinates properly
+
+⭐
+ABILITIES
+-code all abilities
+
+AI
+-Game tick system, entities interact
+-on setup, randomize everyone's fears
+-Decisions array, entities make choices
+-list of goals
+-pathfinding?
+
+PLAYER
+-select objects
+-Create float buttons
+-only display visible buttons
+-polish moving between rooms
+-create word bubbles
+
+WORLD
+-build rooms, put items in their places
+
+POLISH
+-align canvas to center
+-widescreen & 4k support
+-Fix socket console msg
+-Disable typing
+
+ART
+✅Character sprites
+-make skull float higher up in image
+-Character animations
+-Item sprites
+-level
+-UI
