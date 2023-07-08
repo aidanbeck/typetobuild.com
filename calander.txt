@@ -7,9 +7,11 @@ LOGICAL
 ✅-Item constructions
 ✅-abilities functions (items are added abilities)
 
--code specific abilities
+-code all abilities
 -Decisions array, entities make choices
 -Game tick system, entities interact
+
+-on setup, randomize everyone's fears
 
 
 
@@ -25,6 +27,7 @@ VISUAL
 
 ART
 ✅Character sprites
+-make skull float higher up in image
 -Character animations
 -Item sprites
 -level

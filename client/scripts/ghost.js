@@ -7,7 +7,7 @@ const GHOST = {
     //ghosts, anything possessable
     entity: {
 
-        door: function(id,toRoom,toId,isBarricaded) { //there will be multiple doors, so it will be a function
+        door: function(id,toRoom,toId,isBarricaded) { //there will be multiple doors, so it will be a function //!!! should door be an item, and entities just be 'players'?
             this.id = id;
             this.to = {
                 room: toRoom,
@@ -16,6 +16,7 @@ const GHOST = {
             this.isBarricaded = isBarricaded;
         },
 
+        //OTHER POSSESSABLES:
         //piano
         //vacuum cleaner
         //spider web
@@ -28,25 +29,62 @@ const GHOST = {
         
         "ghost": {
             name: "The Ghost",
-            ability: "possess"
+            alive: false,
+
+            body: {
+                room: "family",
+                x: 0,
+                y: 0,
+                img: "Ghost", //!!!animations?
+                actions: [
+                    //special
+                    {ability:"possess", chance:0, hasButton: true},
+
+                    //everyone
+                    {ability:"useDoor", chance:0, hasButton: false},
+                    {ability:"pace", chance:50, hasButton: false},
+                    {ability:"pickupItem", chance:0, hasButton: false},
+
+                    //undead
+                    {ability:"float",chance:0, hasButton: false},
+                ],
+                inventory: [], //!!!book
+                passives: [],
+            } //!!! ^am i sure about this body format? should some abilities be attached to the soul?
+
+
         },
 
         "witch": {
             name: "The Witch",
-            fear: 0,
+            phobia: "blood", //!!!2b random
+
+            panicked: false,
             alive: true,
-            inventory: [],
-            phobia: "blood",
-            goal: "",
+            isPossessed: false,
+
+            goals: [],
             relationships: [],
-            actions: [],
-            ability: "",
-            isPossessed: false
+
+            body: {
+                room: "family",
+                x: 0,
+                y: 0,
+                img: "Witch", //!!!animations?
+                specialAbility: "",
+                actions: [
+                    {ability:"useDoor",chance:20},
+                    {ability:"pace",chance:40},
+                    {ability:"speak",chance:40},
+                ],
+                inventory: [], //!!!book
+                passives: [],
+            } //!!! ^am i sure about this body format?
         },
 
         "jock": {
             name: "The Jock",
-            fear: 0,
+            panicked: false,
             alive: true,
             inventory: [],
             phobia: "spiders",
@@ -70,27 +108,33 @@ const GHOST = {
     room: {
         "family": {
             name: "family room",
+            img: "Room", //!!!Room img is temporary. should img be char instead for easy printing?
             items: [],
             entities: []
         },
         "dining": {
             name: "dining room",
+            img: "Room",
             items: [],
             entities: []
         },
         "kitchen": {
             name: "kitchen",
+            img: "Room",
             items: [],
             entities: []
         },
         "living": {
             name: "living room",
+            img: "Room",
             items: [],
             entities: []
         },
     },
 
     item: {
+
+        //!!!should items have an x and y? should they have a room?
 
         board: function(id) { //there could be multiple boards, so it is a function
             this.id = id;
@@ -122,66 +166,66 @@ const GHOST = {
 
     ability: {
 
-        "useDoor": function (room,entity,door) { //room is the room the entity is in. Can we get that by other means and not require it for the function??
+        "pace": function() { //everyone
+
+        },
+
+        "useDoor": function (room,entity,door) { //everyone //!!!Can we get starting room by other means and not require it for the function??
         
             if (!door.isBarricaded) {
                 GHOST.moveToRoom(room,door.to.room,entity);
-                //entity.position = door.to.id's position
+                //!!!entity.position = door.to.id's position
             }
         
         },
 
-        "pickupItem": function () {
+        "pickupItem": function () { //everyone, priority
 
         },
 
-        "float": function () {
+        "speak": function() { //only NPCS
 
         },
 
-        "implore": function() {
+        "float": function () { //only undead
 
         },
 
-        "speak": function() { //NPC's only
+        "implore": function() { //only player or close relationships //!!! 0% chance, or chance with condition?
 
         },
 
-        "pace": function() {
+        "possess": function() { //only undead. NPCS can only possess empty hosts?
 
         },
 
-        "possess": function() {
+        "strength": function() { //jock
 
         },
 
-        "strength": function() {
+        "trap": function() { //trapper //!!!how does this work?
 
         },
 
-        "trap": function() { //how does this work?
+        "bite": function() { //dog
 
         },
 
-        "bite": function() {
+        "lie": function() { //hunter, but only when possessed. //!!! maybe done by setting chance to 0
 
         },
 
-        "lie": function() {
-
-        },
-
-        "useShortcut": function() {
+        "useShortcut": function() { //cheerleader
 
         },
 
 
         //PASSIVES
-        //invisible?
-        //accurate
-        //smell
-        //detect
-        //prevent posession
+        //invisible? - undead
+        //accurate - security
+        //smell - dog
+        //detect - hunter
+        //prevent posession - priest
 
 
         //ITEMS
@@ -216,6 +260,9 @@ const GHOST = {
         GHOST.room.living.items["basementKey"] = GHOST.item.basementKey;
     
         GHOST.logRooms();
+
+        //animations
+        window.requestAnimationFrame(GHOST.animate);
     },
 
     logRooms: function() {
@@ -266,9 +313,32 @@ const GHOST = {
         //etc etc to decide choice.
         
         //reactions to ghost are done first? then important items
-    }
+    },
+
+    animate: function (timeStamp) { //!!! what
+        if (start === undefined) {
+          start = timeStamp;
+        }
+        const elapsed = timeStamp - start;
+      
+        if (previousTimeStamp !== timeStamp) {
+          // Math.min() is used here to make sure the element stops at exactly 200px
+          const count = Math.min(0.1 * elapsed, 200);
+          TILES.chunks["0,0"][1].x += 0.05;
+          if (count === 200) done = true;
+        }
+      
+        if (elapsed < 2000) {
+          // Stop the animation after 2 seconds
+          previousTimeStamp = timeStamp;
+          if (!done) {
+            window.requestAnimationFrame(GHOST.animate);
+          }
+        }
+      }
 
 }
 
-
-GHOST.setup();
+let start, previousTimeStamp;
+let done = false;
+//!!!GHOST.setup();
