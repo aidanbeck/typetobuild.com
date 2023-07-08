@@ -7,15 +7,6 @@ const GHOST = {
     //ghosts, anything possessable
     entity: {
 
-        door: function(id,toRoom,toId,isBarricaded) { //there will be multiple doors, so it will be a function //!!! should door be an item, and entities just be 'players'?
-            this.id = id;
-            this.to = {
-                room: toRoom,
-                id: toId,
-            }
-            this.isBarricaded = isBarricaded;
-        },
-
         //OTHER POSSESSABLES:
         //piano - loud noise?
         //vacuum cleaner
@@ -34,9 +25,9 @@ const GHOST = {
 
             body: {
                 room: "family",
-                x: 0,
-                y: 0,
-                img: "Ghost", //!!!animations?
+                x: 2,
+                y: 1,
+                image: "Ghost", //!!!animations?
                 actions: [
                     //special
                     {ability:"possess", chance:0, hasButton: true},
@@ -69,9 +60,9 @@ const GHOST = {
 
             body: {
                 room: "family",
-                x: 0,
-                y: 0,
-                img: "Witch", //!!!animations?
+                x: -2,
+                y: 2,
+                image: "Witch", //!!!animations?
                 specialAbility: "",
                 actions: [
                     {ability:"useDoor",chance:20},
@@ -108,26 +99,26 @@ const GHOST = {
 
     room: {
         "family": {
-            name: "family room",
-            img: "Room", //!!!Room img is temporary. should img be char instead for easy printing?
+            id: "family",
+            image: "basementRoom1", //!!!Room img is temporary. should img be char instead for easy printing?
             items: [],
             entities: []
         },
         "dining": {
-            name: "dining room",
-            img: "Room",
+            id: "dining",
+            image: "basementRoom1",
             items: [],
             entities: []
         },
         "kitchen": {
-            name: "kitchen",
-            img: "Room",
+            id: "kitchen",
+            image: "basementRoom1",
             items: [],
             entities: []
         },
         "living": {
-            name: "living room",
-            img: "Room",
+            id: "living",
+            image: "basementRoom1",
             items: [],
             entities: []
         },
@@ -135,32 +126,71 @@ const GHOST = {
 
     item: {
 
-        //!!!should items have an x and y? should they have a room?
-
-        board: function(id) { //there could be multiple boards, so it is a function
+        door: function(x,y,id,startRoom,endRoom,toId,isBarricaded) { //there will be multiple doors, so it will be a function
             this.id = id;
+            this.to = {
+                room: endRoom,
+                id: toId,
+            }
+            this.isBarricaded = isBarricaded;
+            this.room
+            this.x = x;
+            this.y = y;
+            this.image = "Door";
+        },
+        board: function(id,room,x,y) { //there could be multiple boards, so it is a function
+            this.id = id;
+            this.room = room;
+            this.x = x;
+            this.y = y;
             this.name = "Wooden Board";
             this.action = "barricade"; //!!! should barricade be an ability function?
+            this.image = "board";
         },
         "basementKey": {
             name: "Basement Key",
-            action: "unlockBasement"
+            action: "unlockBasement",
+            image: "silverKey",
+
+            room: "family",
+            x:-2,
+            y:1
         },
         "atticKey": {
             name: "Attic Key", //!!! should it be named something more obscure?
-            action: "unlockAttic" //!!! ability function?
+            action: "unlockAttic", //!!! ability function?
+            image: "goldenKey",
+
+            room:"living",
+            x:0,
+            y:0
         },
         "book": {
             name: "Necronomicon",
-            action: "intruct" //cant be used by ghost?
+            action: "intruct", //cant be used by ghost?
+            image: "book",
+
+            room:"kitchen",
+            x:0,
+            y:0
         },
         "gun": {
             name: "Pistol",
-            action: "shoot"
+            action: "shoot",
+            image: "gun",
+
+            room:"dining",
+            x:0,
+            y:0
         },
         "totem": {
             name: "Totem of Revival",
-            action: "revive"
+            action: "revive",
+            image: "reviveTotem",
+
+            room:"family",
+            x:2,
+            y:1
         }
 
     },
@@ -171,11 +201,18 @@ const GHOST = {
 
         },
 
-        "useDoor": function (room,entity,door) { //everyone //!!!Can we get starting room by other means and not require it for the function??
-        
+        "useDoor": function (roomStart,doorId,entity) { //everyone //!!!Can we get starting room by other means and not require it for the function??
+
+            console.log(doorId);
+
+            const door = GHOST.room[roomStart].items[doorId];
+
+            console.log(door.to.room);
+
             if (!door.isBarricaded) {
-                GHOST.moveToRoom(room,door.to.room,entity);
+                GHOST.moveToRoom(roomStart,door.to.room,entity);
                 //!!!entity.position = door.to.id's position
+                GHOST.buildRoom(GHOST.room[door.to.room]); //!!! only if entity is possessed by the player
             }
         
         },
@@ -256,52 +293,76 @@ const GHOST = {
 
         //add ghost and witch to family room
         GHOST.room.family.entities["ghost"] = GHOST.entity.ghost;
-        GHOST.room.family.entities["witch"] = GHOST.entity.witch;
-        GHOST.room.family.entities["jock"] = GHOST.entity.jock;
-        GHOST.room.living.items["basementKey"] = GHOST.item.basementKey;
+        GHOST.room.family.items["basementKey"] = GHOST.item.basementKey;
+        GHOST.room.family.items["fromLiving"] = new GHOST.item.door(0,0,"fromLiving","family","living","fromFamily",false);
     
-        GHOST.logRooms();
+        GHOST.room.living.entities["witch"] = GHOST.entity.witch;
+        GHOST.room.living.items["fromFamily"] = new GHOST.item.door(0,0,"fromFamily","living","family","fromLiving",false);
+
+        GHOST.buildRoom(GHOST.room.family);
 
         //animations
-        window.requestAnimationFrame(GHOST.animate);
-    },
-
-    logRooms: function() {
-        let rooms = GHOST.room;
-
-        for (let i in rooms) {
-            console.log("--"+rooms[i].name+"--");
-
-            let roomEntities = rooms[i].entities;
-            for (let j in roomEntities) {
-                console.log(roomEntities[j].name);
-            }
-
-            let roomItems = rooms[i].items;
-            for (let a in roomItems) {
-                console.log(roomItems[a].name);
-            }
-
-        }
-
+        //window.requestAnimationFrame(GHOST.animate);
     },
 
     moveToRoom: function(roomStart,roomEnd,entity) {
-        GHOST.room[roomEnd].entities[entity] = GHOST.room[roomStart].entities[entity]; //clone entity to new room
-        delete GHOST.room[roomStart].entities[entity]; //delete entity from first room
-    },
+        
+        //add entity to new room
+        GHOST.room[roomEnd].entities[entity] = GHOST.entity[entity]
 
-    renderRoom: function (room) {
-        //print background image, offset
-        //print items
-        //print entities spaced apart
-        //print entities, eventually at their coordinates, stretched/rotated, and sorted top to bottom
-        //add arrow buttons if ghost
-
-        //if cursor is inside entity box, highlight it
-
+        //remove entity from old room
+        delete GHOST.room[roomStart].entities[entity];
 
     },
+
+    buildRoom: function(room) {
+
+
+        //let room = GHOST.room[roomId];
+        let roomArray = [];
+
+        console.log(room.image);
+
+        //background image
+        roomArray[roomArray.length] = {x:0,y:-5.5,z:0,w:11,h:11,type:"bg",char:room.image}
+        
+        for (let i in room.items) {
+            let item = room.items[i];
+
+            roomArray[roomArray.length] = {x:item.x,y:item.y,z:0,w:1,h:1,type:"item",char:item.image}
+        }
+
+        for (let j in room.entities) {
+            let entity = room.entities[j];
+
+            roomArray[roomArray.length] = {x:entity.body.x,y:entity.body.y,z:0,w:3,h:2,type:"entity",char:entity.body.image}; //!!!eventually this will take from their body
+        }
+
+        //!!! should rooms have a possessable too?
+
+        //!!!add arrows if ghost
+
+        TILES.chunks["0,0"] = roomArray;
+
+    },
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     choice: function() {
         //10
