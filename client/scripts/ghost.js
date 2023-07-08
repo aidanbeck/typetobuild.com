@@ -494,7 +494,8 @@ const GHOST = {
                 GHOST.entity[entity].body.x = GHOST.room[door.to.room].items[door.to.id].x;
                 GHOST.entity[entity].body.y = GHOST.room[door.to.room].items[door.to.id].y;
                 
-                GHOST.buildRoom(GHOST.room[door.to.room]); //!!! only if entity is possessed by the player
+                GHOST.buildAbilitiesHtml('ghost');
+                GHOST.buildRoom();
             }
         
         },
@@ -512,8 +513,8 @@ const GHOST = {
             if (item.type == "item") {
                 GHOST.moveToInventory(roomStart,itemId,entity);
                 //!!!item.position = body's position. is this really needed?
-                GHOST.buildAbilitiesHtml('ghost'); //!!! only if entity is possessed by the player
-                GHOST.buildRoom(GHOST.room[roomStart]);
+                GHOST.buildAbilitiesHtml('ghost');
+                GHOST.buildRoom();
             }
             
         },
@@ -546,11 +547,47 @@ const GHOST = {
             //remove entity from old room
             //delete GHOST.room[roomStart].entities[entity];
 
-
+            GHOST.buildAbilitiesHtml('ghost');
+            GHOST.buildRoom();
 
         },
 
-        "pace": function() { //everyone
+        "pace": function(entityId) { //everyone
+            if (typeof entityId === 'undefined') {
+                entityId = "ghost";
+            }
+
+            
+
+            let entity = GHOST.entity[entityId];
+
+            let validCoordinates = [
+                {x:2,y:2},
+                {x:2,y:1},
+                {x:2,y:0},
+                {x:2,y:-1},
+                {x:2,y:-2},
+
+                {x:-2,y:2},
+                {x:-2,y:1},
+                {x:-2,y:0},
+                {x:-2,y:-1},
+                {x:-2,y:-2},
+
+                {x:-1,y:2},
+                {x:-1,y:-2},
+                {x:1,y:2},
+                {x:1,y:-2},
+            ]
+            
+            let randomSpot = validCoordinates[GHOST.random(0,validCoordinates.length-1)]; //!!! this all needs work
+            
+
+            entity.body.x = randomSpot.x;
+            entity.body.y = randomSpot.y;
+
+            GHOST.buildAbilitiesHtml('ghost');
+            GHOST.buildRoom();
 
         },
 
@@ -616,6 +653,10 @@ const GHOST = {
         },
     },
 
+    random(min, max) { // min and max included 
+        return Math.floor(Math.random() * (max - min + 1) + min)
+    },
+
 
 
     setup: function() {
@@ -636,7 +677,7 @@ const GHOST = {
         GHOST.room.living.entities["priest"] = GHOST.entity.priest;
         GHOST.room.living.items["fromFamily"] = new GHOST.item.door(-2,0,"fromFamily","living","family","fromLiving",false);
 
-        GHOST.buildRoom(GHOST.room.family);
+        GHOST.buildRoom();
         GHOST.buildAbilitiesHtml("ghost");
 
         //animations
@@ -671,6 +712,7 @@ const GHOST = {
 
     buildRoom: function(room) { //!!! eventually this should just update the room the ghost is in, theres no reason to show any other room
 
+        room = GHOST.room[GHOST.entity.ghost.body.room];
 
         //let room = GHOST.room[roomId];
         let roomArray = [];
