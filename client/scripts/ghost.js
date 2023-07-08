@@ -2,17 +2,29 @@
 
 const GHOST = {
     
+    //CONSTRUCTIONS
+
     //ghosts, anything possessable
     entity: {
 
-        door: function() {
-            this.id = "default"
+        door: function(id,toRoom,toId,isBarricaded) { //there will be multiple doors, so it will be a function
+            this.id = id;
             this.to = {
-                id: "defaultTo",
-                room: "defaultRoom"
+                room: toRoom,
+                id: toId,
             }
-            this.isBarricaded = false;
+            this.isBarricaded = isBarricaded;
         },
+
+        //piano
+        //vacuum cleaner
+        //spider web
+        //bloody
+        //needle
+        //thunder/lightning
+        //alone
+        //trapped
+        //germs
         
         "ghost": {
             name: "The Ghost",
@@ -28,6 +40,7 @@ const GHOST = {
             relationships: [],
             actions: [],
             ability: "",
+            isPossessed: false
         },
 
         "jock": {
@@ -39,16 +52,17 @@ const GHOST = {
             goal: "",
             relationships: [],
             actions: [],
-            ability: "kill",
+            ability: "kill", //break barricades
+            isPossessed: false
         },
 
 
         //trapper
-        //security
-        //dog
-        //hunter
-        //shortcut
-        //priest
+        //security - kill, accurate
+        //dog = kill, smell adjacent rooms
+        //hunter - detects ghost in room, lie/gain trust
+        //shortcut - move through small spaces
+        //priest - prevents posession in room
 
     },
 
@@ -77,13 +91,40 @@ const GHOST = {
 
     item: {
 
+        board: function(id) { //there could be multiple boards, so it is a function
+            this.id = id;
+            this.name = "Wooden Board";
+            this.action = "barricade"; //!!! should barricade be an ability function?
+        },
+        "atticKey": {
+            name: "Attic Key", //!!! should it be named something more obscure?
+            action: "unlockAttic" //!!! ability function?
+        },
+        "basementKey": {
+            name: "Basement Key",
+            action: "unlockBasement"
+        },
+        "book": {
+            name: "Necronomicon",
+            action: "intruct" //cant be used by ghost?
+        }
+
+        //gun
+        //totem of revival
+
     },
+
+
+
+
 
     setup: function() {
 
         //add ghost and witch to family room
         GHOST.room.family.entities["ghost"] = GHOST.entity.ghost;
         GHOST.room.family.entities["witch"] = GHOST.entity.witch;
+        GHOST.room.family.entities["jock"] = GHOST.entity.jock;
+        GHOST.room.living.items["basementKey"] = GHOST.item.basementKey;
     
         GHOST.logRooms();
     },
@@ -99,10 +140,13 @@ const GHOST = {
                 console.log(roomEntities[j].name);
             }
 
+            let roomItems = rooms[i].items;
+            for (let a in roomItems) {
+                console.log(roomItems[a].name);
+            }
+
         }
 
-        
-        
     },
 
     moveToRoom: function(roomStart,roomEnd,entity) {
@@ -119,4 +163,19 @@ const GHOST = {
     
     },
 
+    renderRoom: function (room) {
+        //print background image, offset
+        //print items
+        //print entities spaced apart
+        //print entities, eventually at their coordinates, stretched/rotated, and sorted top to bottom
+        //add arrow buttons if ghost
+
+        //if cursor is inside entity box, highlight it
+
+
+    },
+
 }
+
+
+GHOST.setup();

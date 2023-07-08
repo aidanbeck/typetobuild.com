@@ -3,15 +3,21 @@ LOGICAL
 ✅-Room constructions
 ✅-log rooms
 ✅-move entity between rooms
+✅-is possessed
+✅-Item constructions
 
--Item constructions
+-abilities functions (items are added abilities)
+-select objects
+
 -Decisions array, entities make choices
 -Game tick system, entities interact
 
 VISUAL
 ✅-Temp room list render. Console.log?
 -load new dust textures
--Create voxel room render
+
+-Create visual room render
+-create word bubbles
 -Create buttons
 
 ENGINE
@@ -23,5 +29,5 @@ ENGINE
 ✅Disable outlines
 ✅Disable tutorial
 ✅Disable mouselook
+✅Disable zooming
 Fix socket console msg
-Disable zooming
