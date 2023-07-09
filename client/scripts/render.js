@@ -238,6 +238,8 @@ const RENDER = {
             degrees = 90 + RENDER.getLineAngle({x:0,y:0},canvasCoordinate);
         }
 
+
+
         //save canvas data
         context.save();
         
@@ -252,15 +254,44 @@ const RENDER = {
             canvasCoordinate.x,
             canvasCoordinate.y
         );
+
+        //CREATE SPEECH BUBBLE
+        let fsize = 20 + tile.quoteCooldown/2;
+        context.font = fsize + "px Arial";
+        context.fillStyle = tile.color;
+        const half = context.measureText(tile.quote).width / 2;
+
+        let speechX = canvasCoordinate.x/2-half;
+
+        //!!! this doesn't work, the idea is to keep the text inside the visible space
+        if (speechX < 0-worldCanvas.width/2) {
+            console.log(speechX);
+            speechX = 0;
+        }
+
+        if (tile.quoteCooldown > 0) {
+            
+            context.fillText(
+                tile.quote,
+                speechX,
+                canvasCoordinate.y
+            )
+            
+            tile.quoteCooldown -= 1;
+        }
+
         
         //rotate the screen
         context.rotate((degrees)*Math.PI/180);
+        
+
 
         //undo translation
         context.translate(
             -canvasCoordinate.x,
             -canvasCoordinate.y
         );
+        
 
         //draw depth image
         context.drawImage(

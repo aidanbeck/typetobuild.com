@@ -127,13 +127,26 @@ const GLOGIC = {
                 entity = "ghost";
             }
 
-            const quotes = GDATA.entity[entity].dialouge;
+            //dialouges:
+            //currentQuote:
+            //quoteCooldown: 0
+            // talkStats: {
+            //     ownFear: 0,
+            //     otherFear: 0,
+            //     topic: 0,
+            //     lore: 0,
+            //     confident: true
+            // },
 
-            const line = quotes[GLOGIC.random(0,quotes.length-1)]; //!!! cases to handle variables & goals. stats based on how often they speak, and when they do, what about.
+            const dialouges = GDATA.entity[entity].dialouge;
+            //
+
+            const line = dialouges[GLOGIC.random(0,dialouges.length-1)]; //!!! cases to handle variables & goals. stats based on how often they speak, and when they do, what about.
 
             //!!! alternate lines for if they know a ghost is listening
 
-            console.log(entity + ": " + line); //!!!word bubble & color
+            GDATA.entity[entity].currentQuote = line;
+            GDATA.entity[entity].quoteCooldown = line.length;
 
         },
 
@@ -312,7 +325,7 @@ const GLOGIC = {
         GLOGIC.buildAbilitiesHtml("ghost");
 
         //animations
-        //window.requestAnimationFrame(GLOGIC.animate);
+        window.requestAnimationFrame(GLOGIC.animate);
     },
 
     moveToRoom: function(roomStart,roomEnd,entity) {
@@ -363,7 +376,7 @@ const GLOGIC = {
         for (let j in room.entities) {
             let entity = room.entities[j];
 
-            roomArray[roomArray.length] = {x:entity.body.x,y:entity.body.y,z:0,w:3,h:2,type:"entity",char:entity.body.image}; //!!!eventually this will take from their body
+            roomArray[roomArray.length] = {x:entity.body.x,y:entity.body.y,z:0,w:3,h:2,type:"entity",char:entity.body.image,color:entity.color,quote:entity.currentQuote,quoteCooldown:entity.quoteCooldown};
         }
 
         //!!! should rooms have a possessable too?
@@ -420,7 +433,15 @@ const GLOGIC = {
         if (previousTimeStamp !== timeStamp) {
           // Math.min() is used here to make sure the element stops at exactly 200px
           const count = Math.min(0.1 * elapsed, 200);
-          TILES.chunks["0,0"][1].x += 0.05;
+          
+        //   TILES.chunks["0,0"][1].y -= 0.01;
+        //   TILES.chunks["0,0"][1].x -= 0.01;
+            
+          GDATA.entity.ghost.body.x -= 0.01;
+          GDATA.entity.ghost.body.y -= 0.01;
+          GLOGIC.buildRoom();
+        
+
           if (count === 200) done = true;
         }
       

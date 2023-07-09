@@ -211,12 +211,21 @@ const GDATA = {
             relationships: [],
 
             color: "#51ba8f",
+            currentQuote: "test",
+            quoteCooldown: 50,
             dialouge: [
                 "whooOOooO",
                 "HwooOOoOooo",
                 "BoOOOoOOooo",
                 "BOO!",
             ],
+            talkStats: {
+                ownFear: 0,
+                otherFear: 0,
+                topic: 0,
+                lore: 0,
+                confident: true
+            },
 
             body: {
                 room: "foyer",
@@ -255,11 +264,20 @@ const GDATA = {
             relationships: [],
 
             color: "#494182",
+            currentQuote:"",
+            quoteCooldown: 0,
             dialouge: [
                 "This house really fits my aesthetic.",
-        		"I’ve spent months preparing for this.",
+        		"I've spent months preparing for this.",
                 "Tonight has to go perfectly."
             ],
+            talkStats: {
+                ownFear: 0,
+                otherFear: 0,
+                topic: 0,
+                lore: 0,
+                confident: true
+            },
 
             body: {
                 room: "living",
@@ -302,11 +320,20 @@ const GDATA = {
             relationships: [],
 
             color: "#293f21",
+            currentQuote:"",
+            quoteCooldown: 0,
             dialouge: [
                 "I just want to trap a ghost!",
 		        "This ghost better watch out for my traps!",
 		        "Solving mysteries and building traps!"
             ],
+            talkStats: {
+                ownFear: 0,
+                otherFear: 0,
+                topic: 0,
+                lore: 0,
+                confident: true
+            },
 
             body: {
                 room: "family",
@@ -349,11 +376,20 @@ const GDATA = {
             relationships: [],
 
             color: "#2b4e95",
+            currentQuote:"",
+            quoteCooldown: 0,
             dialouge: [
                 "Did I leave the door unlocked?",
 		        "These kids are in over their heads.",
 		        "This place is off limits for a reason."
             ],
+            talkStats: {
+                ownFear: 0,
+                otherFear: 0,
+                topic: 0,
+                lore: 0,
+                confident: true
+            },
 
             body: {
                 room: "living",
@@ -396,11 +432,20 @@ const GDATA = {
             relationships: [],
 
             color: "#F8c53a",
+            currentQuote:"",
+            quoteCooldown: 0,
             dialouge: [
                 "I've spent so long looking for proof!",
                 "No one is gonna believe this.",
                 "A real ghost! I can't believe it."
             ],
+            talkStats: {
+                ownFear: 0,
+                otherFear: 0,
+                topic: 0,
+                lore: 0,
+                confident: true
+            },
 
             body: {
                 room: "family",
@@ -443,6 +488,8 @@ const GDATA = {
             relationships: [],
 
             color: "#3a2f24",
+            currentQuote:"",
+            quoteCooldown: 0,
             dialouge: [
                 "Bark!",
                 "Woof!",
@@ -450,6 +497,13 @@ const GDATA = {
                 "Arf!",
                 "Grrr..."
             ],
+            talkStats: {
+                ownFear: 0,
+                otherFear: 0,
+                topic: 0,
+                lore: 0,
+                confident: true
+            },
 
             body: {
                 room: "family",
@@ -492,11 +546,20 @@ const GDATA = {
             relationships: [],
 
             color: "#e27285",
+            currentQuote:"",
+            quoteCooldown: 0,
             dialouge: [
                 "Gimme a G! Gimme an H! Gimme an O! ...Not the time?",
                 "The Hunter said there was a ghost here, but I didn't think it was really true.",
                 "We're safe here, right?"
             ],
+            talkStats: {
+                ownFear: 0,
+                otherFear: 0,
+                topic: 0,
+                lore: 0,
+                confident: true
+            },
 
             body: {
                 room: "family",
@@ -539,11 +602,20 @@ const GDATA = {
             relationships: [],
 
             color: "#801f1",
+            currentQuote:"",
+            quoteCooldown: 0,
             dialouge: [
                 "I hope once this ghost is gone my nightmares will go away.",
                 "I'll start playing better when I stop having these nightmares.",
                 "I can't wait to get out of here and back on the field."
             ],
+            talkStats: {
+                ownFear: 0,
+                otherFear: 0,
+                topic: 0,
+                lore: 0,
+                confident: true
+            },
 
             body: {
                 room: "family",
@@ -586,11 +658,20 @@ const GDATA = {
             relationships: [],
 
             color: "#050403",
+            currentQuote:"",
+            quoteCooldown: 0,
             dialouge: [
                 "I will end your torment!",
 		        "These children need to find god.",
 		        "If I am to rest, this evil must be vanquished!"
             ],
+            talkStats: {
+                ownFear: 0,
+                otherFear: 0,
+                topic: 0,
+                lore: 0,
+                confident: true
+            },
 
             body: {
                 room: "living",

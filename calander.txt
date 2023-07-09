@@ -23,8 +23,9 @@
 ✅Disable zooming
 ✅using doors sets your coordinates properly
 ✅first floor
-
-⭐Build world
+✅Build world
+✅Removed debug door textures
+✅Visual speech
 
 ⭐special abilities
 -strength
@@ -65,9 +66,9 @@ Details
 -tutorial
 
 
-Annoucement System, objective, guard, barricade/trap
+Annoucement System: objective, guard, barricade/trap
 Haunting
-Visual speech
+
 place items / create unique items
 Select object
 pacing animation
@@ -82,6 +83,7 @@ POLISH
 -widescreen & 4k support
 -Fix socket console msg
 -Disable typing
+-keep word bubbles in bounds
 
 
 
