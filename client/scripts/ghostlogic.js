@@ -238,10 +238,35 @@ const GLOGIC = {
         GDATA.room.foyer.items["fromDining"] = new GDATA.item.door(2,0,"fromDining","foyer","dining","fromFoyer",false);
         
         //living
+        GDATA.room.living.items["fromFoyer"] = new GDATA.item.door(2,-2,"fromFoyer","living","foyer","fromLiving",false);
+        GDATA.room.living.items["fromGarage"] = new GDATA.item.door(-2,2,"fromGarage","living","garage","fromLiving",false);
+        GDATA.room.living.items["fromHall"] = new GDATA.item.door(2,2,"fromHall","living","hall","fromLiving",false);
+
+        //garage
+        GDATA.room.garage.items["fromLiving"] = new GDATA.item.door(2,2,"fromLiving","garage","living","fromGarage",false);
+
+        //dining
+        GDATA.room.dining.items["fromFoyer"] = new GDATA.item.door(2,0,"fromFoyer","dining","foyer","fromDining",false);
+        GDATA.room.dining.items["fromHall"] = new GDATA.item.door(2,0,"fromHall","dining","hall","fromDining",false);
+        GDATA.room.dining.items["fromKitchen"] = new GDATA.item.door(2,0,"fromKitchen","dining","kitchen","fromDining",false);
+
+        //hall
+        //!!! upstairs & basement
+        GDATA.room.hall.items["fromFoyer"] = new GDATA.item.door(0,-2,"fromFoyer","hall","foyer","fromHall",false);
+        GDATA.room.hall.items["fromLiving"] = new GDATA.item.door(-2,-2,"fromLiving","hall","living","fromHall",false);
+        GDATA.room.hall.items["fromDining"] = new GDATA.item.door(2,-2,"fromDining","hall","dining","fromHall",false);
+        GDATA.room.hall.items["fromYard"] = new GDATA.item.door(0,2,"fromYard","hall","yard","fromHall",false);
+
+        //kitchen
+        GDATA.room.kitchen.items["fromDining"] = new GDATA.item.door(2,-2,"fromDining","kitchen","dining","fromKitchen",false);
+        GDATA.room.kitchen.items["fromYard"] = new GDATA.item.door(-2,2,"fromYard","kitchen","yard","fromKitchen",false);
+
+        //yard
+        GDATA.room.yard.items["fromHall"] = new GDATA.item.door(-2,-2,"fromHall","yard","hall","fromYard",false);
+        GDATA.room.yard.items["fromKitchen"] = new GDATA.item.door(2,-2,"fromKitchen","yard","kitchen","fromYard",false);
 
 
         //new GDATA.item.door(-2,-2,id,startRoom,endRoom,toId,false);
-
 
         // GDATA.room.family.entities["trapper"] = GDATA.entity.trapper;
         // GDATA.room.family.entities["hunter"] = GDATA.entity.hunter;

@@ -45,7 +45,7 @@ const GDATA = {
             ],
 
             body: {
-                room: "family",
+                room: "foyer",
                 x: 2,
                 y: 1,
                 image: "Ghost",
@@ -453,7 +453,7 @@ const GDATA = {
         },
         "living": {
             id: "living",
-            image: "living",
+            image: "livingroom",
             items: [],
             entities: []
         },
