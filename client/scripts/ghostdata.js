@@ -4,27 +4,201 @@ const GDATA = {
     
     phobia: {
         
-        //fears:
-        //alone
-        //spiders
-        //blood (coffin)
-        //lightning (window)
-        //knives
-        //needles
-        //noises (lightning, vaccum, clock, piano, pans)
-        //fire (stove, fireplace)
-        //trapped
-        //dead bodies
-        //germs
+        "alone": {
+            quote: {
+                self: "Don’t you dare leave me alone in here!",
+                other1: "Someone stick by ",
+                other2: ", I don’t think they can handle being alone.",
+            }
+            //if in a room by themself for more than 10 seconds
+        },
+        "needles": {
+            quote: {
+                self: "Yuck! I bet people have been doing drugs in here and leaving the needles behind.",
+                other1: "I thought I was a scaredy cat, but ",
+                other2: " can't even handle needles!",
+            }
+            //use needle item, or just it on ground
+        },
+        "trapped": {
+            quote: {
+                self: "I for one don't want to be stuck in this creepy old building!",
+                other1: "",
+                other2: " has been making sure none of the doors lock behind us.",
+            }
+            //inside a trap, barricaded in a room.
+        },
+        "body": {
+            quote: {
+                self: "None of you better die! I don't know if I could handle seeing a dead body right now.",
+                other1: "Make sure ",
+                other2: " does't see the grave, they hate dead bodies.",
+            }
+            //grave item, encounter dead body
+        },
+
+
+        "spiders": {
+            quote: {
+                self: "I'm out of here if I see even one spider.",
+                other1: "Don't tell ",
+                other2: ", but this place is crawling with spiders!",
+            }
+            //web1 haunt, web2 haunt
+        },
+        "blood": {
+            quote: {
+                self: "If this goes south and you start bleeding, I don't want to see it.",
+                other1: "Ow! I just cut myself on a nail! Don't tell ",
+                other2: ".",
+            }
+            //mirror haunt, coffin haunt
+        },
+        "lightning": { //WB
+            quote: {
+                self: "One mississippi, two mississippi, three mississippi… only three miles away.",
+                other1: "We picked a bad night for this, ",
+                other2: " can't focus when it's storming.",
+            }
+            //window1 haunt, window2 haunt, window3 haunt
+        },
+        "knives": {
+            quote: {
+                self: "This is the type of place where people get stabbed.",
+                other1: "I'm gonna keep my pocket knife in my pocket, for ",
+                other2: "'s sake.",
+            }
+            //knives1 haunt, knives2 haunt
+        },
+        "noises": {
+            quote: {
+                self: "Don't make sudden noises, I'm already scared enough as is.",
+                other1: "Talk quietly around ",
+                other2: ", They’ll freak out at any sudden noises.",
+            }
+            //vaccum1 haunt, vaccum2 haunt, clock haunt, piano haunt, pans haunt, toilet haunt
+        },
+        "fire": {
+            quote: {
+                self: "We're all doomed, this place is begging to go up in flames.",
+                other1: "",
+                other2: " keeps talking about how easily old buildings like this go up in flames.",
+            }
+            //stove haunt, fireplace haunt
+        },
+        "germs": {
+            quote: {
+                self: "This place is so gross! I just know I'm gonna get sick.",
+                other1: "",
+                other2: " made me put hand sanitizer on before we came in...",
+            }
+            //trash1 haunt, trash2 haunt
+        }
+
     },
 
     goal: {
+
+        //shovel > grave
+        
+        //picture frame
+        
+        //Basement Key > Attic Key > Attic 
+        //               Heart 
+        
+        holder: "witch",
+
+        //? Witch gives you goal > You accomplish goal > You Seek Witch > Witch gives you new goal
+        
+        //!!!what happens when a goal gets un-accomplished?
+        //!!!what happens when a goal gets accomplished but not everyone knows?
+        
+        "witch": {
+            floor: false,
+            accomplished: false,
+            dialouge:[
+                "Have you seen the Witch recently?",
+                "Where did the Witch go?",
+                "I wonder if the Witch needs me to do anything."
+            ]
+        },
+        "picture": {
+            floor: 1,
+            accomplished: false,
+            dialouge:[
+                "I wonder what he looked like, back when he was alive.",
+                "So we need a photograph for the ritual?",
+                "There has to be a picture around here somewhere."
+            ]
+        },
+        "shovel": {
+            accomplished: false,
+            floor: 1,
+            next: "grave",
+            dialouge: [
+                "This place feels like a maze.",
+                "Where would I keep my shovel if I were a ghost?",
+                "I said we should have brought a shovel, but now I'm stuck looking for one."
+            ]
+        },
+        "grave": {
+            floor: 1,
+            accomplished: false,
+            dialouge:[
+                "I hear this guy is buried in his own backyard. Weird.",
+                "I wish we could cast this spell without his corpse.",
+                "How do I get to the backyard again?"
+            ]
+        },
+
+        "basementKey": {
+            floor: 2,
+            accomplished: false,
+            dialouge:[
+                "I keep getting lost in here",
+                "Who locks their basement? They must have something to hide.",
+                "A key? That could be hidden under anything!",
+                "This is like finding a needle in a haystack.",
+                "How are we supposed to find a key in a house this big.",
+            ]
+        },
+        "atticKey": {
+            floor: 0,
+            accomplished: false,
+            dialouge:[
+                "I was told there's a pentagram in the attic. This must be some crazy spell.",
+                "So this guy locked his basement and attic, but not his front door?",
+                "We should map this place out, it might be easier to search that way."
+            ]
+        },
+        "heart": {
+            floor: 1,
+            accomplished: false,
+            dialouge:[
+                "What kind of guy keeps their heart in a jar?",
+                "So we need his heart to vanquish his soul?",
+                "This spell keeps getting weirder.",
+                "Yuck, a heart in a jar. I don't know if I even want to find it."
+            ]
+        },
+
+        "attic": {
+            //second floor
+            accomplished: false,
+            dialouge:[
+                "That ghost is gonna eat it!",
+                "Do we finally get to cast the spell?",
+                "It's almost over!"
+            ]
+        },
 
     },
 
     //ghosts, anything possessable
     entity: {
         
+        //!!!wrong body voice lines
+
         "ghost": {
             name: "The Ghost",
             phobia: "something",
@@ -36,7 +210,7 @@ const GDATA = {
             goals: [],
             relationships: [],
 
-            color: "",
+            color: "#51ba8f",
             dialouge: [
                 "whooOOooO",
                 "HwooOOoOooo",
@@ -80,11 +254,11 @@ const GDATA = {
             goals: [],
             relationships: [],
 
-            color: "",
+            color: "#494182",
             dialouge: [
-                "I've always loved places like this.",
-                "This is absolutely my aesthetic!",
-                "I can't wait for the ritual. I've been waiting for this all year!",
+                "This house really fits my aesthetic.",
+        		"I’ve spent months preparing for this.",
+                "Tonight has to go perfectly."
             ],
 
             body: {
@@ -127,9 +301,11 @@ const GDATA = {
             goals: [],
             relationships: [],
 
-            color: "",
+            color: "#293f21",
             dialouge: [
-                "BOO!",
+                "I just want to trap a ghost!",
+		        "This ghost better watch out for my traps!",
+		        "Solving mysteries and building traps!"
             ],
 
             body: {
@@ -172,9 +348,11 @@ const GDATA = {
             goals: [],
             relationships: [],
 
-            color: "",
+            color: "#2b4e95",
             dialouge: [
-                "BOO!",
+                "Did I leave the door unlocked?",
+		        "These kids are in over their heads.",
+		        "This place is off limits for a reason."
             ],
 
             body: {
@@ -217,9 +395,11 @@ const GDATA = {
             goals: [],
             relationships: [],
 
-            color: "",
+            color: "#F8c53a",
             dialouge: [
-                "BOO!",
+                "I've spent so long looking for proof!",
+                "No one is gonna believe this.",
+                "A real ghost! I can't believe it."
             ],
 
             body: {
@@ -262,12 +442,13 @@ const GDATA = {
             goals: [],
             relationships: [],
 
-            color: "",
+            color: "#3a2f24",
             dialouge: [
                 "Bark!",
                 "Woof!",
+                "Woof Woof!",
                 "Arf!",
-                "Grrr...",
+                "Grrr..."
             ],
 
             body: {
@@ -310,9 +491,11 @@ const GDATA = {
             goals: [],
             relationships: [],
 
-            color: "",
+            color: "#e27285",
             dialouge: [
-                "BOO!",
+                "Gimme a G! Gimme an H! Gimme an O! ...Not the time?",
+                "The Hunter said there was a ghost here, but I didn't think it was really true.",
+                "We're safe here, right?"
             ],
 
             body: {
@@ -355,9 +538,11 @@ const GDATA = {
             goals: [],
             relationships: [],
 
-            color: "",
+            color: "#801f1",
             dialouge: [
-                "BOO!",
+                "I hope once this ghost is gone my nightmares will go away.",
+                "I'll start playing better when I stop having these nightmares.",
+                "I can't wait to get out of here and back on the field."
             ],
 
             body: {
@@ -400,9 +585,11 @@ const GDATA = {
             goals: [],
             relationships: [],
 
-            color: "",
+            color: "#050403",
             dialouge: [
-                "BOO!",
+                "I will end your torment!",
+		        "These children need to find god.",
+		        "If I am to rest, this evil must be vanquished!"
             ],
 
             body: {
