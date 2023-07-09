@@ -293,9 +293,9 @@ const GDATA = {
                     //{}
 
                     //everyone
-                    {ability:"useDoor", chance:0, hasButton: false},
+                    {ability:"useDoor", chance:10, hasButton: false},
                     {ability:"pace", chance:50, hasButton: false},
-                    {ability:"pickupItem", chance:0, hasButton: false},
+                    {ability:"pickupItem", chance:65, hasButton: false},
                     {ability:"speak", chance:5, hasButton: false},
                     {ability:"implore", chance:10, hasButton: false},
 
@@ -349,9 +349,9 @@ const GDATA = {
                     //{}
 
                     //everyone
-                    {ability:"useDoor", chance:0, hasButton: false},
+                    {ability:"useDoor", chance:40, hasButton: false},
                     {ability:"pace", chance:50, hasButton: false},
-                    {ability:"pickupItem", chance:0, hasButton: false},
+                    {ability:"pickupItem", chance:15, hasButton: false},
                     {ability:"speak", chance:20, hasButton: false},
                     {ability:"implore", chance:10, hasButton: false},
 
@@ -405,7 +405,7 @@ const GDATA = {
                     //{}
 
                     //everyone
-                    {ability:"useDoor", chance:0, hasButton: false},
+                    {ability:"useDoor", chance:75, hasButton: false},
                     {ability:"pace", chance:50, hasButton: false},
                     {ability:"pickupItem", chance:0, hasButton: false},
                     {ability:"speak", chance:15, hasButton: false},
@@ -461,9 +461,9 @@ const GDATA = {
                     //{}
 
                     //everyone
-                    {ability:"useDoor", chance:0, hasButton: false},
+                    {ability:"useDoor", chance:20, hasButton: false},
                     {ability:"pace", chance:50, hasButton: false},
-                    {ability:"pickupItem", chance:0, hasButton: false},
+                    {ability:"pickupItem", chance:35, hasButton: false},
                     {ability:"speak", chance:20, hasButton: false},
                     {ability:"implore", chance:10, hasButton: false},
 
@@ -519,7 +519,7 @@ const GDATA = {
                     //{}
 
                     //everyone
-                    {ability:"useDoor", chance:0, hasButton: false},
+                    {ability:"useDoor", chance:15, hasButton: false},
                     {ability:"pace", chance:50, hasButton: false},
                     {ability:"pickupItem", chance:0, hasButton: false},
                     {ability:"speak", chance:20, hasButton: false},
@@ -575,9 +575,9 @@ const GDATA = {
                     //{}
 
                     //everyone
-                    {ability:"useDoor", chance:0, hasButton: false},
+                    {ability:"useDoor", chance:25, hasButton: false},
                     {ability:"pace", chance:50, hasButton: false},
-                    {ability:"pickupItem", chance:0, hasButton: false},
+                    {ability:"pickupItem", chance:35, hasButton: false},
                     {ability:"speak", chance:20, hasButton: false},
                     {ability:"implore", chance:10, hasButton: false},
 
@@ -631,9 +631,9 @@ const GDATA = {
                     //{}
 
                     //everyone
-                    {ability:"useDoor", chance:0, hasButton: false},
+                    {ability:"useDoor", chance:35, hasButton: false},
                     {ability:"pace", chance:50, hasButton: false},
-                    {ability:"pickupItem", chance:0, hasButton: false},
+                    {ability:"pickupItem", chance:35, hasButton: false},
                     {ability:"speak", chance:10, hasButton: false},
                     {ability:"implore", chance:10, hasButton: false},
 
@@ -687,9 +687,9 @@ const GDATA = {
                     //{}
 
                     //everyone
-                    {ability:"useDoor", chance:0, hasButton: false},
+                    {ability:"useDoor", chance:10, hasButton: false},
                     {ability:"pace", chance:50, hasButton: false},
-                    {ability:"pickupItem", chance:0, hasButton: false},
+                    {ability:"pickupItem", chance:35, hasButton: false},
                     {ability:"speak", chance:15, hasButton: false},
                     {ability:"implore", chance:10, hasButton: false},
 
