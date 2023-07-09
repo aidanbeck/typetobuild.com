@@ -674,6 +674,26 @@ const GDATA = {
             items: [],
             entities: []
         },
+
+        //BASEMENT
+        "basementRoom1": {
+            id: "basementRoom1",
+            image: "basementRoom1",
+            items: [],
+            entities: []
+        },
+        "basementRoom2": {
+            id: "basementRoom2",
+            image: "basementRoom2",
+            items: [],
+            entities: []
+        },
+        "basementRoom3": {
+            id: "basementRoom3",
+            image: "basementRoom3",
+            items: [],
+            entities: []
+        },
         
 
     },

@@ -24,6 +24,7 @@
 ✅using doors sets your coordinates properly
 ✅first floor
 
+⭐Build world
 
 ⭐special abilities
 -strength
@@ -66,7 +67,6 @@ Details
 Annoucement System, objective, guard, barricade/trap
 Haunting
 Visual speech
-Build world
 place items / create unique items
 Select object
 pacing animation

@@ -167,7 +167,7 @@ const GLOGIC = {
             if (typeof entity === 'undefined') {
                 entity = "ghost";
             }
-            
+
             //entity.isAlive = false;
 
         },
@@ -232,6 +232,7 @@ const GLOGIC = {
 
         //foyer
         GDATA.room.foyer.entities["ghost"] = GDATA.entity.ghost;
+
         GDATA.room.foyer.items["fromLiving"] = new GDATA.item.door(-2,0,"fromLiving","foyer","living","fromFoyer",false);
         GDATA.room.foyer.items["fromHall"] = new GDATA.item.door(0,2,"fromHall","foyer","hall","fromFoyer",false);
         GDATA.room.foyer.items["fromDining"] = new GDATA.item.door(2,0,"fromDining","foyer","dining","fromFoyer",false);
@@ -250,7 +251,8 @@ const GLOGIC = {
         GDATA.room.dining.items["fromKitchen"] = new GDATA.item.door(2,0,"fromKitchen","dining","kitchen","fromDining",false);
 
         //hall
-        //!!! upstairs & basement
+        //!!! upstairs
+        GDATA.room.hall.items["fromBasement1"] = new GDATA.item.door(-2,0,"fromBasement1","hall","basementRoom1","fromHall",false); //!!! should be locked
         GDATA.room.hall.items["fromFoyer"] = new GDATA.item.door(0,-2,"fromFoyer","hall","foyer","fromHall",false);
         GDATA.room.hall.items["fromLiving"] = new GDATA.item.door(-2,-2,"fromLiving","hall","living","fromHall",false);
         GDATA.room.hall.items["fromDining"] = new GDATA.item.door(2,-2,"fromDining","hall","dining","fromHall",false);
@@ -265,22 +267,28 @@ const GLOGIC = {
         GDATA.room.yard.items["fromKitchen"] = new GDATA.item.door(2,-2,"fromKitchen","yard","kitchen","fromYard",false);
 
 
-        //new GDATA.item.door(-2,-2,id,startRoom,endRoom,toId,false);
+        //--BASEMENT--
+        //basementRoom1
+        GDATA.room.basementRoom1.items["fromHall"] = new GDATA.item.door(2,2,"fromHall","basementRoom1","hall","fromBasement1",false); //!!! should be locked
+        GDATA.room.basementRoom1.items["fromBasement2"] = new GDATA.item.door(2,-2,"fromBasement2","basementRoom1","basementRoom2","fromBasement1",false);
+        GDATA.room.basementRoom1.items["fromBasement3"] = new GDATA.item.door(2,0,"fromBasement3","basementRoom1","basementRoom3","fromBasement1",false);
+        //basementRoom2
+        GDATA.room.basementRoom2.items["fromBasement1"] = new GDATA.item.door(2, 2,"fromBasement1","basementRoom2","basementRoom1","fromBasement2",false);
+        GDATA.room.basementRoom2.items["fromBasement3"] = new GDATA.item.door(2, 1,"fromBasement3","basementRoom2","basementRoom3","fromBasement2",false);
+        //basementRoom3
+        GDATA.room.basementRoom3.items["fromBasement1"] = new GDATA.item.door(-2, 1,"fromBasement1","basementRoom3","basementRoom1","fromBasement3",false);
+        GDATA.room.basementRoom3.items["fromBasement2"] = new GDATA.item.door(-2, -1,"fromBasement2","basementRoom3","basementRoom2","fromBasement3",false);
 
-        // GDATA.room.family.entities["trapper"] = GDATA.entity.trapper;
-        // GDATA.room.family.entities["hunter"] = GDATA.entity.hunter;
-        // GDATA.room.family.entities["dog"] = GDATA.entity.dog;
-        // GDATA.room.family.entities["cheerleader"] = GDATA.entity.cheerleader;
-        // GDATA.room.family.entities["jock"] = GDATA.entity.jock;
-
-        //GDATA.room.family.items["basementKey"] = GDATA.item.basementKey;
-        
-        
+        // GDATA.room.living.entities["trapper"] = GDATA.entity.trapper;
+        // GDATA.room.living.entities["hunter"] = GDATA.entity.hunter;
+        // GDATA.room.living.entities["dog"] = GDATA.entity.dog;
+        // GDATA.room.living.entities["cheerleader"] = GDATA.entity.cheerleader;
+        // GDATA.room.living.entities["jock"] = GDATA.entity.jock;
         // GDATA.room.living.entities["witch"] = GDATA.entity.witch;
         // GDATA.room.living.entities["security"] = GDATA.entity.security;
         // GDATA.room.living.entities["priest"] = GDATA.entity.priest;
-        // GDATA.room.living.items["fromFamily"] = new GDATA.item.door(-2,0,"fromFamily","living","family","fromLiving",false);
-
+        // GDATA.room.living.items["basementKey"] = GDATA.item.basementKey;
+        
         GLOGIC.buildRoom();
         GLOGIC.buildAbilitiesHtml("ghost");
 
