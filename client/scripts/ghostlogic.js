@@ -299,8 +299,8 @@ const GLOGIC = {
         GDATA.room.dining.items["fromKitchen"] = new GDATA.item.door(1,2,"fromKitchen","dining","kitchen","fromDining",false);
 
         //hall
-        GDATA.room.hall.items["fromBasement1"] = new GDATA.item.door(-2,0,"fromBasement1","hall","basementRoom1","fromHall",false); //!!!basement should be locked
-        GDATA.room.hall.items["fromStairwell"] = new GDATA.item.door(0,2,"fromStairwell","hall","stairwell","fromHall",false);
+        GDATA.room.hall.items["fromBasement1"] = new GDATA.item.door(-1,0,"fromBasement1","hall","basementRoom1","fromHall",false); //!!!basement should be locked
+        GDATA.room.hall.items["fromStairwell"] = new GDATA.item.door(0,1,"fromStairwell","hall","stairwell","fromHall",false);
         GDATA.room.hall.items["fromFoyer"] = new GDATA.item.door(-1,-2,"fromFoyer","hall","foyer","fromHall",false);
         GDATA.room.hall.items["fromLiving"] = new GDATA.item.door(-2,-1,"fromLiving","hall","living","fromHall",false);
         GDATA.room.hall.items["fromDining"] = new GDATA.item.door(1,-2,"fromDining","hall","dining","fromHall",false);
@@ -330,7 +330,7 @@ const GLOGIC = {
 
         //--UPSTAIRS--
         //stairwell
-        GDATA.room.stairwell.items["fromHall"] = new GDATA.item.door(0,2,"fromHall","stairwell","hall","fromStairwell",false);
+        GDATA.room.stairwell.items["fromHall"] = new GDATA.item.door(0,1,"fromHall","stairwell","hall","fromStairwell",false);
         GDATA.room.stairwell.items["fromBedroom"] = new GDATA.item.door(0,-2,"fromBedroom","stairwell","bedroom","fromStairwell",false);
         GDATA.room.stairwell.items["fromStudy"] = new GDATA.item.door(2,0,"fromStudy","stairwell","study","fromStairwell",false);
         //bedroom
