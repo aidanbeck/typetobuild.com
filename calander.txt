@@ -22,39 +22,44 @@
 ✅Disable mouselook
 ✅Disable zooming
 ✅using doors sets your coordinates properly
+✅first floor
 
 ⭐
 ABILITIES
--floating
+
 -special abilities
 -item abilities
 -passive abilities
-
--polish pacing
--polish entering room
+-pacing animation
 
 AI
 -Decisions, tick system.
 -goals
 -phobias
+-dialouge
 
 -pathfinding?
 -on setup, randomize everyone's fears
 
 PLAYER
 -select objects
--Create float buttons
 -only display visible buttons
 -create word bubbles
 
 WORLD
--build rooms, put items in their places
+
+-basement
+-attic
+-second floor
+-items
 
 POLISH
+-enter room fadeout/in
 -align canvas to center
 -widescreen & 4k support
 -Fix socket console msg
 -Disable typing
+-floating
 
 ART
 ✅Character sprites

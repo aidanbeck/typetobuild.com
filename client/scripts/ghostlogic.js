@@ -177,6 +177,8 @@ const GLOGIC = {
             //ekse if ghostposessing
                 //detected!
 
+            //!!!write voice lines
+
         },
 
         "useShortcut": function() { //cheerleader
@@ -222,11 +224,6 @@ const GLOGIC = {
 
         },
     },
-
-    random(min, max) { // min and max included 
-        return Math.floor(Math.random() * (max - min + 1) + min)
-    },
-
 
 
     setup: function() {
@@ -402,7 +399,11 @@ const GLOGIC = {
             window.requestAnimationFrame(GLOGIC.animate);
           }
         }
-      }
+    },
+
+    random(min, max) { // min and max included 
+        return Math.floor(Math.random() * (max - min + 1) + min)
+    }
 
 }
 
