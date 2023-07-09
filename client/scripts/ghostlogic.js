@@ -10,14 +10,8 @@ const GLOGIC = {
 
 
             if (typeof doorId === 'undefined') {
-                // doorId = prompt("doorId");
-                // entity = "ghost";
-                
-
                 doorId = CURSOR.lastSelect.id;
                 entity = "ghost";
-
-                console.log(doorId);
             }
 
             const roomStart = GDATA.entity[entity].body.room;
@@ -41,7 +35,7 @@ const GLOGIC = {
         "pickupItem": function (itemId,entity) { //everyone, priority
 
             if (typeof itemId === 'undefined') {
-                itemId = prompt("item");
+                itemId = CURSOR.lastSelect.name;
                 entity = "ghost";
             }
 
@@ -59,7 +53,8 @@ const GLOGIC = {
 
         "possess": function(bodyStolen,bodyStealer) { //only undead. NPCS can only possess empty hosts?
             if (typeof bodyStolen === 'undefined') {
-                bodyStolen = prompt("bodyStolen");
+                bodyStolen = CURSOR.lastSelect.id;
+                console.log(bodyStolen);
                 bodyStealer = "ghost";
             }
 
@@ -165,7 +160,7 @@ const GLOGIC = {
         "implore": function(implorer,speaker) { //only player or close relationships //!!! 0% chance, or chance with condition?
 
             if (typeof implorer === 'undefined') {
-                speaker = prompt("speaker");
+                speaker = CURSOR.lastSelect.name;
                 implorer = "ghost";
             }
 
@@ -178,7 +173,7 @@ const GLOGIC = {
         "strength": function(entity) { //jock
 
             if (typeof entity === 'undefined') {
-                entity = prompt("entity");
+                entity = CURSOR.lastSelect.name;
             }
 
             //this is fine, breaking barricades will just be a passive ability
@@ -194,7 +189,7 @@ const GLOGIC = {
         "bite": function(entity) { //dog
 
             if (typeof entity === 'undefined') {
-                entity = prompt("entity");
+                entity = CURSOR.lastSelect.name;
             }
 
             GDATA.entity[entity].alive = false;
@@ -354,14 +349,15 @@ const GLOGIC = {
         //--ATTIC--
         GDATA.room.attic.items["fromStudy"] = new GDATA.item.door(2,-2,"fromStudy","attic","study","fromAttic",false); //!!! should be locked?
 
-        // GDATA.room.living.entities["trapper"] = GDATA.entity.trapper;
-        // GDATA.room.living.entities["hunter"] = GDATA.entity.hunter;
-        // GDATA.room.living.entities["dog"] = GDATA.entity.dog;
-        // GDATA.room.living.entities["cheerleader"] = GDATA.entity.cheerleader;
-        // GDATA.room.living.entities["jock"] = GDATA.entity.jock;
-        // GDATA.room.living.entities["witch"] = GDATA.entity.witch;
-        // GDATA.room.living.entities["security"] = GDATA.entity.security;
-        // GDATA.room.living.entities["priest"] = GDATA.entity.priest;
+        //PEOPLE
+        GDATA.room.living.entities["trapper"] = GDATA.entity.trapper;
+        GDATA.room.living.entities["hunter"] = GDATA.entity.hunter;
+        GDATA.room.living.entities["dog"] = GDATA.entity.dog;
+        GDATA.room.living.entities["cheerleader"] = GDATA.entity.cheerleader;
+        GDATA.room.living.entities["jock"] = GDATA.entity.jock;
+        GDATA.room.living.entities["witch"] = GDATA.entity.witch;
+        GDATA.room.living.entities["security"] = GDATA.entity.security;
+        GDATA.room.living.entities["priest"] = GDATA.entity.priest;
         // GDATA.room.living.items["basementKey"] = GDATA.item.basementKey;
         
         GLOGIC.buildRoom();
@@ -421,7 +417,7 @@ const GLOGIC = {
         for (let j in room.entities) {
             let entity = room.entities[j];
 
-            roomArray[roomArray.length] = {x:entity.body.x,y:entity.body.y,z:0,w:3,h:2,type:"entity",char:entity.body.image,color:entity.color,quote:entity.currentQuote,quoteCooldown:entity.quoteCooldown};
+            roomArray[roomArray.length] = {x:entity.body.x,y:entity.body.y,z:0,w:3,h:2,type:"entity",char:entity.body.image,color:entity.color,quote:entity.currentQuote,quoteCooldown:entity.quoteCooldown,id:entity.id,name:entity.name};
         }
 
         //!!! should rooms have a possessable too?
