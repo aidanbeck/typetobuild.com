@@ -402,9 +402,11 @@ const GLOGIC = {
         for (let i in room.items) {
             let item = room.items[i];
 
-            //if (item.type != "door") {
+            if (item.type = "door") {
+                roomArray[roomArray.length] = {x:item.x,y:item.y,z:0,w:1,h:1,type:"door",char:item.image}
+            } else {
                 roomArray[roomArray.length] = {x:item.x,y:item.y,z:0,w:1,h:1,type:"item",char:item.image}
-            //}
+            }
             
         }
 

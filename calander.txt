@@ -84,6 +84,7 @@ POLISH
 -widescreen & 4k support
 -Fix socket console msg
 -Disable typing
+-remove arrow keys
 -keep word bubbles in bounds
 
 

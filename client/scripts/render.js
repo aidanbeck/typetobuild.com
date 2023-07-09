@@ -396,7 +396,7 @@ const RENDER = {
 
     },
     
-    generateBox: function (x,y,z,length,width,height) { //!!! could use comments or refactoring
+    generateBox: function (x,y,z,length,width,height,type) { //!!! could use comments or refactoring
         
         length = 1.5;
         width = 1.5;
@@ -405,10 +405,20 @@ const RENDER = {
         const halfWidth = width / 2;
 
 
-        //multiply
-        x *= 1.8;
-        y *= 1.8;
+        if (type == "door" || type == "Door") {
+            //multiply
+            x *= 1.8;
+            y *= 1.8;
 
+        }
+
+        if (type == "bg") {
+            //multiply
+            x *= 1.8;
+            y *= 1.8*20;
+
+        }
+        
         //set origin
         x+=4.6;
         y-=5.3;
@@ -460,9 +470,9 @@ const RENDER = {
         return box;
     },
     
-    box: function (x,y,z,length,width,height) { //!!! should this use screenPosition?
+    box: function (x,y,z,length,width,height,type) { //!!! should this use screenPosition?
         
-        const faces = RENDER.generateBox(x,y,z,length,width,height).faces;
+        const faces = RENDER.generateBox(x,y,z,length,width,height,type).faces;
         
         for (let a = 0; a < faces.length; a++) {
             for (let j = 0; j < faces[a].length; j++) {
@@ -488,16 +498,18 @@ const RENDER = {
 
         context.strokeStyle = "white";//!!!CURSOR.select.color;
         context.lineWidth = 4;
+
+        let type = CURSOR.select.char;
         
         //* disabled for Ghost Game
         //3d cursor
         if (CURSOR.plane.mode == "horizontal") {
-            RENDER.box(CURSOR.select.x,CURSOR.select.y,CURSOR.select.z,1,1,0.5);
+            RENDER.box(CURSOR.select.x,CURSOR.select.y,CURSOR.select.z,1,1,0.5,type);
         }
         else if (CURSOR.plane.facing[1] == "y") {
-            RENDER.box(CURSOR.select.x,CURSOR.select.y+0.25,CURSOR.select.z,0.5,1,1);
+            RENDER.box(CURSOR.select.x,CURSOR.select.y+0.25,CURSOR.select.z,0.5,1,1,type);
         } else {
-            RENDER.box(CURSOR.select.x+0.25,CURSOR.select.y,CURSOR.select.z,1,0.5,1);
+            RENDER.box(CURSOR.select.x+0.25,CURSOR.select.y,CURSOR.select.z,1,0.5,1,type);
         }
         //RENDER.box(CURSOR.select.x+0.5,CURSOR.select.y+0.5,CURSOR.select.z,0,0,-CURSOR.select.z); //kinda hacky cursor line, too thick
 

@@ -4,7 +4,7 @@
 
 const CURSOR = {
     
-    select: {x:0, y:0, z:0, color: "rgb(232,236,251)"},
+    select: {x:0, y:-100, z:0, color: "rgb(232,236,251)"},
     enterSelect: {x:0, y:0, z:0},
 
     plane: { //what is plane?
@@ -234,7 +234,7 @@ const CURSOR = {
                 let hover = tiles[i];
 
                 
-                let face = RENDER.generateBox(hover.x,hover.y,hover.z,2,2,0).faces[0]; //* j changed to 0
+                let face = RENDER.generateBox(hover.x,hover.y,hover.z,2,2,0,tiles[i].type).faces[0]; //* j changed to 0
 
                 for (a = 0; a < face.length; a++) {
                     face[a] = RENDER.screenPosition(face[a].x,face[a].y,face[a].z);

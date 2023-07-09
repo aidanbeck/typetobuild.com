@@ -805,7 +805,7 @@ const GDATA = {
         //ATTIC
         "attic": {
             id: "attic",
-            image: "Room", //!!! Temporary! should be attic
+            image: "attic", //!!! Temporary! should be attic
             items: [],
             entities: []
         },
