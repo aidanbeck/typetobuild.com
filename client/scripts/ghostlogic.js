@@ -164,6 +164,10 @@ const GLOGIC = {
 
         "bite": function(entity) { //dog
 
+            if (typeof entity === 'undefined') {
+                entity = "ghost";
+            }
+            
             //entity.isAlive = false;
 
         },
@@ -181,10 +185,6 @@ const GLOGIC = {
 
         },
 
-        "useShortcut": function() { //cheerleader
-
-        },
-
         "call": function() { //witch
 
             //on a cooldown, people will pathfind to the witch
@@ -199,12 +199,10 @@ const GLOGIC = {
         //smell - dog
         //detect - hunter
         //prevent posession - priest
+        //move faster - cheerleader
 
 
         //ITEMS
-        "barricade": function() {
-
-        },
         "unlockBasement": function() {
 
         },
@@ -214,7 +212,11 @@ const GLOGIC = {
         "dig": function() {
 
         },
+
         "instruct": function() {
+
+        },
+        "barricade": function() {
 
         },
         "shoot": function() {

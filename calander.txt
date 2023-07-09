@@ -24,42 +24,66 @@
 ✅using doors sets your coordinates properly
 ✅first floor
 
-⭐
-ABILITIES
 
--special abilities
--item abilities
--passive abilities
--pacing animation
+⭐special abilities
+-strength
+-trap
+-bite
+-lie
+-call
 
-AI
--Decisions, tick system.
--goals
--phobias
--dialouge
+⭐item abilities
+-unlockBasement
+-unlockAttic
+-dig
+-instruct
+-barricade
+-shoot
+-revive
 
--pathfinding?
--on setup, randomize everyone's fears
+⭐passive abilities
+-accurate
+-smell
+-detect (triggers lie if ghost enters)
+-prevent possession
+-move faster?
 
-PLAYER
--select objects
--only display visible buttons
--create word bubbles
+⭐goals
+⭐phobias, randomize
+⭐choices on tick system
 
-WORLD
+Dialouge
+-talking stats
+-implore stats
+-confidence
 
--basement
--attic
--second floor
--items
+Details
+-guard comes after grave dug
+-going through a door checks if trapped
+-going through a door checks if other side is barricaded
+
+
+Annoucement System, objective, guard, barricade/trap
+Haunting
+Visual speech
+Build world
+place items / create unique items
+Select object
+pacing animation
+Bio Box
+
 
 POLISH
+-only display visible buttons
+-pathfinding?
 -enter room fadeout/in
 -align canvas to center
 -widescreen & 4k support
 -Fix socket console msg
 -Disable typing
--floating
+
+
+
 
 ART
 ✅Character sprites
