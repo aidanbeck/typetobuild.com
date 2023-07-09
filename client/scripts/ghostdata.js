@@ -201,6 +201,7 @@ const GDATA = {
 
         "ghost": {
             name: "The Ghost",
+            id: "ghost",
             phobia: "something",
 
             panicked: false,
@@ -254,6 +255,7 @@ const GDATA = {
 
         "witch": {
             name: "The Witch",
+            id: "witch",
             phobia: "blood",
 
             panicked: false,
@@ -310,6 +312,7 @@ const GDATA = {
 
         "trapper": {
             name: "The Trapper",
+            id: "trapper",
             phobia: "blood",
 
             panicked: false,
@@ -336,7 +339,7 @@ const GDATA = {
             },
 
             body: {
-                room: "family",
+                room: "living",
                 x: 2,
                 y: -1,
                 image: "Trapper",
@@ -366,6 +369,7 @@ const GDATA = {
 
         "security": {
             name: "The Security",
+            id: "security",
             phobia: "blood",
 
             panicked: false,
@@ -422,6 +426,7 @@ const GDATA = {
 
         "hunter": {
             name: "The Hunter",
+            id: "hunter",
             phobia: "blood",
 
             panicked: false,
@@ -448,7 +453,7 @@ const GDATA = {
             },
 
             body: {
-                room: "family",
+                room: "living",
                 x: -1,
                 y: 2,
                 image: "Hunter",
@@ -478,6 +483,7 @@ const GDATA = {
 
         "dog": {
             name: "The Dog",
+            id: "dog",
             phobia: "blood",
 
             panicked: false,
@@ -506,7 +512,7 @@ const GDATA = {
             },
 
             body: {
-                room: "family",
+                room: "living",
                 x: 1,
                 y: -2,
                 image: "Dog",
@@ -536,6 +542,7 @@ const GDATA = {
 
         "cheerleader": {
             name: "The Cheerleader",
+            id: "cheerleader",
             phobia: "blood",
 
             panicked: false,
@@ -562,7 +569,7 @@ const GDATA = {
             },
 
             body: {
-                room: "family",
+                room: "living",
                 x: 2,
                 y: 2,
                 image: "Cheerleader",
@@ -592,6 +599,7 @@ const GDATA = {
 
         "jock": {
             name: "The Jock",
+            id: "jock",
             phobia: "blood",
 
             panicked: false,
@@ -618,7 +626,7 @@ const GDATA = {
             },
 
             body: {
-                room: "family",
+                room: "living",
                 x: 1,
                 y: 2,
                 image: "Jock",
@@ -648,6 +656,7 @@ const GDATA = {
 
         "priest": {
             name: "The Priest",
+            id: "priest",
             phobia: "blood",
 
             panicked: false,
@@ -949,7 +958,7 @@ const GDATA = {
             image: "reviveTotem",
             type: "item",
 
-            room:"family",
+            room:"living",
             x:2,
             y:1
         }
