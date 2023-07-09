@@ -89,6 +89,9 @@ const RENDER = {
         worldCanvas.width = window.innerHeight; //* set to square for GhostGame
         
         context.clearRect(0, 0, worldCanvas.width, worldCanvas.height);
+
+        context.fillStyle = "rgb(200,200,200)";
+        context.fillRect(0, 0, worldCanvas.width, worldCanvas.height);
        
         //!!!optomized? I think so, but not sure
         context.imageSmoothingEnabled = false;

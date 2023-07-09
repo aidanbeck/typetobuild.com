@@ -6,7 +6,7 @@
 const worldCanvas = document.getElementById("worldCanvas");
 worldCanvas.height = window.innerHeight;
 worldCanvas.width = window.innerWidth; //"window.innerHeight / 3 * 4" for 4:3 aspect ratio
-worldCanvas.style.backgroundColor = "#f8f9fa";
+worldCanvas.style.backgroundColor = "black";
 
 const context = worldCanvas.getContext("2d");
 context.lineWidth = 1;
