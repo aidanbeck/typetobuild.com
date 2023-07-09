@@ -273,9 +273,9 @@ const GDATA = {
             ],
             talkStats: {
                 ownFear: 0,
-                otherFear: 0,
+                otherFear: 50,
                 topic: 0,
-                lore: 0,
+                lore: 50,
                 confident: true
             },
 
@@ -296,7 +296,7 @@ const GDATA = {
                     {ability:"useDoor", chance:0, hasButton: false},
                     {ability:"pace", chance:50, hasButton: false},
                     {ability:"pickupItem", chance:0, hasButton: false},
-                    {ability:"speak", chance:10, hasButton: false},
+                    {ability:"speak", chance:5, hasButton: false},
                     {ability:"implore", chance:10, hasButton: false},
 
                     //undead passive
@@ -328,10 +328,10 @@ const GDATA = {
 		        "Solving mysteries and building traps!"
             ],
             talkStats: {
-                ownFear: 0,
-                otherFear: 0,
-                topic: 0,
-                lore: 0,
+                ownFear: 25,
+                otherFear: 25,
+                topic: 10,
+                lore: 40,
                 confident: true
             },
 
@@ -384,10 +384,10 @@ const GDATA = {
 		        "This place is off limits for a reason."
             ],
             talkStats: {
-                ownFear: 0,
+                ownFear: 50,
                 otherFear: 0,
                 topic: 0,
-                lore: 0,
+                lore: 50,
                 confident: true
             },
 
@@ -408,7 +408,7 @@ const GDATA = {
                     {ability:"useDoor", chance:0, hasButton: false},
                     {ability:"pace", chance:50, hasButton: false},
                     {ability:"pickupItem", chance:0, hasButton: false},
-                    {ability:"speak", chance:20, hasButton: false},
+                    {ability:"speak", chance:15, hasButton: false},
                     {ability:"implore", chance:10, hasButton: false},
 
                     //undead passive
@@ -440,10 +440,10 @@ const GDATA = {
                 "A real ghost! I can't believe it."
             ],
             talkStats: {
-                ownFear: 0,
-                otherFear: 0,
-                topic: 0,
-                lore: 0,
+                ownFear: 40,
+                otherFear: 20,
+                topic: 20,
+                lore: 20,
                 confident: true
             },
 
@@ -498,10 +498,10 @@ const GDATA = {
                 "Grrr..."
             ],
             talkStats: {
-                ownFear: 0,
-                otherFear: 0,
-                topic: 0,
-                lore: 0,
+                ownFear: 25,
+                otherFear: 25,
+                topic: 25,
+                lore: 25,
                 confident: true
             },
 
@@ -554,10 +554,10 @@ const GDATA = {
                 "We're safe here, right?"
             ],
             talkStats: {
-                ownFear: 0,
-                otherFear: 0,
-                topic: 0,
-                lore: 0,
+                ownFear: 35,
+                otherFear: 25,
+                topic: 25,
+                lore: 15,
                 confident: true
             },
 
@@ -610,10 +610,10 @@ const GDATA = {
                 "I can't wait to get out of here and back on the field."
             ],
             talkStats: {
-                ownFear: 0,
-                otherFear: 0,
-                topic: 0,
-                lore: 0,
+                ownFear: 20,
+                otherFear: 20,
+                topic: 25,
+                lore: 35,
                 confident: true
             },
 
@@ -634,7 +634,7 @@ const GDATA = {
                     {ability:"useDoor", chance:0, hasButton: false},
                     {ability:"pace", chance:50, hasButton: false},
                     {ability:"pickupItem", chance:0, hasButton: false},
-                    {ability:"speak", chance:20, hasButton: false},
+                    {ability:"speak", chance:10, hasButton: false},
                     {ability:"implore", chance:10, hasButton: false},
 
                     //undead passive
@@ -666,10 +666,10 @@ const GDATA = {
 		        "If I am to rest, this evil must be vanquished!"
             ],
             talkStats: {
-                ownFear: 0,
+                ownFear: 50,
                 otherFear: 0,
-                topic: 0,
-                lore: 0,
+                topic: 25,
+                lore: 25,
                 confident: true
             },
 
@@ -690,7 +690,7 @@ const GDATA = {
                     {ability:"useDoor", chance:0, hasButton: false},
                     {ability:"pace", chance:50, hasButton: false},
                     {ability:"pickupItem", chance:0, hasButton: false},
-                    {ability:"speak", chance:20, hasButton: false},
+                    {ability:"speak", chance:15, hasButton: false},
                     {ability:"implore", chance:10, hasButton: false},
 
                     //undead passive
