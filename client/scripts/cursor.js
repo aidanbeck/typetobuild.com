@@ -5,6 +5,7 @@
 const CURSOR = {
     
     select: {x:0, y:-100, z:0, color: "rgb(232,236,251)"},
+    lastSelect: {},
     enterSelect: {x:0, y:0, z:0},
 
     plane: { //what is plane?
@@ -54,12 +55,19 @@ const CURSOR = {
             selected.y = tile.y;
             selected.z = tile.z;
             selected.char = tile.char;
+            selected.id = tile.id;
+            selected.name = tile.name;
 
             //CURSOR.plane.mode = MOUSE.mode;
             //CURSOR.plane.facing = MOUSE.facing;
             
             CURSOR.correctSelect();
         }
+
+        if (selected.z == 0) {
+            CURSOR.lastSelect = selected;
+        }
+        
 
         return selected;
         

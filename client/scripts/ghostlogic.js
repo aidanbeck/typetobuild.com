@@ -7,9 +7,17 @@ const GLOGIC = {
         //GLOGIC.ability.useDoor("fromLiving","ghost");
         "useDoor": function (doorId,entity) { //everyone
 
+
+
             if (typeof doorId === 'undefined') {
-                doorId = prompt("doorId");
+                // doorId = prompt("doorId");
+                // entity = "ghost";
+                
+
+                doorId = CURSOR.lastSelect.id;
                 entity = "ghost";
+
+                console.log(doorId);
             }
 
             const roomStart = GDATA.entity[entity].body.room;
@@ -403,9 +411,9 @@ const GLOGIC = {
             let item = room.items[i];
 
             if (item.type = "door") {
-                roomArray[roomArray.length] = {x:item.x,y:item.y,z:0,w:1,h:1,type:"door",char:item.image}
+                roomArray[roomArray.length] = {x:item.x,y:item.y,z:0,w:1,h:1,type:"door",char:item.image,id:item.id,name:item.name}
             } else {
-                roomArray[roomArray.length] = {x:item.x,y:item.y,z:0,w:1,h:1,type:"item",char:item.image}
+                roomArray[roomArray.length] = {x:item.x,y:item.y,z:0,w:1,h:1,type:"item",char:item.image,id:item.id,name:item.name}
             }
             
         }
