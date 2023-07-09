@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="styles/ghost.css">
     
     <div style="display:none">
-      
+
       <img src="imgs/dust/basementRoom1.png" id="basementRoom1"/> 
       <img src="imgs/dust/basementRoom2.png" id="basementRoom2"/> 
       <img src="imgs/dust/basementRoom3.png" id="basementRoom3"/> 
@@ -78,10 +78,7 @@
     </div>
 	  
     
-    <!--*GhostGame Buttons-->
-    <div id="abilityButtons">
-      <div>Possess</div><div>Action</div><div>Action</div><div>Action</div><div>Action</div>
-    </div>
+    
 
     <!--Inventory Windows-->
     <div id="windows">
@@ -179,7 +176,10 @@
 
 
 
-
+<!--*GhostGame Buttons-->
+<div id="abilityButtons">
+  <img id="possess" onclick="GLOGIC.ability['possess']('ghost')" src="imgs/dust/buttonPossess.png"><div onclick="GLOGIC.ability['useDoor']('ghost')">Open Door</div><div onclick="GLOGIC.ability['pace']('ghost')">Pace</div>
+</div>
 
 
 

@@ -25,7 +25,7 @@ const GLOGIC = {
                     }
                 }
 
-                let randomAction = GLOGIC.random(0,actionList.length-1);
+                let randomAction = GLOGIC.random(0,doorlist.length-1);
                 doorId = doorlist[randomAction];
 
             }
@@ -163,6 +163,9 @@ const GLOGIC = {
 
             GDATA.entity[entity].currentQuote = line;
             GDATA.entity[entity].quoteCooldown = line.length;
+
+            GLOGIC.buildAbilitiesHtml('ghost');
+            GLOGIC.buildRoom();
 
         },
 
@@ -443,25 +446,24 @@ const GLOGIC = {
 
     buildAbilitiesHtml: function (entityId) {
 
-        let html = "";
+        // let html = "";
 
-        const entity = GDATA.entity[entityId];
+        // const entity = GDATA.entity[entityId];
         
-        for (let i in entity.body.actions) {
-            html += "<div onclick='GLOGIC.ability[\"";
-            html += entity.body.actions[i].ability;
-            html += "\"](\"ghost\")'>";
-            html += entity.body.actions[i].ability;
-            html += "</div>";
-        }
-
-        // for (let i in entity.body.inventory) {
-        //     html += "<div>";
-        //     html += entity.body.inventory[i].ability;
+        // for (let i in entity.actions) {
+        //     html += "<div onclick='GLOGIC.ability[\"";
+        //     html += entity.actions[i].ability;
+        //     html += "\"](\"ghost\")'>";
+        //     html += entity.actions[i].ability;
         //     html += "</div>";
         // }
 
-        document.getElementById("abilityButtons").innerHTML = html;
+        // // for (let i in entity.body.inventory) {
+        // //     html += "<div>";
+        // //     html += entity.body.inventory[i].ability;
+        // //     html += "</div>";
+        // // }
+        // document.getElementById("abilityButtons").innerHTML = html;
 
     },
 
@@ -473,10 +475,10 @@ const GLOGIC = {
 
         let actionlist = [];
 
-        for (let i in entity.actions) {
-            if (randomPercent > entity.actions[i].chance) {
+        for (let i in GDATA.entity[entityId].actions) {
+            if (randomPercent > GDATA.entity[entityId].actions[i].chance && 0 < GDATA.entity[entityId].actions[i].chance) {
                 actionlist[actionlist.length] = entity.actions[i].ability;
-                console.log
+                
             }
         }
 
@@ -484,7 +486,9 @@ const GLOGIC = {
         
         let chosenAction = actionlist[randomAction];
 
-        console.log(chosenAction);
+        console.log(randomPercent,chosenAction);
+
+        //console.log (randomPercent,GDATA.entity[entityId].actions[chosenAction].chance,chosenAction);
 
         GLOGIC.ability[chosenAction](entityId);
 

@@ -6,6 +6,8 @@
 
 #worldCanvas {
   display: inline;
+  background-color: black;
+  color: black;
 }
 
 #abilityButtons {
@@ -41,4 +43,10 @@
 }
 #abilityButtons > div:hover {
   background-image: linear-gradient(to bottom, rgb(184,191,161,0.5), rgb(184,191,161,0.8));
+}
+
+#possess {
+  width: 100%;
+  image-rendering: pixelated;
+
 }

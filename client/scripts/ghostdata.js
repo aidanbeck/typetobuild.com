@@ -232,10 +232,10 @@ const GDATA = {
                 {ability:"possess", chance:0, hasButton: true},
 
                 //everyone
-                {ability:"useDoor", chance:0, hasButton: false},
-                {ability:"pace", chance:50, hasButton: false},
+                {ability:"useDoor", chance:0, hasButton: true},
+                {ability:"pace", chance:50, hasButton: true},
                 {ability:"pickupItem", chance:0, hasButton: false},
-                {ability:"speak", chance:0, hasButton: false},
+                {ability:"speak", chance:0, hasButton: true},
                 {ability:"implore", chance:10, hasButton: false},
 
                 //undead

@@ -269,6 +269,7 @@ const RENDER = {
             speechX = 0;
         }
 
+        tile.quoteCooldown -= 1;
         if (tile.quoteCooldown > 0) {
             
             context.fillText(
