@@ -167,7 +167,15 @@ const GLOGIC = {
 
         },
 
-        "strength": function() { //jock
+        "strength": function(entity) { //jock
+
+            if (typeof entity === 'undefined') {
+                entity = prompt("entity");
+            }
+
+            //this is fine, breaking barricades will just be a passive ability
+            GDATA.entity[entity].alive = false;
+
 
         },
 
@@ -178,10 +186,10 @@ const GLOGIC = {
         "bite": function(entity) { //dog
 
             if (typeof entity === 'undefined') {
-                entity = "ghost";
+                entity = prompt("entity");
             }
 
-            //entity.isAlive = false;
+            GDATA.entity[entity].alive = false;
 
         },
 
@@ -226,16 +234,43 @@ const GLOGIC = {
 
         },
 
+
+
         "instruct": function() {
+            //witchy magic, goes hand in hand with goals
+        },
+        "barricade": function(doorId,entity) {
+
+            //entity is entity placing the barricade
+            
+            if (typeof doorId === 'undefined') {
+                doorId = prompt("doorId");
+                entity = "ghost";
+            }
+
+            const roomStart = GDATA.entity[entity].body.room;
+            const door = GDATA.room[roomStart].items[doorId];
+
+            //!!!get rid of item
+
+            door.isBarricaded = true;
+            GDATA.room[door.to.room].items[door.to.id].isBarricaded = true;//other side
 
         },
-        "barricade": function() {
+        "shoot": function(entity) {
+            if (typeof entity === 'undefined') {
+                entity = prompt("entity");
+            }
 
+            GDATA.entity[entity].alive = false;
         },
-        "shoot": function() {
-            console.log("bang!");
-        },
-        "revive": function() {
+        "revive": function(entity) {
+
+            if (typeof entity === 'undefined') {
+                entity = prompt("entity");
+            }
+
+            GDATA.entity[entity].alive = true;
 
         },
     },
@@ -367,9 +402,9 @@ const GLOGIC = {
         for (let i in room.items) {
             let item = room.items[i];
 
-            if (item.type != "door") {
+            //if (item.type != "door") {
                 roomArray[roomArray.length] = {x:item.x,y:item.y,z:0,w:1,h:1,type:"item",char:item.image}
-            }
+            //}
             
         }
 
