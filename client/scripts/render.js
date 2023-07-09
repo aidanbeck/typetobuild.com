@@ -47,8 +47,9 @@ const RENDER = {
             RENDER.setupFrame();
             RENDER.tiltPerspective();
             
-            RENDER.selected();
+            
             RENDER.chunks();
+            RENDER.selected();
 
             DEBUG.drawScreen();
             
@@ -265,7 +266,6 @@ const RENDER = {
 
         //!!! this doesn't work, the idea is to keep the text inside the visible space
         if (speechX < 0-worldCanvas.width/2) {
-            console.log(speechX);
             speechX = 0;
         }
 
@@ -398,6 +398,13 @@ const RENDER = {
     
     generateBox: function (x,y,z,length,width,height) { //!!! could use comments or refactoring
         
+        length = 2;
+        width = 2;
+        height = 0;
+
+        x+=4;
+        y-=6;
+
         const points = {
             
             top: {
@@ -471,18 +478,19 @@ const RENDER = {
         //RENDER.box(YOU.view.x-(15*4),YOU.view.y-(15*4),0,2*(15*4),2*(15*4),0); //box
         //RENDER.box(YOU.view.x,YOU.view.y+(15*4)-2,0,4,0,0); //notch
 
-        context.strokeStyle = "black";//!!!CURSOR.select.color;
+        context.strokeStyle = "white";//!!!CURSOR.select.color;
+        context.lineWidth = 4;
         
         //* disabled for Ghost Game
         //3d cursor
-        // if (CURSOR.plane.mode == "horizontal") {
-        //     RENDER.box(CURSOR.select.x,CURSOR.select.y,CURSOR.select.z,1,1,0.5);
-        // }
-        // else if (CURSOR.plane.facing[1] == "y") {
-        //     RENDER.box(CURSOR.select.x,CURSOR.select.y+0.25,CURSOR.select.z,0.5,1,1);
-        // } else {
-        //     RENDER.box(CURSOR.select.x+0.25,CURSOR.select.y,CURSOR.select.z,1,0.5,1);
-        // }
+        if (CURSOR.plane.mode == "horizontal") {
+            RENDER.box(CURSOR.select.x,CURSOR.select.y,CURSOR.select.z,1,1,0.5);
+        }
+        else if (CURSOR.plane.facing[1] == "y") {
+            RENDER.box(CURSOR.select.x,CURSOR.select.y+0.25,CURSOR.select.z,0.5,1,1);
+        } else {
+            RENDER.box(CURSOR.select.x+0.25,CURSOR.select.y,CURSOR.select.z,1,0.5,1);
+        }
         //RENDER.box(CURSOR.select.x+0.5,CURSOR.select.y+0.5,CURSOR.select.z,0,0,-CURSOR.select.z); //kinda hacky cursor line, too thick
 
         

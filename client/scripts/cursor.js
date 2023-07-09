@@ -164,7 +164,7 @@ const CURSOR = {
     getTilesWithinMouseRadius: function (click) {
         // click will be {x:_,y:_}
         
-        const radius = RENDER.fontPx * 1.5; // explain
+        const radius = RENDER.fontPx * 1.5*4; // explain
         
         let tilesWithinRadius = [];
         
@@ -232,8 +232,9 @@ const CURSOR = {
                 //f5 east
                 
                 let hover = tiles[i];
-            
-                let face = RENDER.generateBox(hover.x,hover.y,hover.z,1,1,1).faces[j];
+
+                
+                let face = RENDER.generateBox(hover.x,hover.y,hover.z,2,2,0).faces[0]; //* j changed to 0
 
                 for (a = 0; a < face.length; a++) {
                     face[a] = RENDER.screenPosition(face[a].x,face[a].y,face[a].z);

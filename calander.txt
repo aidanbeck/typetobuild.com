@@ -26,24 +26,26 @@
 ✅Build world
 ✅Removed debug door textures
 ✅Visual speech
+✅-strength
+✅-bite
+✅-barricade
+✅-shoot
+✅-revive
 
-⭐special abilities
--strength
+⭐Select object
+
+special abilities
 -trap
--bite
 -lie
 -call
 
-⭐item abilities
+item abilities
 -unlockBasement
 -unlockAttic
 -dig
 -instruct
--barricade
--shoot
--revive
 
-⭐passive abilities
+passive abilities
 -accurate
 -smell
 -detect (triggers lie if ghost enters)
@@ -70,7 +72,6 @@ Annoucement System: objective, guard, barricade/trap
 Haunting
 
 place items / create unique items
-Select object
 pacing animation
 Bio Box
 

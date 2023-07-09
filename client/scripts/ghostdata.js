@@ -211,7 +211,7 @@ const GDATA = {
             relationships: [],
 
             color: "#51ba8f",
-            currentQuote: "test",
+            currentQuote: "whooOOooO",
             quoteCooldown: 50,
             dialouge: [
                 "whooOOooO",
@@ -822,6 +822,23 @@ const GDATA = {
                 id: toId,
             }
             this.isBarricaded = isBarricaded;
+            this.isLocked = false;
+            this.room
+            this.x = x;
+            this.y = y;
+            this.image = "Door";
+            this.type = "door";
+        },
+
+        lockedDoor: function(x,y,id,startRoom,endRoom,toId,isBarricaded,isLocked,key) { //there will be multiple doors, so it will be a function
+            this.id = id;
+            this.to = {
+                room: endRoom,
+                id: toId,
+            }
+            this.isBarricaded = isBarricaded;
+            this.isLocked = isLocked;
+            this.key = key;
             this.room
             this.x = x;
             this.y = y;
@@ -847,15 +864,44 @@ const GDATA = {
             this.image = "board";
             this.type = "item";
         },
+
+        //grave
+        //remains
+        //heart
+
+        //intruderCorpse
+
+        "picture": {
+            name: "Picture",
+            action: "picture",
+            image: "picture",
+            type: "item",
+
+            room: "bedroom",
+            x:-1,
+            y:0
+        },
+
+        "needle": {
+            name: "Needle",
+            action: "needle",
+            image: "needle",
+            type: "item",
+
+            room: "bathroom",
+            x:2,
+            y:1
+        },
+
         "basementKey": {
             name: "Basement Key",
             action: "unlockBasement",
             image: "silverKey",
             type: "item",
 
-            room: "family",
-            x:-2,
-            y:1
+            room: "study",
+            x:0,
+            y:0
         },
         "atticKey": {
             name: "Attic Key",
@@ -883,7 +929,7 @@ const GDATA = {
             image: "book",
             type: "item",
 
-            room:"kitchen",
+            room:"foyer",
             x:0,
             y:0
         },
@@ -893,9 +939,9 @@ const GDATA = {
             image: "gun",
             type: "item",
 
-            room:"dining",
+            room:"foyer",
             x:0,
-            y:0
+            y:1
         },
         "totem": {
             name: "Totem of Revival",
