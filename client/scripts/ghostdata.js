@@ -227,26 +227,28 @@ const GDATA = {
                 lore: 0,
                 confident: true
             },
+            actions: [
+                //special
+                {ability:"possess", chance:0, hasButton: true},
+
+                //everyone
+                {ability:"useDoor", chance:0, hasButton: false},
+                {ability:"pace", chance:50, hasButton: false},
+                {ability:"pickupItem", chance:0, hasButton: false},
+                {ability:"speak", chance:0, hasButton: false},
+                {ability:"implore", chance:10, hasButton: false},
+
+                //undead
+                {ability:"float",chance:0, hasButton: false},
+            ],
 
             body: {
                 room: "foyer",
                 x: 2,
                 y: 1,
                 image: "Ghost",
-                actions: [
-                    //special
-                    {ability:"possess", chance:0, hasButton: true},
-
-                    //everyone
-                    {ability:"useDoor", chance:0, hasButton: false},
-                    {ability:"pace", chance:50, hasButton: false},
-                    {ability:"pickupItem", chance:0, hasButton: false},
-                    {ability:"speak", chance:0, hasButton: false},
-                    {ability:"implore", chance:10, hasButton: false},
-
-                    //undead
-                    {ability:"float",chance:0, hasButton: false},
-                ],
+                specialAbility: "",
+                
                 inventory: [],
             }
 
@@ -280,32 +282,32 @@ const GDATA = {
                 lore: 50,
                 confident: true
             },
+            actions: [
+                //when possessed
+                {ability:"possess", chance:0, hasButton: true},
+                
+                //special
+                //{}
 
+                //everyone
+                {ability:"useDoor", chance:10, hasButton: false},
+                {ability:"pace", chance:40, hasButton: false},
+                {ability:"pickupItem", chance:65, hasButton: false},
+                {ability:"speak", chance:5, hasButton: false},
+                {ability:"implore", chance:10, hasButton: false},
+
+                //undead passive
+                {ability:"float",chance:0, hasButton: false},
+
+                //passive
+            ],
             body: {
                 room: "living",
                 x: -2,
                 y: 2,
                 image: "Witch",
                 specialAbility: "",
-                actions: [
-                    //when possessed
-                    {ability:"possess", chance:0, hasButton: true},
-                    
-                    //special
-                    //{}
 
-                    //everyone
-                    {ability:"useDoor", chance:10, hasButton: false},
-                    {ability:"pace", chance:40, hasButton: false},
-                    {ability:"pickupItem", chance:65, hasButton: false},
-                    {ability:"speak", chance:5, hasButton: false},
-                    {ability:"implore", chance:10, hasButton: false},
-
-                    //undead passive
-                    {ability:"float",chance:0, hasButton: false},
-
-                    //passive
-                ],
                 inventory: [],
             }
         },
@@ -337,32 +339,32 @@ const GDATA = {
                 lore: 40,
                 confident: true
             },
+            actions: [
+                //when possessed
+                {ability:"possess", chance:0, hasButton: true},
+                
+                //special
+                //{}
 
+                //everyone
+                {ability:"useDoor", chance:40, hasButton: false},
+                {ability:"pace", chance:40, hasButton: false},
+                {ability:"pickupItem", chance:15, hasButton: false},
+                {ability:"speak", chance:20, hasButton: false},
+                {ability:"implore", chance:10, hasButton: false},
+
+                //undead passive
+                {ability:"float",chance:0, hasButton: false},
+
+                //passive
+            ],
             body: {
                 room: "living",
                 x: 2,
                 y: -1,
                 image: "Trapper",
                 specialAbility: "",
-                actions: [
-                    //when possessed
-                    {ability:"possess", chance:0, hasButton: true},
-                    
-                    //special
-                    //{}
 
-                    //everyone
-                    {ability:"useDoor", chance:40, hasButton: false},
-                    {ability:"pace", chance:40, hasButton: false},
-                    {ability:"pickupItem", chance:15, hasButton: false},
-                    {ability:"speak", chance:20, hasButton: false},
-                    {ability:"implore", chance:10, hasButton: false},
-
-                    //undead passive
-                    {ability:"float",chance:0, hasButton: false},
-
-                    //passive
-                ],
                 inventory: [],
             }
         },
@@ -394,32 +396,32 @@ const GDATA = {
                 lore: 50,
                 confident: true
             },
+            actions: [
+                //when possessed
+                {ability:"possess", chance:0, hasButton: true},
+                
+                //special
+                //{}
 
+                //everyone
+                {ability:"useDoor", chance:75, hasButton: false},
+                {ability:"pace", chance:40, hasButton: false},
+                {ability:"pickupItem", chance:0, hasButton: false},
+                {ability:"speak", chance:15, hasButton: false},
+                {ability:"implore", chance:10, hasButton: false},
+
+                //undead passive
+                {ability:"float",chance:0, hasButton: false},
+
+                //passive
+            ],
             body: {
                 room: "living",
                 x: -2,
                 y: -2,
                 image: "Security",
                 specialAbility: "",
-                actions: [
-                    //when possessed
-                    {ability:"possess", chance:0, hasButton: true},
-                    
-                    //special
-                    //{}
 
-                    //everyone
-                    {ability:"useDoor", chance:75, hasButton: false},
-                    {ability:"pace", chance:40, hasButton: false},
-                    {ability:"pickupItem", chance:0, hasButton: false},
-                    {ability:"speak", chance:15, hasButton: false},
-                    {ability:"implore", chance:10, hasButton: false},
-
-                    //undead passive
-                    {ability:"float",chance:0, hasButton: false},
-
-                    //passive
-                ],
                 inventory: [],
             }
         },
@@ -451,32 +453,32 @@ const GDATA = {
                 lore: 20,
                 confident: true
             },
+            actions: [
+                //when possessed
+                {ability:"possess", chance:0, hasButton: true},
+                
+                //special
+                //{}
 
+                //everyone
+                {ability:"useDoor", chance:20, hasButton: false},
+                {ability:"pace", chance:50, hasButton: false},
+                {ability:"pickupItem", chance:35, hasButton: false},
+                {ability:"speak", chance:20, hasButton: false},
+                {ability:"implore", chance:10, hasButton: false},
+
+                //undead passive
+                {ability:"float",chance:0, hasButton: false},
+
+                //passive
+            ],
             body: {
                 room: "living",
                 x: -1,
                 y: 2,
                 image: "Hunter",
                 specialAbility: "",
-                actions: [
-                    //when possessed
-                    {ability:"possess", chance:0, hasButton: true},
-                    
-                    //special
-                    //{}
 
-                    //everyone
-                    {ability:"useDoor", chance:20, hasButton: false},
-                    {ability:"pace", chance:50, hasButton: false},
-                    {ability:"pickupItem", chance:35, hasButton: false},
-                    {ability:"speak", chance:20, hasButton: false},
-                    {ability:"implore", chance:10, hasButton: false},
-
-                    //undead passive
-                    {ability:"float",chance:0, hasButton: false},
-
-                    //passive
-                ],
                 inventory: [],
             }
         },
@@ -510,32 +512,32 @@ const GDATA = {
                 lore: 25,
                 confident: true
             },
+            actions: [
+                //when possessed
+                {ability:"possess", chance:0, hasButton: true},
+                
+                //special
+                //{}
 
+                //everyone
+                {ability:"useDoor", chance:15, hasButton: false},
+                {ability:"pace", chance:90, hasButton: false},
+                {ability:"pickupItem", chance:0, hasButton: false},
+                {ability:"speak", chance:20, hasButton: false},
+                {ability:"implore", chance:10, hasButton: false},
+
+                //undead passive
+                {ability:"float",chance:0, hasButton: false},
+
+                //passive
+            ],
             body: {
                 room: "living",
                 x: 1,
                 y: -2,
                 image: "Dog",
                 specialAbility: "",
-                actions: [
-                    //when possessed
-                    {ability:"possess", chance:0, hasButton: true},
-                    
-                    //special
-                    //{}
-
-                    //everyone
-                    {ability:"useDoor", chance:15, hasButton: false},
-                    {ability:"pace", chance:90, hasButton: false},
-                    {ability:"pickupItem", chance:0, hasButton: false},
-                    {ability:"speak", chance:20, hasButton: false},
-                    {ability:"implore", chance:10, hasButton: false},
-
-                    //undead passive
-                    {ability:"float",chance:0, hasButton: false},
-
-                    //passive
-                ],
+ 
                 inventory: [],
             }
         },
@@ -567,32 +569,32 @@ const GDATA = {
                 lore: 15,
                 confident: true
             },
+            actions: [
+                //when possessed
+                {ability:"possess", chance:0, hasButton: true},
+                
+                //special
+                //{}
 
+                //everyone
+                {ability:"useDoor", chance:25, hasButton: false},
+                {ability:"pace", chance:75, hasButton: false},
+                {ability:"pickupItem", chance:35, hasButton: false},
+                {ability:"speak", chance:20, hasButton: false},
+                {ability:"implore", chance:10, hasButton: false},
+
+                //undead passive
+                {ability:"float",chance:0, hasButton: false},
+
+                //passive
+            ],
             body: {
                 room: "living",
                 x: 2,
                 y: 2,
                 image: "Cheerleader",
                 specialAbility: "",
-                actions: [
-                    //when possessed
-                    {ability:"possess", chance:0, hasButton: true},
-                    
-                    //special
-                    //{}
 
-                    //everyone
-                    {ability:"useDoor", chance:25, hasButton: false},
-                    {ability:"pace", chance:75, hasButton: false},
-                    {ability:"pickupItem", chance:35, hasButton: false},
-                    {ability:"speak", chance:20, hasButton: false},
-                    {ability:"implore", chance:10, hasButton: false},
-
-                    //undead passive
-                    {ability:"float",chance:0, hasButton: false},
-
-                    //passive
-                ],
                 inventory: [],
             }
         },
@@ -624,32 +626,32 @@ const GDATA = {
                 lore: 35,
                 confident: true
             },
+            actions: [
+                //when possessed
+                {ability:"possess", chance:0, hasButton: true},
+                
+                //special
+                //{}
 
+                //everyone
+                {ability:"useDoor", chance:35, hasButton: false},
+                {ability:"pace", chance:75, hasButton: false},
+                {ability:"pickupItem", chance:35, hasButton: false},
+                {ability:"speak", chance:10, hasButton: false},
+                {ability:"implore", chance:10, hasButton: false},
+
+                //undead passive
+                {ability:"float",chance:0, hasButton: false},
+
+                //passive
+            ],
             body: {
                 room: "living",
                 x: 1,
                 y: 2,
                 image: "Jock",
                 specialAbility: "",
-                actions: [
-                    //when possessed
-                    {ability:"possess", chance:0, hasButton: true},
-                    
-                    //special
-                    //{}
 
-                    //everyone
-                    {ability:"useDoor", chance:35, hasButton: false},
-                    {ability:"pace", chance:75, hasButton: false},
-                    {ability:"pickupItem", chance:35, hasButton: false},
-                    {ability:"speak", chance:10, hasButton: false},
-                    {ability:"implore", chance:10, hasButton: false},
-
-                    //undead passive
-                    {ability:"float",chance:0, hasButton: false},
-
-                    //passive
-                ],
                 inventory: [],
             }
         },
@@ -681,32 +683,32 @@ const GDATA = {
                 lore: 25,
                 confident: true
             },
+            actions: [
+                //when possessed
+                {ability:"possess", chance:0, hasButton: true},
+                
+                //special
+                //{}
 
+                //everyone
+                {ability:"useDoor", chance:10, hasButton: false},
+                {ability:"pace", chance:50, hasButton: false},
+                {ability:"pickupItem", chance:35, hasButton: false},
+                {ability:"speak", chance:15, hasButton: false},
+                {ability:"implore", chance:10, hasButton: false},
+
+                //undead passive
+                {ability:"float",chance:0, hasButton: false},
+
+                //passive
+            ],
             body: {
                 room: "living",
                 x: 2,
                 y: -2,
                 image: "Priest",
                 specialAbility: "",
-                actions: [
-                    //when possessed
-                    {ability:"possess", chance:0, hasButton: true},
-                    
-                    //special
-                    //{}
 
-                    //everyone
-                    {ability:"useDoor", chance:10, hasButton: false},
-                    {ability:"pace", chance:50, hasButton: false},
-                    {ability:"pickupItem", chance:35, hasButton: false},
-                    {ability:"speak", chance:15, hasButton: false},
-                    {ability:"implore", chance:10, hasButton: false},
-
-                    //undead passive
-                    {ability:"float",chance:0, hasButton: false},
-
-                    //passive
-                ],
                 inventory: [],
             }
         },
