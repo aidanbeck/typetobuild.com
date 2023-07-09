@@ -398,33 +398,41 @@ const RENDER = {
     
     generateBox: function (x,y,z,length,width,height) { //!!! could use comments or refactoring
         
-        length = 2;
-        width = 2;
+        length = 1.5;
+        width = 1.5;
         height = 0;
 
-        x+=4;
-        y-=6;
+        const halfWidth = width / 2;
+
+
+        //multiply
+        x *= 1.8;
+        y *= 1.8;
+
+        //set origin
+        x+=4.6;
+        y-=5.3;
 
         const points = {
             
             top: {
                 front: {
-                    left: {x:x,y:y,z:z},
-                    right: {x:x+width,y:y,z:z}
+                    left: {x:x-halfWidth,y:y-halfWidth,z:z},
+                    right: {x:x+width,y:y-halfWidth,z:z}
                 },
                 back : {
-                    left: {x:x,y:y+length,z:z},
+                    left: {x:x-halfWidth,y:y+length,z:z},
                     right: {x:x+width,y:y+length,z:z}
                 }
             },
             
             bottom: {
                 front: {
-                    left: {x:x,y:y,z:z+height},
-                    right: {x:x+width,y:y,z:z+height}
+                    left: {x:x-halfWidth,y:y-halfWidth,z:z+height},
+                    right: {x:x+width,y:y-halfWidth,z:z+height}
                 },
                 back : {
-                    left: {x:x,y:y+length,z:z+height},
+                    left: {x:x-halfWidth,y:y+length,z:z+height},
                     right: {x:x+width,y:y+length,z:z+height}
                 }
             },
