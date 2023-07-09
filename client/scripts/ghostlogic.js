@@ -5,13 +5,29 @@ const GLOGIC = {
     ability: {
 
         //GLOGIC.ability.useDoor("fromLiving","ghost");
-        "useDoor": function (doorId,entity) { //everyone
+        "useDoor": function (entity,doorId) { //everyone
 
 
 
-            if (typeof doorId === 'undefined') {
+            if (typeof doorId === 'undefined' && entity == "ghost") {
                 doorId = CURSOR.lastSelect.id;
                 entity = "ghost";
+            } else {
+
+                let room = GDATA.entity[entity].body.room;
+
+                let doorlist = [];
+                
+
+                for (let i in room.items) {
+                    if (room.items[i].image == "Door") {
+                        doorlist[doorlist.length] = room.items[i].id;
+                    }
+                }
+
+                let randomAction = GLOGIC.random(0,actionList.length-1);
+                doorId = doorlist[randomAction];
+
             }
 
             const roomStart = GDATA.entity[entity].body.room;
@@ -32,7 +48,7 @@ const GLOGIC = {
         
         },
 
-        "pickupItem": function (itemId,entity) { //everyone, priority
+        "pickupItem": function (entity, itemId) { //everyone, priority
 
             if (typeof itemId === 'undefined') {
                 itemId = CURSOR.lastSelect.name;
@@ -51,12 +67,9 @@ const GLOGIC = {
             
         },
 
-        "possess": function(bodyStolen,bodyStealer) { //only undead. NPCS can only possess empty hosts?
-            if (typeof bodyStolen === 'undefined') {
-                bodyStolen = CURSOR.lastSelect.id;
-                console.log(bodyStolen);
-                bodyStealer = "ghost";
-            }
+        "possess": function(bodyStealer,bodyStolen) { //only undead. NPCS can only possess empty hosts?
+            
+            bodyStolen = CURSOR.lastSelect.id;
 
             let shellBody = JSON.parse(JSON.stringify(
                 GDATA.entity[bodyStealer].body
@@ -437,7 +450,7 @@ const GLOGIC = {
         for (let i in entity.body.actions) {
             html += "<div onclick='GLOGIC.ability[\"";
             html += entity.body.actions[i].ability;
-            html += "\"]()'>";
+            html += "\"](\"ghost\")'>";
             html += entity.body.actions[i].ability;
             html += "</div>";
         }
@@ -452,17 +465,30 @@ const GLOGIC = {
 
     },
 
-    choice: function() {
-        //10
-        //20
-        //20
-        //50
+    choice: function(entityId) {
 
-        //if <= 10, do ___
-        //else if <= 20, do ___
-        //etc etc to decide choice.
+        let entity = GDATA.entity[entityId];
         
-        //reactions to ghost are done first? then important items
+        let randomPercent = GLOGIC.random(0,100);
+
+        let actionlist = [];
+
+        for (let i in entity.actions) {
+            if (randomPercent > entity.actions[i].chance) {
+                actionlist[actionlist.length] = entity.actions[i].ability;
+                console.log
+            }
+        }
+
+        let randomAction = GLOGIC.random(0,actionlist.length-1);
+        
+        let chosenAction = actionlist[randomAction];
+
+        console.log(chosenAction);
+
+        GLOGIC.ability[chosenAction](entityId);
+
+        //!!!reactions to ghost are done first? then important items
     },
 
     animate: function (timeStamp) { //!!! what
