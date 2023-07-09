@@ -694,6 +694,40 @@ const GDATA = {
             items: [],
             entities: []
         },
+
+        //UPSTAIRS
+        "stairwell": {
+            id: "stairwell",
+            image: "stairwell",
+            items: [],
+            entities: []
+        },
+        "bedroom": {
+            id: "bedroom",
+            image: "bedroom",
+            items: [],
+            entities: []
+        },
+        "bathroom": {
+            id: "bathroom",
+            image: "bathroom",
+            items: [],
+            entities: []
+        },
+        "study": {
+            id: "study",
+            image: "study",
+            items: [],
+            entities: []
+        },
+
+        //ATTIC
+        "attic": {
+            id: "attic",
+            image: "Room", //!!! Temporary! should be attic
+            items: [],
+            entities: []
+        },
         
 
     },

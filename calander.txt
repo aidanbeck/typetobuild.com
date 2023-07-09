@@ -62,6 +62,7 @@ Details
 -guard comes after grave dug
 -going through a door checks if trapped
 -going through a door checks if other side is barricaded
+-tutorial
 
 
 Annoucement System, objective, guard, barricade/trap

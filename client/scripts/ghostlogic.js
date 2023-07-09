@@ -238,46 +238,65 @@ const GLOGIC = {
         GDATA.room.foyer.items["fromDining"] = new GDATA.item.door(2,0,"fromDining","foyer","dining","fromFoyer",false);
         
         //living
-        GDATA.room.living.items["fromFoyer"] = new GDATA.item.door(2,-2,"fromFoyer","living","foyer","fromLiving",false);
-        GDATA.room.living.items["fromGarage"] = new GDATA.item.door(-2,2,"fromGarage","living","garage","fromLiving",false);
-        GDATA.room.living.items["fromHall"] = new GDATA.item.door(2,2,"fromHall","living","hall","fromLiving",false);
+        GDATA.room.living.items["fromFoyer"] = new GDATA.item.door(2,-1,"fromFoyer","living","foyer","fromLiving",false);
+        GDATA.room.living.items["fromGarage"] = new GDATA.item.door(-2,1,"fromGarage","living","garage","fromLiving",false);
+        GDATA.room.living.items["fromHall"] = new GDATA.item.door(2,1,"fromHall","living","hall","fromLiving",false);
 
         //garage
-        GDATA.room.garage.items["fromLiving"] = new GDATA.item.door(2,2,"fromLiving","garage","living","fromGarage",false);
+        GDATA.room.garage.items["fromLiving"] = new GDATA.item.door(2,1,"fromLiving","garage","living","fromGarage",false);
 
         //dining
-        GDATA.room.dining.items["fromFoyer"] = new GDATA.item.door(2,0,"fromFoyer","dining","foyer","fromDining",false);
-        GDATA.room.dining.items["fromHall"] = new GDATA.item.door(2,0,"fromHall","dining","hall","fromDining",false);
-        GDATA.room.dining.items["fromKitchen"] = new GDATA.item.door(2,0,"fromKitchen","dining","kitchen","fromDining",false);
+        GDATA.room.dining.items["fromFoyer"] = new GDATA.item.door(-2,-1,"fromFoyer","dining","foyer","fromDining",false);
+        GDATA.room.dining.items["fromHall"] = new GDATA.item.door(-1,2,"fromHall","dining","hall","fromDining",false);
+        GDATA.room.dining.items["fromKitchen"] = new GDATA.item.door(1,2,"fromKitchen","dining","kitchen","fromDining",false);
 
         //hall
-        //!!! upstairs
-        GDATA.room.hall.items["fromBasement1"] = new GDATA.item.door(-2,0,"fromBasement1","hall","basementRoom1","fromHall",false); //!!! should be locked
-        GDATA.room.hall.items["fromFoyer"] = new GDATA.item.door(0,-2,"fromFoyer","hall","foyer","fromHall",false);
-        GDATA.room.hall.items["fromLiving"] = new GDATA.item.door(-2,-2,"fromLiving","hall","living","fromHall",false);
-        GDATA.room.hall.items["fromDining"] = new GDATA.item.door(2,-2,"fromDining","hall","dining","fromHall",false);
-        GDATA.room.hall.items["fromYard"] = new GDATA.item.door(0,2,"fromYard","hall","yard","fromHall",false);
+        GDATA.room.hall.items["fromBasement1"] = new GDATA.item.door(-2,0,"fromBasement1","hall","basementRoom1","fromHall",false); //!!!basement should be locked
+        GDATA.room.hall.items["fromStairwell"] = new GDATA.item.door(0,2,"fromStairwell","hall","stairwell","fromHall",false);
+        GDATA.room.hall.items["fromFoyer"] = new GDATA.item.door(-1,-2,"fromFoyer","hall","foyer","fromHall",false);
+        GDATA.room.hall.items["fromLiving"] = new GDATA.item.door(-2,-1,"fromLiving","hall","living","fromHall",false);
+        GDATA.room.hall.items["fromDining"] = new GDATA.item.door(1,-2,"fromDining","hall","dining","fromHall",false);
+        GDATA.room.hall.items["fromYard"] = new GDATA.item.door(1,2,"fromYard","hall","yard","fromHall",false);
 
         //kitchen
-        GDATA.room.kitchen.items["fromDining"] = new GDATA.item.door(2,-2,"fromDining","kitchen","dining","fromKitchen",false);
-        GDATA.room.kitchen.items["fromYard"] = new GDATA.item.door(-2,2,"fromYard","kitchen","yard","fromKitchen",false);
+        GDATA.room.kitchen.items["fromDining"] = new GDATA.item.door(1,-2,"fromDining","kitchen","dining","fromKitchen",false);
+        GDATA.room.kitchen.items["fromYard"] = new GDATA.item.door(-1,2,"fromYard","kitchen","yard","fromKitchen",false);
 
         //yard
-        GDATA.room.yard.items["fromHall"] = new GDATA.item.door(-2,-2,"fromHall","yard","hall","fromYard",false);
-        GDATA.room.yard.items["fromKitchen"] = new GDATA.item.door(2,-2,"fromKitchen","yard","kitchen","fromYard",false);
+        GDATA.room.yard.items["fromHall"] = new GDATA.item.door(-1,-2,"fromHall","yard","hall","fromYard",false);
+        GDATA.room.yard.items["fromKitchen"] = new GDATA.item.door(1,-2,"fromKitchen","yard","kitchen","fromYard",false);
 
 
         //--BASEMENT--
         //basementRoom1
-        GDATA.room.basementRoom1.items["fromHall"] = new GDATA.item.door(2,2,"fromHall","basementRoom1","hall","fromBasement1",false); //!!! should be locked
-        GDATA.room.basementRoom1.items["fromBasement2"] = new GDATA.item.door(2,-2,"fromBasement2","basementRoom1","basementRoom2","fromBasement1",false);
+        GDATA.room.basementRoom1.items["fromHall"] = new GDATA.item.door(2,2,"fromHall","basementRoom1","hall","fromBasement1",false); //!!! should be locked?
+        GDATA.room.basementRoom1.items["fromBasement2"] = new GDATA.item.door(1,-2,"fromBasement2","basementRoom1","basementRoom2","fromBasement1",false);
         GDATA.room.basementRoom1.items["fromBasement3"] = new GDATA.item.door(2,0,"fromBasement3","basementRoom1","basementRoom3","fromBasement1",false);
         //basementRoom2
-        GDATA.room.basementRoom2.items["fromBasement1"] = new GDATA.item.door(2, 2,"fromBasement1","basementRoom2","basementRoom1","fromBasement2",false);
+        GDATA.room.basementRoom2.items["fromBasement1"] = new GDATA.item.door(1, 2,"fromBasement1","basementRoom2","basementRoom1","fromBasement2",false);
         GDATA.room.basementRoom2.items["fromBasement3"] = new GDATA.item.door(2, 1,"fromBasement3","basementRoom2","basementRoom3","fromBasement2",false);
         //basementRoom3
         GDATA.room.basementRoom3.items["fromBasement1"] = new GDATA.item.door(-2, 1,"fromBasement1","basementRoom3","basementRoom1","fromBasement3",false);
         GDATA.room.basementRoom3.items["fromBasement2"] = new GDATA.item.door(-2, -1,"fromBasement2","basementRoom3","basementRoom2","fromBasement3",false);
+
+
+        //--UPSTAIRS--
+        //stairwell
+        GDATA.room.stairwell.items["fromHall"] = new GDATA.item.door(0,2,"fromHall","stairwell","hall","fromStairwell",false);
+        GDATA.room.stairwell.items["fromBedroom"] = new GDATA.item.door(0,-2,"fromBedroom","stairwell","bedroom","fromStairwell",false);
+        GDATA.room.stairwell.items["fromStudy"] = new GDATA.item.door(2,0,"fromStudy","stairwell","study","fromStairwell",false);
+        //bedroom
+        GDATA.room.bedroom.items["fromStairwell"] = new GDATA.item.door(0,2,"fromStairwell","bedroom","stairwell","fromBedroom",false);
+        GDATA.room.bedroom.items["fromBathroom"] = new GDATA.item.door(2,0,"fromBathroom","bedroom","bathroom","fromBedroom",false);
+        //bathroom
+        GDATA.room.bathroom.items["fromBedroom"] = new GDATA.item.door(-2,0,"fromBedroom","bathroom","bedroom","fromBathroom",false);
+        //study
+        GDATA.room.study.items["fromStairwell"] = new GDATA.item.door(-2,1,"fromStairwell","study","stairwell","fromStudy",false);
+        GDATA.room.study.items["fromAttic"] = new GDATA.item.door(-2,-2,"fromAttic","study","attic","fromStudy",false); //!!! attic should be locked 
+
+
+        //--ATTIC--
+        GDATA.room.attic.items["fromStudy"] = new GDATA.item.door(2,-2,"fromStudy","attic","study","fromAttic",false); //!!! should be locked?
 
         // GDATA.room.living.entities["trapper"] = GDATA.entity.trapper;
         // GDATA.room.living.entities["hunter"] = GDATA.entity.hunter;
