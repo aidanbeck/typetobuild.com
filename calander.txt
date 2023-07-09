@@ -34,11 +34,12 @@ ABILITIES
 -polish entering room
 
 AI
--Game tick system, entities interact
--on setup, randomize everyone's fears
--Decisions array, entities make choices
--list of goals
+-Decisions, tick system.
+-goals
+-phobias
+
 -pathfinding?
+-on setup, randomize everyone's fears
 
 PLAYER
 -select objects

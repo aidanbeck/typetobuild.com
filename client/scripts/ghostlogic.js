@@ -231,21 +231,31 @@ const GLOGIC = {
 
     setup: function() {
 
-        //add ghost and witch to family room
-        GDATA.room.family.entities["ghost"] = GDATA.entity.ghost;
-        GDATA.room.family.entities["trapper"] = GDATA.entity.trapper;
-        GDATA.room.family.entities["hunter"] = GDATA.entity.hunter;
-        GDATA.room.family.entities["dog"] = GDATA.entity.dog;
-        GDATA.room.family.entities["cheerleader"] = GDATA.entity.cheerleader;
-        GDATA.room.family.entities["jock"] = GDATA.entity.jock;
-
-        GDATA.room.family.items["basementKey"] = GDATA.item.basementKey;
-        GDATA.room.family.items["fromLiving"] = new GDATA.item.door(2,0,"fromLiving","family","living","fromFamily",false);
+        //foyer
+        GDATA.room.foyer.entities["ghost"] = GDATA.entity.ghost;
+        GDATA.room.foyer.items["fromLiving"] = new GDATA.item.door(-2,0,"fromLiving","foyer","living","fromFoyer",false);
+        GDATA.room.foyer.items["fromHall"] = new GDATA.item.door(0,2,"fromHall","foyer","hall","fromFoyer",false);
+        GDATA.room.foyer.items["fromDining"] = new GDATA.item.door(2,0,"fromDining","foyer","dining","fromFoyer",false);
         
-        GDATA.room.living.entities["witch"] = GDATA.entity.witch;
-        GDATA.room.living.entities["security"] = GDATA.entity.security;
-        GDATA.room.living.entities["priest"] = GDATA.entity.priest;
-        GDATA.room.living.items["fromFamily"] = new GDATA.item.door(-2,0,"fromFamily","living","family","fromLiving",false);
+        //living
+
+
+        //new GDATA.item.door(-2,-2,id,startRoom,endRoom,toId,false);
+
+
+        // GDATA.room.family.entities["trapper"] = GDATA.entity.trapper;
+        // GDATA.room.family.entities["hunter"] = GDATA.entity.hunter;
+        // GDATA.room.family.entities["dog"] = GDATA.entity.dog;
+        // GDATA.room.family.entities["cheerleader"] = GDATA.entity.cheerleader;
+        // GDATA.room.family.entities["jock"] = GDATA.entity.jock;
+
+        //GDATA.room.family.items["basementKey"] = GDATA.item.basementKey;
+        
+        
+        // GDATA.room.living.entities["witch"] = GDATA.entity.witch;
+        // GDATA.room.living.entities["security"] = GDATA.entity.security;
+        // GDATA.room.living.entities["priest"] = GDATA.entity.priest;
+        // GDATA.room.living.items["fromFamily"] = new GDATA.item.door(-2,0,"fromFamily","living","family","fromLiving",false);
 
         GLOGIC.buildRoom();
         GLOGIC.buildAbilitiesHtml("ghost");

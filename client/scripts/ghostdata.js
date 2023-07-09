@@ -2,8 +2,6 @@
 
 const GDATA = {
     
-    //CONSTRUCTIONS
-
     phobia: {
         
         //fears:
@@ -18,6 +16,10 @@ const GDATA = {
         //trapped
         //dead bodies
         //germs
+    },
+
+    goal: {
+
     },
 
     //ghosts, anything possessable
@@ -36,16 +38,9 @@ const GDATA = {
 
             color: "",
             dialouge: [
-                //current goal
                 "whooOOooO",
-
-                //my fear
                 "HwooOOoOooo",
-
-                //other's fears
                 "BoOOOoOOooo",
-            
-                //lore
                 "BOO!",
             ],
 
@@ -87,15 +82,6 @@ const GDATA = {
 
             color: "",
             dialouge: [
-                //current goal
-                
-                //my fear
-                //witch doesn't say their fear
-
-                //other's fears
-                "Don't tell (name)... I think I saw some (fear).",
-            
-                //lore
                 "I've always loved places like this.",
                 "This is absolutely my aesthetic!",
                 "I can't wait for the ritual. I've been waiting for this all year!",
@@ -143,16 +129,6 @@ const GDATA = {
 
             color: "",
             dialouge: [
-                //current goal
-                "whooOOooO",
-
-                //my fear
-                "HwooOOoOooo",
-
-                //other's fears
-                "BoOOOoOOooo",
-            
-                //lore
                 "BOO!",
             ],
 
@@ -198,16 +174,6 @@ const GDATA = {
 
             color: "",
             dialouge: [
-                //current goal
-                "whooOOooO",
-
-                //my fear
-                "HwooOOoOooo",
-
-                //other's fears
-                "BoOOOoOOooo",
-            
-                //lore
                 "BOO!",
             ],
 
@@ -253,16 +219,6 @@ const GDATA = {
 
             color: "",
             dialouge: [
-                //current goal
-                "whooOOooO",
-
-                //my fear
-                "HwooOOoOooo",
-
-                //other's fears
-                "BoOOOoOOooo",
-            
-                //lore
                 "BOO!",
             ],
 
@@ -308,16 +264,9 @@ const GDATA = {
 
             color: "",
             dialouge: [
-                //current goal
                 "Bark!",
-
-                //my fear
                 "Woof!",
-
-                //other's fears
                 "Arf!",
-            
-                //lore
                 "Grrr...",
             ],
 
@@ -363,16 +312,6 @@ const GDATA = {
 
             color: "",
             dialouge: [
-                //current goal
-                "whooOOooO",
-
-                //my fear
-                "HwooOOoOooo",
-
-                //other's fears
-                "BoOOOoOOooo",
-            
-                //lore
                 "BOO!",
             ],
 
@@ -418,16 +357,6 @@ const GDATA = {
 
             color: "",
             dialouge: [
-                //current goal
-                "whooOOooO",
-
-                //my fear
-                "HwooOOoOooo",
-
-                //other's fears
-                "BoOOOoOOooo",
-            
-                //lore
                 "BOO!",
             ],
 
@@ -473,16 +402,6 @@ const GDATA = {
 
             color: "",
             dialouge: [
-                //current goal
-                "whooOOooO",
-
-                //my fear
-                "HwooOOoOooo",
-
-                //other's fears
-                "BoOOOoOOooo",
-            
-                //lore
                 "BOO!",
             ],
 
@@ -526,30 +445,50 @@ const GDATA = {
     },
 
     room: {
-        "family": {
-            id: "family",
-            image: "basementRoom1", //!!!Room img is temporary
-            items: [],
-            entities: []
-        },
-        "dining": {
-            id: "dining",
-            image: "basementRoom1",
-            items: [],
-            entities: []
-        },
-        "kitchen": {
-            id: "kitchen",
-            image: "basementRoom1",
+        "foyer": {
+            id: "foyer",
+            image: "foyer",
             items: [],
             entities: []
         },
         "living": {
             id: "living",
-            image: "basementRoom1",
+            image: "living",
             items: [],
             entities: []
         },
+        "garage": {
+            id: "garage",
+            image: "garage",
+            items: [],
+            entities: []
+        },
+        "dining": {
+            id: "dining",
+            image: "diningroom",
+            items: [],
+            entities: []
+        },
+        "kitchen": {
+            id: "kitchen",
+            image: "kitchen",
+            items: [],
+            entities: []
+        },
+        "hall": {
+            id: "hall",
+            image: "hall",
+            items: [],
+            entities: []
+        },
+        "yard": {
+            id: "yard",
+            image: "yard",
+            items: [],
+            entities: []
+        },
+        
+
     },
 
     item: {
