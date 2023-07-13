@@ -313,7 +313,7 @@ const RENDER = {
                 color: trueTile.color
             }
 
-            if ( !RENDER.isWithinRenderDistance(tile) ) { //!!!refactoring?
+            if ( !RENDER.isWithinRenderDistance(trueTile) ) { //!!!refactoring?
                 //tile is NOT within render distance
             }
             
