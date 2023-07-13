@@ -164,14 +164,14 @@ const CURSOR = {
     getTilesWithinMouseRadius: function (click) {
         // click will be {x:_,y:_}
         
-        const radius = RENDER.fontPx * 1.5; // explain
+        const radius = RENDER.fontPx * 1.5; //!!! explain
         
         let tilesWithinRadius = [];
         
         for (let i in TILES.chunks) {
             for (let j in TILES.chunks[i]) {
                 const tile = TILES.chunks[i][j];
-                let tilePos = RENDER.screenPos(tile.x+0.5,tile.y+0.5,tile.z+0.5); //are tiles stored somewhere already as objects with their screenpos? can their screenpos be added to their object to optomize this? could it be chunked instead of sorting through everything?
+                let tilePos = RENDER.screenPosition(tile.x+0.5,tile.y+0.5,tile.z+0.5); //!!!are tiles stored somewhere already as objects with their screenPosition? can their screenpos be added to their object to optomize this? could it be chunked instead of sorting through everything?
                 
                 let point = {
                     x: tilePos.x,
@@ -232,11 +232,11 @@ const CURSOR = {
                 //f5 east
                 
                 let hover = tiles[i];
-            
-                let face = RENDER.generateBox(hover.x,hover.y,hover.z,1,1,1).faces[j];
+
+                let face = RENDER.generateBox(hover.x,hover.y,hover.z,1,1,1).faces[j]; //!!!j is not always the right face, it glitches sometimes
 
                 for (a = 0; a < face.length; a++) {
-                    face[a] = RENDER.screenPos(face[a].x,face[a].y,face[a].z);
+                    face[a] = RENDER.screenPosition(face[a].x,face[a].y,face[a].z);
                 }
 
                 //detect if in face

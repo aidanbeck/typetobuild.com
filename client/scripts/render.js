@@ -20,13 +20,18 @@ const RENDER = {
         y: 0.6,
         z: 0.7
     },
+
+    originPosition: {
+        x: 2, // 2 means centered
+        y: 2, // 1.5 lowers it down a bit
+    },
     
     //optimization
     override: false,
     essentialFrame: true,
     frameCounter: 0,
-    lastTilt: 1,
-    lastRotation: 0,
+    previousTilt: 1,
+    previousRotation: 0,
 
     debugCount: 0,
     
@@ -35,16 +40,16 @@ const RENDER = {
         
         if (RENDER.optimized()) {
 
-            //commented out because this is SUPER bad performance
+            //* commented out because this is SUPER bad performance
             //TILES.sortByDistance(TILES.array);
             
             RENDER.setFont();
             RENDER.setupFrame();
             RENDER.tiltPerspective();
             
-            RENDER.selected();
+            
             RENDER.chunks();
-            RENDER.UI();
+            RENDER.selected();
 
             DEBUG.drawScreen();
             
@@ -52,7 +57,7 @@ const RENDER = {
             TUTORIAL.main();
         }
 
-        //requestAnimationFrame(RENDER.main);
+        //!!!requestAnimationFrame(RENDER.main);
         
     },
     
@@ -77,16 +82,20 @@ const RENDER = {
     //clears canvas and tracks changes for performance
     setupFrame: function () {
         RENDER.frameCounter++;
-        RENDER.lastTilt = RENDER.tilt;
-        RENDER.lastRotation = RENDER.rotation;
+        RENDER.previousTilt = RENDER.tilt;
+        RENDER.previousRotation = RENDER.rotation;
 
         worldCanvas.height = window.innerHeight;
-        worldCanvas.width = window.innerWidth;
+        worldCanvas.width = window.innerWidth; //!!!should these be set to a specific variable? when should they be updated?
         
-        context.clearRect(0, 0, worldCanvas.width, worldCanvas.height); //clear canvas
+        context.clearRect(0, 0, worldCanvas.width, worldCanvas.height);
+
+        //!!!optomized? I think so, but not sure
+        //context.imageSmoothingEnabled = false; //* if images should be pixelated, this is the place to do it.
+        context.font = RENDER.fontPx + "px Courier New";
     },
     
-    //this function makes tilting smooth, may not be optimized.
+    //this function makes tilting smooth, //!!! may not be optimized.
     tiltPerspective: function () {
         let newTilt = 1;
         let tiltAccelerate = 1;
@@ -109,47 +118,52 @@ const RENDER = {
         return {x:rotatedX, y:rotatedY};
     
     },
+
+    //gets the angle of a line between two points
+    getLineAngle: function(point1,point2) {
+
+        var dy = point2.y - point1.y;
+        var dx = point2.x - point1.x;
+        var theta = Math.atan2(dy, dx); // range (-PI, PI]
+        theta *= 180 / Math.PI; // rads to degs, range (-180, 180]
+        //if (theta < 0) theta = 360 + theta; // range [0, 360)
+        return theta; //!!! it's 0 to 180 and -0 to -180. Should I make it 360 instead?
+
+    },
     
     //returns the 2d XY of 3d coordinates
-    screenPos: function (x,y,z) {
+    screenPosition: function (x,y,z) {
         
         x -= YOU.view.x;
         y -= YOU.view.y;
 
         //change tile dimensions
-        x *= RENDER.tileScale.x; //12/8 looks good, 1.5 feels good, should probably be variable at the top
-        y *= RENDER.tileScale.y; //12/8
-        z *= RENDER.tileScale.z; //12/10
+        x *= RENDER.tileScale.x;
+        y *= RENDER.tileScale.y;
+        z *= RENDER.tileScale.z;
         
-        const trueCenter = 0.5; //0.5 to truly center everything. update wtf does this mean?
-        
+        const trueCenter = 0;//.5; //0.5 to truly center everything. // !!! update wtf does this mean?
+
         const rotated = RENDER.rotate(0,0,x-trueCenter,y-trueCenter,RENDER.rotation);
-        
-        const rotatedX = rotated.x;
-        const rotatedY = -rotated.y;
 
-        const halfX = worldCanvas.width / 2; //set origin of the world, should probably be variable at the top
-        const halfY = worldCanvas.height / 1.5; //1.5 makes it render a bit further down
-        
-        
-        const distanceFromCenter = RENDER.distance({x:0,y:0},{x:x,y:y});
+        const correctedOrigin = {
 
-        //changes the 3d aspect ratio of all tiles, different from z? it does weird squishing, maybe I should just remove
-        const tileHeight = 1; //1.5
-        const tileWidth = 1; //1.5
+            x: 0, //worldCanvas.width / RENDER.originPosition.x,
+            y: 0//worldCanvas.height / RENDER.originPosition.y
         
-        const screenX = halfX + (rotatedX * RENDER.fontPx/tileHeight);
-        const screenY = halfY + (rotatedY / (RENDER.renderTilt) - z-trueCenter) * RENDER.fontPx/(tileWidth);
+        }
         
-        
-        //this code can give a curvature effect, I commented it out. the earth is flat B)
+        const screenX = correctedOrigin.x + (rotated.x * RENDER.fontPx);
+        const screenY = correctedOrigin.y + (-rotated.y / (RENDER.renderTilt) - z-trueCenter) * RENDER.fontPx;
+    
+        //* this code can give a curvature effect, I commented it out. the earth is flat B)
         //screenY += 0.005 * Math.pow(distanceFromCenter, RENDER.curve); //what is 0.005?
         
-        return {x:screenX,y:screenY,s:distanceFromCenter};
+        return {x:screenX,y:screenY};
         
     },
     
-    //gets distance between 2 spoints
+    //gets distance between 2 points
     distance: function (point1, point2) {
 
       const distanceX = point1.x - point2.x;
@@ -159,77 +173,116 @@ const RENDER = {
         
     },
 
+    isWithinRenderDistance: function (tile) {
+        return Math.abs(tile.x-YOU.view.x) < RENDER.viewDistance && Math.abs(tile.y-YOU.view.y) < RENDER.viewDistance;
+    },
+
+    isOutlier: function (tile) {
+
+        if (RENDER.highlighterMode) {
+
+            const horizontalOutlier = CURSOR.plane.mode == "horizontal" && tile.z != CURSOR.select.z;
+            const xOutlier = CURSOR.plane.mode == "vertical" && CURSOR.plane.facing[1] == "x" && tile.x != CURSOR.select.x;
+            const yOutlier = CURSOR.plane.mode == "vertical" && CURSOR.plane.facing[1] == "y" && tile.y != CURSOR.select.y;
+            
+            return horizontalOutlier || xOutlier || yOutlier;
+
+        }
+
+    },
+
     //render a single character
     character: function (tile, i) {
         
-        context.fillStyle = "black";//tile.color;
-        context.font = RENDER.fontPx + "px Courier New"; //can this be cut for optimization?
+        context.fillStyle = "black"; //!!!tile.color;
 
-        let canvasCoordinate = RENDER.screenPos(tile.x+0.5,tile.y+0.5,tile.z);
+        let canvasCoordinate = RENDER.screenPosition(tile.x+0.5,tile.y+0.5,tile.z);
         const half = context.measureText(tile.char).width / 2;
         canvasCoordinate.x -= half;
-        
-        const withinRenderDistance = Math.abs(tile.x-YOU.view.x) < RENDER.viewDistance && Math.abs(tile.y-YOU.view.y) < RENDER.viewDistance;
 
-        const horizontalOutlier = CURSOR.plane.mode == "horizontal" && tile.z != CURSOR.select.z;
-        const xOutlier = CURSOR.plane.mode == "vertical" && CURSOR.plane.facing[1] == "x" && tile.x != CURSOR.select.x;
-        const yOutlier = CURSOR.plane.mode == "vertical" && CURSOR.plane.facing[1] == "y" && tile.y != CURSOR.select.y;
-        const outlier = horizontalOutlier || xOutlier || yOutlier;
-    
-        if (RENDER.highlighterMode && outlier) {
+        if ( RENDER.isOutlier(tile) ) {
             context.fillStyle = '#e6e6e6';
         }
 
-        if (withinRenderDistance) {
-            
-            context.fillText(
-                tile.char,
-                canvasCoordinate.x,
-                canvasCoordinate.y
-            );
-
-        }
+        context.fillText(
+            tile.char,
+            canvasCoordinate.x,
+            canvasCoordinate.y
+        );
         
     },
 
     //render a single image
     image: function (tile, i) {
-        
-        //context.fillStyle = "black";//tile.color;
-        //context.font = RENDER.fontPx + "px Courier New"; //can this be cut for optimization?
 
         const size = RENDER.fontPx * 0.8;
 
-        let canvasCoordinate = RENDER.screenPos(tile.x+0.5,tile.y+0.5,tile.z);
+        let canvasCoordinate = RENDER.screenPosition(tile.x,tile.y,tile.z);
         const half = size / 2;
         canvasCoordinate.x -= half;
         canvasCoordinate.y -= size;
 
-        const withinRenderDistance = Math.abs(tile.x-YOU.view.x) < RENDER.viewDistance && Math.abs(tile.y-YOU.view.y) < RENDER.viewDistance;
-
-        const horizontalOutlier = CURSOR.plane.mode == "horizontal" && tile.z != CURSOR.select.z;
-        const xOutlier = CURSOR.plane.mode == "vertical" && CURSOR.plane.facing[1] == "x" && tile.x != CURSOR.select.x;
-        const yOutlier = CURSOR.plane.mode == "vertical" && CURSOR.plane.facing[1] == "y" && tile.y != CURSOR.select.y;
-        const outlier = horizontalOutlier || xOutlier || yOutlier;
-    
-        if (RENDER.highlighterMode && outlier) {
-            context.fillStyle = '#e6e6e6'; //there needs to be a grey out feature
+        if ( RENDER.isOutlier(tile) ) {
+            context.globalAlpha = 0.5; //!!! should this reset later?
         }
 
         const image = document.getElementById(tile.char);
 
-        if (withinRenderDistance) {
+        
+        //if tile is an entity tile
+        let distanceHeight = 1; //!!! better name for distanceHeight?
+        let degrees = 0;
+        //distanceHeight = RENDER.distance({x:0,y:0},tile) / 3;
+        //degrees = 90 + RENDER.getLineAngle({x:0,y:0},canvasCoordinate); //!!!notes?
+        
 
-            //context.imageSmoothingEnabled = false;
-            context.drawImage(
-                image,
-                Math.round(canvasCoordinate.x),
-                Math.round(canvasCoordinate.y),
-                Math.round(size),//width
-                Math.round(size),//height
-            );
 
-        }
+
+        //save canvas data
+        context.save();
+        
+        //translate to canvas origin
+        context.translate(
+            (worldCanvas.width/2),
+            (worldCanvas.height/2)
+        );
+
+        //translate to the canvas coordinate
+        context.translate(
+            canvasCoordinate.x,
+            canvasCoordinate.y
+        );
+        
+        //rotate the screen
+        context.rotate((degrees)*Math.PI/180); //!!!should this be alternate function? should it detect if the image has an angle first?
+
+        //undo translation
+        context.translate(
+            -canvasCoordinate.x,
+            -canvasCoordinate.y
+        );
+        
+
+        //draw depth image //!!!should be commented out?
+        context.drawImage(
+            image,
+            Math.round(canvasCoordinate.x - Math.round((size * tile.w))/2),
+            Math.round(canvasCoordinate.y - 2 - Math.round(size * tile.h * distanceHeight)), //!!! comment better explanation for these
+            Math.round(size * tile.w),//width
+            Math.round(size * tile.h * distanceHeight),//height
+        );
+
+        //draw image
+        context.drawImage(
+            image,
+            Math.round(canvasCoordinate.x - Math.round((size * tile.w))/2),
+            Math.round(canvasCoordinate.y - Math.round(size * tile.h * distanceHeight)), //!!! comment better explanation for these
+            Math.round(size * tile.w),//width
+            Math.round(size * tile.h * distanceHeight),//height
+        );
+
+        //restore canvas data
+        context.restore();
         
     },
     
@@ -242,7 +295,7 @@ const RENDER = {
     },
 
     //all objects
-    objects: function (array) { //should it really be "array"?
+    objects: function (array) { //!!! should it really be "array"?
         
         
 
@@ -250,7 +303,7 @@ const RENDER = {
             
             RENDER.debugCount++;
 
-            const trueTile = array[i]; //define tile
+            const trueTile = array[i]; //define tile //!!!wtf is trueTile
 
             const tile = {
                 x: YOU.view.x + trueTile.x,
@@ -260,19 +313,23 @@ const RENDER = {
                 color: trueTile.color
             }
 
-            if (tile.char == "box") {
-                context.strokeStyle = "black";//tile.color;
-                //RENDER.box(tile.x-YOU.view.x,tile.y-YOU.view.y,tile.z,1,1,1);
-            } else if (tile.char.length > 1 && tile.char != "Loading Tiles...") {
+            if ( !RENDER.isWithinRenderDistance(tile) ) { //!!!refactoring?
+                //tile is NOT within render distance
+            }
+            
+            else if (tile.char == "box") {
+                context.strokeStyle = "black";//!!!tile.color;
+                //!!!RENDER.box(tile.x-YOU.view.x,tile.y-YOU.view.y,tile.z,1,1,1);
+            }
+            
+            else if (tile.char.length > 1 && tile.char != "Loading Tiles...") { //!!! should be better way of detecting this
                 RENDER.image(trueTile,i);
-            } else {
+            } 
+            
+            else {
                 RENDER.character(trueTile,i);
             }
         }
-    },
-    
-    UI: function () {
-        
     },
     
     //draws a shape from vertices
@@ -300,7 +357,7 @@ const RENDER = {
         context.lineWidth = 1;
     },
 
-    generateCharModel: function(x,y,z,char) {
+    generateCharacterModel: function(x,y,z,char) { //!!! unfinished
 
         const underscoreNorthSouth = {
             start: 0,
@@ -309,8 +366,8 @@ const RENDER = {
 
     },
     
-    generateBox: function (x,y,z,length,width,height) {
-        
+    generateBox: function (x,y,z,length,width,height) { //!!! could use comments or refactoring
+
         const points = {
             
             top: {
@@ -358,13 +415,13 @@ const RENDER = {
         return box;
     },
     
-    box: function (x,y,z,length,width,height) { //should this use screenpos?
+    box: function (x,y,z,length,width,height,type) { //!!! should this use screenPosition?
         
         const faces = RENDER.generateBox(x,y,z,length,width,height).faces;
         
         for (let a = 0; a < faces.length; a++) {
             for (let j = 0; j < faces[a].length; j++) {
-                faces[a][j] = RENDER.screenPos(
+                faces[a][j] = RENDER.screenPosition(
                     faces[a][j].x,
                     faces[a][j].y,
                     faces[a][j].z
@@ -378,11 +435,12 @@ const RENDER = {
     //cursor and selected plane
     selected: function() {
         
-        context.strokeStyle = "#bfbfbf";//'#E8ECFB';
+        context.strokeStyle = "#bfbfbf";
+
         RENDER.box(YOU.view.x-(15*4),YOU.view.y-(15*4),0,2*(15*4),2*(15*4),0); //box
         RENDER.box(YOU.view.x,YOU.view.y+(15*4)-2,0,4,0,0); //notch
 
-        context.strokeStyle = "black";//CURSOR.select.color;
+        context.strokeStyle = "black";//!!!CURSOR.select.color;
         
         //3d cursor
         if (CURSOR.plane.mode == "horizontal") {
@@ -394,7 +452,7 @@ const RENDER = {
             RENDER.box(CURSOR.select.x+0.25,CURSOR.select.y,CURSOR.select.z,1,0.5,1);
         }
         
-        RENDER.box(CURSOR.select.x+0.5,CURSOR.select.y+0.5,CURSOR.select.z,0,0,-CURSOR.select.z); //kinda hacky cursor line, too thick
+        RENDER.box(CURSOR.select.x+0.5,CURSOR.select.y+0.5,CURSOR.select.z,0,0,-CURSOR.select.z); //!!!kinda hacky cursor line, too thick
 
         
         if (typeof CURSOR.radiusTiles[0] !== 'undefined') {
@@ -402,24 +460,24 @@ const RENDER = {
         }
         
 
-        //player
-        RENDER.character(
-            {
-                x: YOU.coords.x,
-                y: YOU.coords.y,
-                z: 0,
-                char: "☖"
-            },0
-        );
+        //!!! Player character icons
+        // RENDER.character(
+        //     {
+        //         x: YOU.coords.x,
+        //         y: YOU.coords.y,
+        //         z: 0,
+        //         char: "☖"
+        //     },0
+        // );
 
-        RENDER.character(
-            {
-                x: YOU.coords.x,
-                y: YOU.coords.y,
-                z: 1,
-                char: "⚇"
-            },0
-        );
+        // RENDER.character(
+        //     {
+        //         x: YOU.coords.x,
+        //         y: YOU.coords.y,
+        //         z: 1,
+        //         char: "⚇"
+        //     },0
+        // );
         
     },
     

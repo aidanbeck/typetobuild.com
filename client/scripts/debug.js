@@ -32,8 +32,8 @@ const DEBUG = {
             context.fillText(".override: " + RENDER.override,200*1,20*8);
             context.fillText(".essentialFrame: " + RENDER.essentialFrame,200*1,20*9);
             context.fillText(".frameCounter: " + RENDER.frameCounter,200*1,20*10);
-            context.fillText(".lasttilt: " + RENDER.lasttilt,200*1,20*11);
-            context.fillText(".lastrotation: " + RENDER.lastrotation,200*1,20*12);
+            context.fillText(".previoustilt: " + RENDER.previoustilt,200*1,20*11);
+            context.fillText(".previousrotation: " + RENDER.previousrotation,200*1,20*12);
             
             context.fillText("DEBUG",200*3,20*1);
             context.fillText(".mode: " + DEBUG.mode,200*3,20*2);
@@ -74,7 +74,7 @@ const DEBUG = {
             context.fillText("CURSOR",200*0,400*1);
             context.fillText(".select: " + JSON.stringify(CURSOR.select),200*0,20+400*1);
             context.fillText(".tile: " + JSON.stringify(CURSOR.tile),200*0,40+400*1);
-            context.fillText(".lastSelect: " + JSON.stringify(CURSOR.lastSelect),200*0,60+400*1);
+            context.fillText(".previousSelect: " + JSON.stringify(CURSOR.previousSelect),200*0,60+400*1);
             context.fillText(".plane.mode: " + CURSOR.plane.mode,200*0,80+400*1);
             context.fillText(".plane.facing: " + CURSOR.plane.facing,200*0,100+400*1);
             context.fillText(".withinRadius: " + JSON.stringify(CURSOR.withinRadius),200*0,120+400*1);
