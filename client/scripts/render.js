@@ -148,8 +148,8 @@ const RENDER = {
 
         const correctedOrigin = {
 
-            x: 0, //worldCanvas.width / RENDER.originPosition.x,
-            y: 0//worldCanvas.height / RENDER.originPosition.y
+            x: worldCanvas.width / RENDER.originPosition.x,
+            y: worldCanvas.height / RENDER.originPosition.y
         
         }
         
