@@ -217,7 +217,7 @@ const RENDER = {
 
         const size = RENDER.fontPx * 0.8;
 
-        let canvasCoordinate = RENDER.screenPosition(tile.x,tile.y,tile.z);
+        let canvasCoordinate = RENDER.screenPosition(tile.x+0.5,tile.y+0.5,tile.z);
         const half = size / 2;
         canvasCoordinate.x -= half;
         canvasCoordinate.y -= size;
@@ -238,51 +238,51 @@ const RENDER = {
 
 
 
-        //save canvas data
-        context.save();
+        // //save canvas data
+        // context.save();
         
-        //translate to canvas origin
-        context.translate(
-            (worldCanvas.width/2),
-            (worldCanvas.height/2)
-        );
+        // //translate to canvas origin
+        // context.translate(
+        //     (worldCanvas.width/2),
+        //     (worldCanvas.height/2)
+        // );
 
-        //translate to the canvas coordinate
-        context.translate(
-            canvasCoordinate.x,
-            canvasCoordinate.y
-        );
+        // //translate to the canvas coordinate
+        // context.translate(
+        //     canvasCoordinate.x,
+        //     canvasCoordinate.y
+        // );
         
-        //rotate the screen
-        context.rotate((degrees)*Math.PI/180); //!!!should this be alternate function? should it detect if the image has an angle first?
+        // //rotate the screen
+        // context.rotate((degrees)*Math.PI/180); //!!!should this be alternate function? should it detect if the image has an angle first?
 
-        //undo translation
-        context.translate(
-            -canvasCoordinate.x,
-            -canvasCoordinate.y
-        );
+        // //undo translation
+        // context.translate(
+        //     -canvasCoordinate.x,
+        //     -canvasCoordinate.y
+        // );
         
 
-        //draw depth image //!!!should be commented out?
-        context.drawImage(
-            image,
-            Math.round(canvasCoordinate.x - Math.round((size * tile.w))/2),
-            Math.round(canvasCoordinate.y - 2 - Math.round(size * tile.h * distanceHeight)), //!!! comment better explanation for these
-            Math.round(size * tile.w),//width
-            Math.round(size * tile.h * distanceHeight),//height
-        );
+        // //draw depth image //!!!should be commented out?
+        // context.drawImage(
+        //     image,
+        //     Math.round(canvasCoordinate.x - Math.round((size * tile.w))/2),
+        //     Math.round(canvasCoordinate.y - 2 - Math.round(size * tile.h * distanceHeight)), //!!! comment better explanation for these
+        //     Math.round(size * tile.w),//width
+        //     Math.round(size * tile.h * distanceHeight),//height
+        // );
 
         //draw image
         context.drawImage(
             image,
-            Math.round(canvasCoordinate.x - Math.round((size * tile.w))/2),
-            Math.round(canvasCoordinate.y - Math.round(size * tile.h * distanceHeight)), //!!! comment better explanation for these
-            Math.round(size * tile.w),//width
-            Math.round(size * tile.h * distanceHeight),//height
+            Math.round(canvasCoordinate.x),
+            Math.round(canvasCoordinate.y), //!!! comment better explanation for these
+            Math.round(size),//width
+            Math.round(size * distanceHeight),//height
         );
 
-        //restore canvas data
-        context.restore();
+        // //restore canvas data
+        // context.restore();
         
     },
     

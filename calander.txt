@@ -83,7 +83,6 @@ ALPHA 1.0
 ✅-if location is not target location, move player to target
 ✅-remove botched stamina
 ✅-less jankey ctrl+arrows //made them snap to KEYBOARD.rotationSnap value
-make vertical rotation not get stuck on max and min value by overshooting 1 and 135
 
 TODO
 
@@ -153,6 +152,7 @@ doesn't work with chrome trackpad, zooms in and out
 browser zoom is janky and weird
 players slowly get pulled back to center bug
 fix speed & zoom & things affected by fontPx
+make vertical rotation not get stuck on max and min value by overshooting 1 and 135
 
 FEATURES
 if nothing is clicked, divide the world polygon to find the ground tile

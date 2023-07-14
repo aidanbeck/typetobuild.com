@@ -39,40 +39,45 @@ const WINDOWS = {
         }, 1);
     },
 
-    dNum:0,
+    dNum:0, //window number
 
     build: function(object) { //this will take an inventory object as an input, and create a new window with it's contents
         
+        //grab templates
         const template = document.querySelector('#inventoryTemplate');
         const tabTemplate = document.querySelector('#inventoryTemplateTab');
         
+        //clone templates
         const element = template.cloneNode(true);
         const elementTab = tabTemplate.cloneNode(true);
 
+        //set id's
         const id = "window" + WINDOWS.dNum;
         const tabId = "tab" + WINDOWS.dNum;
         element.id = id;
         elementTab.id = id + "Tab";
 
+        //update number of windows //!!! this could be replace with the length of WINDOWS.list
         WINDOWS.dNum++;
 
-        //customize
+        //customize //!!!customize what?
         //element.querySelector('.inventoryContainer.inventoryAddress.inventoryMinimize').onclick = "WINDOWS.minimize('" + id + "')";
         
+        //exit & minimize onclick
         element.querySelector('.inventoryMinimize').setAttribute('onclick', 'WINDOWS.minimize("' + id + '")');
         element.querySelector('.inventoryExit').setAttribute('onclick', 'WINDOWS.exit("' + id + '")');
-        
+        //tab minimize onclick
         elementTab.setAttribute('onclick', 'WINDOWS.minimize("' + id + '")');
         
-
-
-
+        //append new window to windows div
         const container = document.querySelector('#windows');
         container.appendChild(element);
 
+        //append new tab to minimizedTabs div
         const tabContainer = document.querySelector('#minimizedTabs');
         tabContainer.appendChild(elementTab);
 
+        //enable dragging
         WINDOWS.dragElement(document.getElementById(id));
     },
 

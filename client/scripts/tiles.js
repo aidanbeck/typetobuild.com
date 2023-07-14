@@ -110,7 +110,4 @@ const TILES = {
         
     },
     
-    //index of tiles to render
-    //sort through tiles    
-    
 }
