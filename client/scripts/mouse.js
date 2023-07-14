@@ -169,6 +169,20 @@ const MOUSE = {
         else if (event.button === 0 && !movingWindow) { //left click
 
             CURSOR.select = CURSOR.selectTile(CURSOR.radiusTiles[CURSOR.radiusTiles.length-1]);
+
+            //if it hits the ground
+            if (typeof CURSOR.select.x === 'undefined') {
+                const click = MOUSE.getCursorPosition(worldCanvas, event);
+
+                const floorCoords = CURSOR.getFloorTile(click,0,120);
+
+                CURSOR.select = {
+                    x: floorCoords.x,
+                    y: floorCoords.y,
+                    z: 0
+                };
+            }
+
             CURSOR.enterSelect = Object.assign({}, CURSOR.select);
 
             MOUSE.drag.origin = MOUSE.getCursorPosition(worldCanvas, event);

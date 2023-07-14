@@ -224,6 +224,8 @@ const RENDER = {
 
         if ( RENDER.isOutlier(tile) ) {
             context.globalAlpha = 0.5; //!!! should this reset later?
+        } else {
+            context.globalAlpha = 1;
         }
 
         const image = document.getElementById(tile.char);
@@ -327,7 +329,10 @@ const RENDER = {
             } 
             
             else {
-                RENDER.character(trueTile,i);
+                //* https://youtu.be/w5wP-MgxMWY
+                trueTile.char = "wb";
+                RENDER.image(trueTile,i);
+                //RENDER.character(trueTile,i);
             }
         }
     },
@@ -415,7 +420,7 @@ const RENDER = {
         return box;
     },
     
-    box: function (x,y,z,length,width,height,type) { //!!! should this use screenPosition?
+    box: function (x,y,z,length,width,height) { //!!! should this use screenPosition?
         
         const faces = RENDER.generateBox(x,y,z,length,width,height).faces;
         

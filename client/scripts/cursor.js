@@ -255,11 +255,65 @@ const CURSOR = {
         }
 
         if (CURSOR.radiusTiles.length == 0) {
-            //create one at intersection? or should this happen in render?
+            
         }
 
         TILES.sortByDistance(CURSOR.radiusTiles); //does this need to be done? if they're already being sorted by distance? A: yes, perhaps because of decimal offset
     },
+
+    getFloorTile: function (click, face, gridResolution) {
+        
+        face = RENDER.generateBox(YOU.view.x-(15*4),YOU.view.y-(15*4),0,2*(15*4),2*(15*4),0).faces[0]; //!!! could be precalculated
+
+        // Calculate the sides of the parallelogram
+        const p1 = RENDER.screenPosition(face[0].x,face[0].y,face[0].z);
+        const p2 = RENDER.screenPosition(face[1].x,face[1].y,face[1].z);
+        const p3 = RENDER.screenPosition(face[2].x,face[2].y,face[2].z);
+        const p4 = RENDER.screenPosition(face[3].x,face[3].y,face[3].z);
+
+        const side1 = { x: p2.x - p1.x, y: p2.y - p1.y };
+        const side2 = { x: p4.x - p1.x, y: p4.y - p1.y };
+
+        // Calculate the transformation matrix from parallelogram to rectangle
+        const transformMatrix = [
+            [side1.x, side2.x],
+            [side1.y, side2.y]
+        ];
+
+        // Invert the transformation matrix
+        const inverseMatrix = CURSOR.invertMatrix(transformMatrix);
+    
+      
+        // Calculate the click position relative to the parallelogram origin
+        const relativeX = click.x - p1.x;
+        const relativeY = click.x - p1.y;
+      
+        // Apply the inverse transformation to get the click position in the parallelogram's coordinate system
+        const transformedX =
+            inverseMatrix[0][0] * relativeX + inverseMatrix[0][1] * relativeY;
+        const transformedY =
+            inverseMatrix[1][0] * relativeX + inverseMatrix[1][1] * relativeY;
+
+        // Calculate the cell dimensions
+        const cellWidth = Math.sqrt(side1.x ** 2 + side1.y ** 2) / gridResolution;
+        const cellHeight = Math.sqrt(side2.x ** 2 + side2.y ** 2) / gridResolution;
+
+        // Calculate the click position in terms of grid cells
+        const cellX = Math.floor(transformedX / cellWidth);
+        const cellY = Math.floor(transformedY / cellHeight);
+
+        console.log(cellX,cellY);
+
+        return { x: cellX, y: cellY };
+      },
+      invertMatrix: function (matrix) {
+        const determinant = matrix[0][0] * matrix[1][1] - matrix[0][1] * matrix[1][0];
+        const inverseMatrix = [
+          [matrix[1][1] / determinant, -matrix[0][1] / determinant],
+          [-matrix[1][0] / determinant, matrix[0][0] / determinant]
+        ];
+        return inverseMatrix;
+      },
     
     rayCasting: function (point, polygon){ //github.com/isedgar/1f5c5b4cf34a43d4db15f9b4fe58b04f
 
