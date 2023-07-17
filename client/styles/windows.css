@@ -1,16 +1,4 @@
-/* INVENTORY WINDOWS */
-.moveable {
-  user-select: none;
-  position: absolute;
-  z-index: 9;
-  
-  top:8px;
-  left:968px;
-
-  background-color: rgba(245,245,245,0.95);
-  box-shadow: 0 2px 5px rgba(0,0,0,0.5);
-}
-
+/*TEMPLATE ELEMENTS*/
 #inventoryTemplate {
   display: none;
 }
@@ -18,18 +6,30 @@
   display: none;
 }
 
-.inventory {
+/*WINDOW ANIMATIONS*/
+.window {
+
+  position: absolute;
+
   opacity: 0;
   transition: opacity 0.1s ease-in-out;
+
 }
-.show {
+.show { /*makes the window visible*/
   opacity: 1;
   transition: opacity 0.1s ease-in-out;
 }
 
+/*Main Inventory Class*/
 .inventoryContainer {
-  background-color: rgb(184,191,161,1);
-  background-color: rgb(229,211,67,0.4);
+
+  user-select: none;
+
+  top:8px; /*!!! should be different spot*/
+  left:968px;
+
+  background-color: rgba(239,231,173,0.99);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.5);
 
   display: grid;
   grid-template-areas:
@@ -40,6 +40,7 @@
 
 }
 
+/*Inventory Address Bar*/
 .inventoryAddress {
   grid-area: address;
   cursor: move;
@@ -85,7 +86,7 @@
 
 }
 
-
+/*Inventory Sidebar*/
 .inventorySidebar {
   grid-area: sidebar;
   background-color: rgb(184,191,161,1);
@@ -109,11 +110,9 @@
   background-color: rgb(214,221,191,1);
 }
 
-
-
+/*Inventory Contents*/
 .inventoryFiles {
   grid-area: files;
-  
 }
 .inventoryList {
   display: none;
@@ -164,9 +163,29 @@
   vertical-align: middle;
   width: 48px;
   image-rendering: pixelated;
-
-  
 }
 .inventoryGridItem:hover {
   background-image: linear-gradient(to bottom, rgb(184,191,161,0.5), rgb(184,191,161,0.8));
+}
+
+/*Single Item Window*/
+.holdingItemSquare {
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 99;
+  position: absolute;
+
+  background-color: rgb(184,191,161,1);
+  border-radius: 100%;
+  border: 5px solid rgb(184,191,161,1); /*!!!could mess with styles more*/
+
+  pointer-events: auto; /*!!!should be none eventually*/
+}
+.holdingItemSquare img { /*copies .inventoryGridItem img*/
+  vertical-align: middle;
+  width: 48px;
+  image-rendering: pixelated;
 }
