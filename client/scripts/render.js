@@ -329,10 +329,8 @@ const RENDER = {
             } 
             
             else {
-                //* https://youtu.be/w5wP-MgxMWY
-                trueTile.char = "wb";
-                RENDER.image(trueTile,i);
-                //RENDER.character(trueTile,i);
+
+                RENDER.character(trueTile,i);
             }
         }
     },
