@@ -68,7 +68,7 @@
 
             <div class="inventoryMinimize selectable" onclick="WINDOWS.minimize('inventoryTemplateX')">🗕</div>
             <div class="inventoryExit selectable" onclick="WINDOWS.exit('inventoryTemplateX')">✖</div>
-            
+
           </div>
 
           <!--Side Bar-->
@@ -116,17 +116,17 @@
     </div>
 
     <!--OPTIONS MENU-->
-    <div id="optionsMenu" class="window show">
+    <div id="optionsMenu" class="window show" style="display:none">
 
       <div class="inventoryContainer">
         
         <!--Top Bar-->
         <div class="inventoryAddress">
 
-          <div class="inventoryDirectorybar selectable" onclick="WINDOWS.direct()"><i>About</i></div>
+          <div class="inventoryDirectorybar selectable" onclick="WINDOWS.direct()"><i>Settings</i></div>
 
-          <div class="inventoryMinimize selectable" onclick="WINDOWS.minimize('inventoryTemplateX')">🗕</div>
-          <div class="inventoryExit selectable" onclick="WINDOWS.exit('inventoryTemplateX')">✖</div>
+          <div class="inventoryMinimize selectable" onclick="WINDOWS.minimize('optionsMenu')">🗕</div>
+          
         </div>
 
         <!--Side Bar-->
@@ -144,13 +144,13 @@
         <div id="debugFiles" class="inventoryFiles">
 
           <div class="inventoryList">
-            <div class="inventoryListItem"><img src="imgs/dust/backpack.png"> <b>Backpack</b></div>
-            <div class="inventoryListItem"><img src="imgs/dust/molotov.png"> <b>Molotov</b></div>
-            <div class="inventoryListItem"><img src="imgs/dust/canopener.png"> <b>Can Opener</b></div>
-            <div class="inventoryListItem"><img src="imgs/dust/crowbar.png"> <b>Crowbar</b></div>
-            <div class="inventoryListItem"><img src="imgs/dust/hammer.png"> <b>Hammer</b></div>
-            <div class="inventoryListItem"><img src="imgs/dust/toothbrush.png"> <b>Tooth Brush</b></div>
-            <div class="inventoryListItem"><img src="imgs/dust/toothbrush.png"> <b>Tooth Brush</b></div>
+            <div class="inventoryListItem"><b>viewDistance</b></div>
+            <div class="inventoryListItem"><b>chunkRange</b></div>
+            <div class="inventoryListItem"><b>tileScale.z</b></div>
+            <div class="inventoryListItem"><b>rotationSnap</b></div>
+            <div class="inventoryListItem"><b>originPosition.x</b></div>
+            <div class="inventoryListItem"><b>originPosition.y</b></div>
+            <div class="inventoryListItem"><b>backSpaceMode</b></div>
           </div>
         </div>
       </div>
@@ -164,7 +164,7 @@
     <header>
       <div class="header-buttons">
 
-        <strong class="version">☰ Alpha 1.0 <strong id="coordinates"></strong></strong>
+        <strong class="version"><strong id="optionsMenuTab" class="header-buttons-span" onclick="WINDOWS.maximize('optionsMenu')">☰ Alpha 1.0</strong> <strong id="coordinates"></strong></strong>
         
 
         <div id="minimizedTabs">
