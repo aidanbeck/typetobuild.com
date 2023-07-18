@@ -57,7 +57,7 @@ const WINDOWS = {
         element.id = id;
         elementTab.id = id + "Tab";
 
-        //update number of windows //!!! this could be replace with the length of WINDOWS.list
+        //update number of windows //!!! ^this could be replace with the length of WINDOWS.list
         WINDOWS.dNum++;
 
         //customize //!!!customize what?
@@ -68,6 +68,33 @@ const WINDOWS = {
         element.querySelector('.inventoryExit').setAttribute('onclick', 'WINDOWS.exit("' + id + '")');
         //tab minimize onclick
         elementTab.setAttribute('onclick', 'WINDOWS.minimize("' + id + '")');
+
+
+        //address bar
+        elementTab.innerHTML = object.name;
+
+        //side bar
+
+        //contents //!!!List Only, not grid
+        //!!! should detect if folder is a list or grid folder
+        let containerString = "";
+        for (let i in object.contains) {
+
+            let item = object.contains[i];
+
+            if (item == 0) {
+                //containerString += container.slots[i].icon; //!!!shot slot background icon if there is one 
+            } else {
+                //create a new item element
+                containerString += '<div class="inventoryListItem">';
+
+                containerString += '<img src="imgs/dust/' + item.icon + '.png">';
+                containerString += '<b> ' + item.name + '</b>';
+
+                containerString += '</div>';
+            }
+        }
+        element.querySelector('.inventoryList').innerHTML = containerString;
         
         //append new window to windows div
         const container = document.querySelector('#windows');

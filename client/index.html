@@ -59,11 +59,13 @@
             <div class="inventoryUndo selectable">🡄</div>
             <div class="inventoryRedo selectable">🡆</div>
 
+            <span>
             <div class="inventoryDirectorybar selectable" onclick="WINDOWS.direct()"><i>You</i></div>
             <div class="inventoryDirectorybar">›</div>
             <div class="inventoryDirectorybar selectable" onclick="WINDOWS.direct()"><i>Backpack</i></div>
             <div class="inventoryDirectorybar">›</div>
             <div class="inventoryDirectorybar selectable" onclick="WINDOWS.direct()"><i><b>Garbage Bag</b></i></div>
+            </span>
 
             <div class="inventoryMinimize selectable" onclick="WINDOWS.minimize('inventoryTemplateX')">🗕</div>
             <div class="inventoryExit selectable" onclick="WINDOWS.exit('inventoryTemplateX')">✖</div>
@@ -79,9 +81,9 @@
               <div class="inventorySideItem">› Nearby</div>
             </div>
             
-            <div class="inventorySidebarToggle">
+            <!--div class="inventorySidebarToggle">
               ‹<br><br>
-            </div>
+            </div-->
 
           </div>
 
@@ -89,13 +91,8 @@
           <div id="debugFiles" class="inventoryFiles">
 
             <div class="inventoryList">
-              <div class="inventoryListItem"><img src="imgs/dust/backpack.png"> <b>Backpack</b></div>
-              <div class="inventoryListItem"><img src="imgs/dust/molotov.png"> <b>Molotov</b></div>
-              <div class="inventoryListItem"><img src="imgs/dust/canopener.png"> <b>Can Opener</b></div>
-              <div class="inventoryListItem"><img src="imgs/dust/crowbar.png"> <b>Crowbar</b></div>
-              <div class="inventoryListItem"><img src="imgs/dust/hammer.png"> <b>Hammer</b></div>
-              <div class="inventoryListItem"><img src="imgs/dust/toothbrush.png"> <b>Tooth Brush</b></div>
-              <div class="inventoryListItem"><img src="imgs/dust/toothbrush.png"> <b>Tooth Brush</b></div>
+              <!--div class="inventoryListItem"></div-->
+              <!--div class="inventoryListItem"><img src="imgs/dust/backpack.png"> <b>Backpack</b></div-->
             </div>
 
             <div class="inventoryGrid">
@@ -173,7 +170,7 @@
         <div id="minimizedTabs">
           <span id="inventoryTemplateTab" class="header-buttons-span" onclick="WINDOWS.minimize('inventoryTemplate')">inventoryTemplate</span>
         </div>
-        <span class="header-buttons-span" onclick="WINDOWS.build(YOU.inventory)">🗗</span>
+        <span class="header-buttons-span" onclick="WINDOWS.build(PLAYER)">🗗</span>
 
       </div>
     </header>

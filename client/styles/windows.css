@@ -118,7 +118,7 @@
   grid-area: files;
 }
 .inventoryList {
-  display: none;
+  display: visible; /*!!!none*/
 }
 .inventoryListItem {
   border: 1px solid rgb(198,152,106,0.8);
@@ -135,7 +135,7 @@
 }
 .inventoryGrid {
   
-  display: grid;
+  display: none; /*!!!grid*/
   grid-gap: 5px;
   margin: 5px;
   padding: 5px;

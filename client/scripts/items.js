@@ -1,37 +1,5 @@
 // items.js
 const ITEMS = {
-    //how do you stop infinite stacking slots? weight system that only targets specific problematic items?
-    
-    debug: {
-        player: 0,
-        container: 0
-    },
-
-    setup: function() {
-        ITEMS.debug.player = new ITEMS.class.Player();
-        ITEMS.debug.container = new ITEMS.class.Container();
-        ITEMS.debug.container.contains[0] = new ITEMS.class.Belt();
-        ITEMS.debug.container.contains[1] = new ITEMS.class.Umbrella();
-
-        //ITEMS.listInventory();
-    },
-
-    buildInventoryWindow: function(object) {
-        // let object = ITEMS.debug.player;
-
-        // //display container
-        // let containerString = "";
-        // for (i=0; i < container.contains.length; i++) {
-        //     if (container.contains[i] == 0) {
-        //         containerString += container.slots[i].icon;
-        //     } else {
-        //         containerString += container.contains[i].icon;
-        //     }
-        //     containerString += "<br>"
-        // }
-        // document.getElementById("debugFiles").innerHTML = containerString;
-
-    },
 
     moveItem: function(parent1,slot1,parent2,slot2) {
         //record item at slot1
@@ -49,6 +17,28 @@ const ITEMS = {
     //Stamina: Energy Pool
     class: {
 
+        Backpack: function() {
+            this.name = "Backpack";
+            this.icon = "backpack";
+
+            this.contains = [
+                0,
+                0,
+                0,
+                0,
+            ];
+        },
+
+        Toothbrush: function() {
+            this.name = "Toothbrush";
+            this.icon = "toothbrush";
+
+            this.contains = [];
+
+        },
+
+
+        
         Player: function() {
             
             this.id = "player"; //class name. class behavior?
@@ -109,39 +99,6 @@ const ITEMS = {
                 0,0,0,0, 0,0,0,0
             ];
 
-        },
-
-        Container: function() {
-            this.id = "container";
-            this.type = "placeable";
-            this.name = "Small Container";
-            this.icon = "◻";
-            this.count = 1;
-            this.fitsInside = ["standard"];
-
-            this.slots = [
-                {
-                    name: "left",
-                    icon: "◻",
-                    type: "standard"
-                },
-                {
-                    name: "middle",
-                    icon: "◻",
-                    type: "standard"
-                },
-                {
-                    name: "right",
-                    icon: "◻",
-                    type: "standard"
-                }
-            ];
-
-            this.contains = [
-                0,
-                0,
-                0
-            ]; //meta
         },
 
         Belt: function () {

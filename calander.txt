@@ -117,13 +117,33 @@ TODO
 
 2. Inventory System
 
-//mechanical
+
+⭐Check on inventory objects
 ⭐Make builder use specific object
-⭐Update window builds
-⭐Detect right click
-⭐open in new window
-⭐Drag items into other items, which doesn't drag the main window
-~⭐Dragging resizing windows
+⭐Function to refresh window
+
+⭐Detect dragging on a slot
+⭐if ^, move move item to holding internally
+⭐if ^, build holding
+
+⭐if ^, rebuild window
+
+⭐Don't drag holding if drag on slot
+⭐Center holding item on cursor
+⭐if dragging holdingItem over new window, bring that window to the front
+
+⭐Detect dropping holding
+⭐if ^ and over empty slot, delete holding and fill that slot
+⭐if ^ over full slot, move holding to slot and slot to holding
+
+⭐if ^ over folder with space, put it in first empty slot within folder
+⭐if ^ over folder without space, put it back in original spot with "x full. y returned to z".
+⭐if ^ over folder without space AND original folder without space, put it back in original spot with "x full. y returned to z".
+
+~If holding dropped not over anything, slot becomes it's own window? drops on the ground? goes back to inventory?
+⭐In window detect right click
+⭐^open in new window
+
 
 
 3. Conditions

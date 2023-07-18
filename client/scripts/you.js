@@ -3,8 +3,14 @@
 // currently this is just their coordinates
 // eventually it will be username, inventory, stats, etc
 
+
+const PLAYER = new ITEMS.class.Backpack();
+PLAYER.contains[0] = new ITEMS.class.Toothbrush();
+
+PLAYER.contains[3] = new ITEMS.class.Backpack();
+
 const YOU = {
-    
+
     coords: {
         x:0,
         y:0,
