@@ -62,39 +62,41 @@ const WINDOWS = {
 
         //customize //!!!customize what?
         //element.querySelector('.inventoryContainer.inventoryAddress.inventoryMinimize').onclick = "WINDOWS.minimize('" + id + "')";
-        
-        //exit & minimize onclick
-        element.querySelector('.inventoryMinimize').setAttribute('onclick', 'WINDOWS.minimize("' + id + '")');
-        element.querySelector('.inventoryExit').setAttribute('onclick', 'WINDOWS.exit("' + id + '")');
+
+        //tab name
+        //elementTab.innerHTML = '<img src="imgs/dust/' + object.icon + '.png"> '; //!!!could have the item icon before
+        elementTab.innerHTML = object.name;
         //tab minimize onclick
         elementTab.setAttribute('onclick', 'WINDOWS.minimize("' + id + '")');
 
-
         //address bar
-        elementTab.innerHTML = object.name;
+        let addressString = "";
+        //addressString += '<div class="inventoryUndo selectable">🡄</div><div class="inventoryRedo selectable">🡆</div>'; //!!! add arrows
+        addressString += '<div class="inventoryDirectorybar selectable" onclick="WINDOWS.direct(' + 0 + ')"><i>' + object.name + '</i></div>';
+        addressString += '<div class="inventoryMinimize selectable" onclick="WINDOWS.minimize(inventoryTemplateX)">🗕</div><div class="inventoryExit selectable" onclick="WINDOWS.exit(inventoryTemplateX)">✖</div>'
+        //finalize
+        element.querySelector('.inventoryAddress').innerHTML = addressString;
+        //exit & minimize onclick
+        element.querySelector('.inventoryMinimize').setAttribute('onclick', 'WINDOWS.minimize("' + id + '")');
+        element.querySelector('.inventoryExit').setAttribute('onclick', 'WINDOWS.exit("' + id + '")');
 
         //side bar
 
         //contents //!!!List Only, not grid
         //!!! should detect if folder is a list or grid folder
-        let containerString = "";
+        let itemsString = "";
         for (let i in object.contains) {
 
             let item = object.contains[i];
 
             if (item == 0) {
-                //containerString += container.slots[i].icon; //!!!shot slot background icon if there is one 
+                //itemsString += container.slots[i].icon; //!!!shot slot background icon if there is one 
             } else {
                 //create a new item element
-                containerString += '<div class="inventoryListItem">';
-
-                containerString += '<img src="imgs/dust/' + item.icon + '.png">';
-                containerString += '<b> ' + item.name + '</b>';
-
-                containerString += '</div>';
+                itemsString += '<div class="inventoryListItem"><img src="imgs/dust/' + item.icon + '.png"><b> ' + item.name + '</b></div>';
             }
         }
-        element.querySelector('.inventoryList').innerHTML = containerString;
+        element.querySelector('.inventoryList').innerHTML = itemsString;
         
         //append new window to windows div
         const container = document.querySelector('#windows');
