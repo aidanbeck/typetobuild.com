@@ -83,42 +83,41 @@ ALPHA 1.0
 ✅-if location is not target location, move player to target
 ✅-remove botched stamina
 ✅-less jankey ctrl+arrows //made them snap to KEYBOARD.rotationSnap value
-
-TODO
-
-1. General Fixes/Additions
-✅give a bit of wiggle room to fix border typing
-✅re-check valid character
-✅Get Cloudflare
-✅Why aren't tiles rendering?
-⭐-fix "Move Here" || remove <-
-⭐options menu: view distance, debug, backspace, RENDER.tileScale.z
-⭐information tab
-⭐Fix right click menu
-
-2. Inventory System
+✅-give a bit of wiggle room to fix border typing
+✅-re-check valid character
+✅-Get Cloudflare
+✅-Why aren't tiles rendering?
 ✅remove options
 ✅Make arrows not highlightable
 ✅Make Arrows same size
 ✅Make X work
 ✅Make _ work
 ✅Make clicking tab run maximizeWindow
-
-//visual
 ✅Make Grid Slots
 ✅Fix fadeout animation
 ✅Make hovering holding item
-~⭐Make window hide buttons
-~⭐visual resizing windows
-
-//internal
 ✅allow a slot to hold a count
-~allow a slot to hold multiple items with different metadata
-
-//mechanical
 ✅Dragging a window brings it to the front
 ✅create an inventory window builder function
 ✅Clicking on a tab now toggles minimize/maximize
+
+
+TODO
+
+1. General Fixes/Additions
+
+⭐-fix "Move Here" || remove <-
+⭐Fix right click menu
+
+⭐options menu: view distance, debug, backspace, RENDER.tileScale.z
+⭐information tab
+⭐community tab
+
+
+
+2. Inventory System
+
+//mechanical
 ⭐Make builder use specific object
 ⭐Update window builds
 ⭐Detect right click
@@ -137,7 +136,10 @@ TODO
 
 
 
-
+WINDOWS OTHER
+Make Inventory Hide/show sidebar button
+visual resizing windows
+allow a slot to hold multiple items with different metadata
 
 
 have client request chunks, that are then checked and sent

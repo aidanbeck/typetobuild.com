@@ -137,3 +137,4 @@ const WINDOWS = {
 
 //window id's to add. make sure header id's are the same in the HTML, but followed by "Header"
 WINDOWS.dragElement(document.getElementById("holding"));
+WINDOWS.dragElement(document.getElementById("optionsMenu"));
