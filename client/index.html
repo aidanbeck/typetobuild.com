@@ -60,18 +60,19 @@
             <div class="inventoryUndo selectable">🡄</div>
             <div class="inventoryRedo selectable">🡆</div>
 
-            <div class="inventoryDirectorybar selectable" onclick="WINDOWS.direct()"><i>You</i></div>
-            <div class="inventoryDirectorybar">›</div>
-            <div class="inventoryDirectorybar selectable" onclick="WINDOWS.direct()"><i>Backpack</i></div>
-            <div class="inventoryDirectorybar">›</div>
-            <div class="inventoryDirectorybar selectable" onclick="WINDOWS.direct()"><i><b>Garbage Bag</b></i></div>
+            <div class="inventoryDirectoryBar">
+              <span class="inventoryDirectoryField selectable" onclick="WINDOWS.direct()"><i>HigherDir</i></span>
+              <span class="inventoryDirectoryField">›</span>
+              <span class="inventoryDirectoryField selectable" onclick="WINDOWS.direct()"><i><b>CurrentDir</b></i></span>
+            </div>
+
 
             <div class="inventoryMinimize selectable" onclick="WINDOWS.minimize('inventoryTemplateX')">🗕</div>
             <div class="inventoryExit selectable" onclick="WINDOWS.exit('inventoryTemplateX')">✖</div>
 
           </div>
 
-          <!--Side Bar-->
+          <!--Side Bar--> <!--!!!Currently Disabled-->
           <div class="inventorySidebar">
             
             <div class="inventorySidebarContents">
@@ -81,9 +82,9 @@
               <div class="inventorySideItem">› Nearby</div>
             </div>
             
-            <!--div class="inventorySidebarToggle">
+            <div class="inventorySidebarToggle">
               ‹<br><br>
-            </div-->
+            </div>
 
           </div>
 
@@ -91,8 +92,9 @@
           <div id="debugFiles" class="inventoryFiles">
 
             <div class="inventoryList">
-              <!--div class="inventoryListItem"></div-->
-              <!--div class="inventoryListItem"><img src="imgs/dust/backpack.png"> <b>Backpack</b></div-->
+            
+              <div class="inventoryListItem"><img src="imgs/dust/backpack.png"> <b>Test Item</b></div>
+            
             </div>
 
             <div class="inventoryGrid">

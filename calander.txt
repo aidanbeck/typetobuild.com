@@ -116,16 +116,14 @@ TODO
 
 
 2. Inventory System
-
-
 ✅Check on inventory objects
 ✅Make builder use specific object
-⭐Function to refresh a window (direct but to itself?)
 
+⭐WINDOW.direct
 ⭐Detect dragging on a slot
+
 ⭐if ^, move move item to holding internally
 ⭐if ^, build holding
-
 ⭐if ^, rebuild window
 
 ⭐Don't drag holding if drag on slot
@@ -147,9 +145,13 @@ TODO
 
 
 3. Conditions
+have fun!
 
 4. Mini Events
-
+-render bigger images
+-make them generate, or even manually place them for now lol
+-detect if player enters event radius
+-don't let players break bigger images
 
 
 

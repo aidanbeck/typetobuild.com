@@ -39,6 +39,52 @@ const WINDOWS = {
         }, 1);
     },
 
+    direct: function(element, elementTab, object) {
+        
+        //tab
+        //* elementTab.innerHTML = '<img src="imgs/dust/' + object.icon + '.png"> '; //!!!could have the item icon before
+        elementTab.innerHTML = object.name; //!!!part of direct?
+        
+        //address bar
+        //get item name, and names of all parent folders into an array
+
+        //HIGHER DIR: <span class="inventoryDirectoryField selectable" onclick="WINDOWS.direct()"><i>HigherDir</i></span>
+        //DIVIDER: <span class="inventoryDirectoryField">›</span>
+        //CURRENT DIR (bolded): <span class="inventoryDirectoryField selectable" onclick="WINDOWS.direct()"><i><b>CurrentDir</b></i></span>
+        
+        //^get templates by cloning
+
+        //modify each template during the process somehow
+        //add each dir with dividers in between, then bold the last dir
+
+        //element.querySelector('.inventoryAddress').innerHTML = addressString;
+
+
+        //sidebar
+        //!!!TODO make functional
+
+        //contents
+        //!!! should detect if folder is a list or grid folder
+        //list
+
+        //<div class="inventoryListItem"><img src="imgs/dust/backpack.png"> <b>Test Item</b></div>
+        
+        // let itemsString = "";
+        // for (let i in object.contains) {
+
+        //     let item = object.contains[i];
+
+        //     if (item == 0) {
+        //         //itemsString += container.slots[i].icon; //!!!shot slot background icon if there is one 
+        //     } else {
+        //         //create a new item element
+        //         itemsString += '<div class="inventoryListItem"><img src="imgs/dust/' + item.icon + '.png"><b> ' + item.name + '</b></div>';
+        //     }
+        // }
+        // element.querySelector('.inventoryList').innerHTML = itemsString;
+    
+    },
+
     dNum:0, //window number
 
     build: function(object) { //this will take an inventory object as an input, and create a new window with it's contents
@@ -56,48 +102,21 @@ const WINDOWS = {
         const tabId = "tab" + WINDOWS.dNum;
         element.id = id;
         elementTab.id = id + "Tab";
-
         //update number of windows //!!! ^this could be replace with the length of WINDOWS.list
         WINDOWS.dNum++;
 
-        //customize //!!!customize what?
-        //element.querySelector('.inventoryContainer.inventoryAddress.inventoryMinimize').onclick = "WINDOWS.minimize('" + id + "')";
+        //enable dragging
+        WINDOWS.dragElement(element);
 
-        //tab name
-        //elementTab.innerHTML = '<img src="imgs/dust/' + object.icon + '.png"> '; //!!!could have the item icon before
-        elementTab.innerHTML = object.name;
-        //tab minimize onclick
-        elementTab.setAttribute('onclick', 'WINDOWS.minimize("' + id + '")');
-
-        //address bar
-        let addressString = "";
-        //addressString += '<div class="inventoryUndo selectable">🡄</div><div class="inventoryRedo selectable">🡆</div>'; //!!! add arrows
-        addressString += '<div class="inventoryDirectorybar selectable" onclick="WINDOWS.direct(' + 0 + ')"><i>' + object.name + '</i></div>';
-        addressString += '<div class="inventoryMinimize selectable" onclick="WINDOWS.minimize(inventoryTemplateX)">🗕</div><div class="inventoryExit selectable" onclick="WINDOWS.exit(inventoryTemplateX)">✖</div>'
-        //finalize
-        element.querySelector('.inventoryAddress').innerHTML = addressString;
         //exit & minimize onclick
         element.querySelector('.inventoryMinimize').setAttribute('onclick', 'WINDOWS.minimize("' + id + '")');
         element.querySelector('.inventoryExit').setAttribute('onclick', 'WINDOWS.exit("' + id + '")');
+        //tab minimize onclick
+        elementTab.setAttribute('onclick', 'WINDOWS.minimize("' + id + '")');
 
-        //side bar
+        //customize window to object
+        WINDOWS.direct(element,elementTab,object);
 
-        //contents //!!!List Only, not grid
-        //!!! should detect if folder is a list or grid folder
-        let itemsString = "";
-        for (let i in object.contains) {
-
-            let item = object.contains[i];
-
-            if (item == 0) {
-                //itemsString += container.slots[i].icon; //!!!shot slot background icon if there is one 
-            } else {
-                //create a new item element
-                itemsString += '<div class="inventoryListItem"><img src="imgs/dust/' + item.icon + '.png"><b> ' + item.name + '</b></div>';
-            }
-        }
-        element.querySelector('.inventoryList').innerHTML = itemsString;
-        
         //append new window to windows div
         const container = document.querySelector('#windows');
         container.appendChild(element);
@@ -105,16 +124,8 @@ const WINDOWS = {
         //append new tab to minimizedTabs div
         const tabContainer = document.querySelector('#minimizedTabs');
         tabContainer.appendChild(elementTab);
-
-        //enable dragging
-        WINDOWS.dragElement(document.getElementById(id));
+        
     },
-
-    direct: function(object) { //this will take an inventory object as an input, and redirect the 
-        //needs to add new directory to window history
-    },
-
-
 
     dragElement: function(element) { //dragElement function. I didn't make this, I stole it. Mwahahahahaha, you can't stop me
         var pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;

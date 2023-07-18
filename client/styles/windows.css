@@ -65,12 +65,19 @@
   font-size: 120%;
   float: left;
 }
-.inventoryDirectorybar {
+.inventoryDirectoryBar {
+  display: flex;
+}
+.inventoryDirectoryField {
   padding: 4px;
   font-size: 120%;
   float: left;
 }
 .inventoryAddress > .selectable:hover {
+  background-image: linear-gradient(to bottom, rgb(168,122,76,0.8), rgb(228,182,136,0.8));
+  cursor: pointer;
+}
+.inventoryAddress > .inventoryDirectoryBar > .selectable:hover {
   background-image: linear-gradient(to bottom, rgb(168,122,76,0.8), rgb(228,182,136,0.8));
   cursor: pointer;
 }
@@ -177,6 +184,8 @@
 
 /*Single Item Window*/
 .holdingItemSquare {
+  user-select: none;
+  
   text-align: center;
   display: flex;
   justify-content: center;
