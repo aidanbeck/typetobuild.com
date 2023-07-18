@@ -118,9 +118,9 @@ TODO
 2. Inventory System
 
 
-⭐Check on inventory objects
-⭐Make builder use specific object
-⭐Function to refresh window
+✅Check on inventory objects
+✅Make builder use specific object
+⭐Function to refresh a window (direct but to itself?)
 
 ⭐Detect dragging on a slot
 ⭐if ^, move move item to holding internally

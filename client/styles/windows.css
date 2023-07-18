@@ -38,7 +38,7 @@
   display: grid;
   grid-template-areas:
     "address  address  address"
-    "sidebar  files  files";
+    "files  files  files"; /*!!! first should be sidebar*/
   grid-template-columns: 3fr 4fr 4fr;
   grid-template-rows: 2fr 16fr;
 
@@ -92,6 +92,9 @@
 
 /*Inventory Sidebar*/
 .inventorySidebar {
+
+  display: none; /*!!! this should go away*/
+
   grid-area: sidebar;
   background-color: rgb(184,191,161,1);
   margin: 5px;
