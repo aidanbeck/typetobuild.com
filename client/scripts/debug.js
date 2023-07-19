@@ -3,6 +3,57 @@
 // this file is kind of messy, but it doesn't need to be perfect
 // I should probably clean it up at some point so I can test things faster, and add an in game interface
 
+//SIMULATION
+const SIMULATION = {
+    
+    player: {
+        x: 0,
+        velocity: 0,
+        energy: 100,
+        hunger: 100,
+        food: 0
+    },
+
+    main: function () {
+        setInterval(function () {
+
+            if (SIMULATION.player.hunger > 0) {
+                SIMULATION.player.hunger -= 1;
+            }
+
+            SIMULATION.move(SIMULATION.player.velocity);
+            SIMULATION.regenergy();
+
+            console.table(SIMULATION.player);
+
+        }, 100);
+    },
+
+    move: function (velocity) {
+
+        if (SIMULATION.player.energy > 0) {
+            SIMULATION.player.x += velocity;
+            SIMULATION.player.energy -= 1;
+        }
+
+    },
+
+    regenergy: function () {
+        if (SIMULATION.player.energy < 100 && SIMULATION.player.hunger > 0) {
+            SIMULATION.player.energy += 1;
+            SIMULATION.player.hunger -= 1;
+        }
+    }
+
+};
+
+//SIMULATION.main();
+
+
+
+
+
+
 const DEBUG = {
     mode: false,
     screen: false,
