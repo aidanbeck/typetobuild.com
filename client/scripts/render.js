@@ -27,8 +27,8 @@ const RENDER = {
     },
     
     //optimization
-    override: false,
-    essentialFrame: true,
+    optimizationOverride: false,
+    updateFrame: true,
     frameCounter: 0,
     previousTilt: 1,
     previousRotation: 0,
@@ -38,7 +38,7 @@ const RENDER = {
     //main
     main: function() {
         
-        if (RENDER.optimized()) {
+        if (RENDER.frameIsDifferent()) {
 
             //* commented out because this is SUPER bad performance
             //TILES.sortByDistance(TILES.array);
@@ -62,15 +62,15 @@ const RENDER = {
     },
     
     //stops unneccesary frames
-    optimized: function () {
-        if (RENDER.essentialFrame || RENDER.override) {
-            RENDER.essentialFrame = false;
+    frameIsDifferent: function () {
+        if (RENDER.updateFrame || RENDER.optimizationOverride) {
+            RENDER.updateFrame = false;
             return true;
         }
     },
     
     update: function () {
-        RENDER.essentialFrame = true;
+        RENDER.updateFrame = true;
     },
     
     //matches font with tile resolution
@@ -190,6 +190,53 @@ const RENDER = {
         }
 
     },
+    
+    chunks: function() {
+        for (let i in YOU.loadedChunks) {
+
+            RENDER.objects(TILES.chunks[YOU.loadedChunks[i]]);
+
+        }
+    },
+
+    //all objects
+    objects: function (array) { //!!! should it really be "array"?
+        
+        
+
+        for (let i in array) { //sort through the objects
+            
+            RENDER.debugCount++;
+
+            const trueTile = array[i]; //define tile //!!!wtf is trueTile
+
+            const tile = {
+                x: YOU.view.x + trueTile.x,
+                y: YOU.view.y + trueTile.y,
+                z: YOU.view.z + trueTile.z,
+                char: trueTile.char,
+                color: trueTile.color
+            }
+
+            if ( !RENDER.isWithinRenderDistance(trueTile) ) { //!!!refactoring?
+                //tile is NOT within render distance
+            }
+            
+            else if (tile.char == "box") {
+                context.strokeStyle = "black";//!!!tile.color;
+                //!!!RENDER.box(tile.x-YOU.view.x,tile.y-YOU.view.y,tile.z,1,1,1);
+            }
+            
+            else if (tile.char.length > 1 && tile.char != "Loading Tiles...") { //!!! should be better way of detecting this
+                RENDER.image(trueTile,i);
+            } 
+            
+            else {
+
+                RENDER.character(trueTile,i);
+            }
+        }
+    },
 
     //render a single character
     character: function (tile, i) {
@@ -286,53 +333,6 @@ const RENDER = {
         // //restore canvas data
         // context.restore();
         
-    },
-    
-    chunks: function() {
-        for (let i in YOU.loadedChunks) {
-
-            RENDER.objects(TILES.chunks[YOU.loadedChunks[i]]);
-
-        }
-    },
-
-    //all objects
-    objects: function (array) { //!!! should it really be "array"?
-        
-        
-
-        for (let i in array) { //sort through the objects
-            
-            RENDER.debugCount++;
-
-            const trueTile = array[i]; //define tile //!!!wtf is trueTile
-
-            const tile = {
-                x: YOU.view.x + trueTile.x,
-                y: YOU.view.y + trueTile.y,
-                z: YOU.view.z + trueTile.z,
-                char: trueTile.char,
-                color: trueTile.color
-            }
-
-            if ( !RENDER.isWithinRenderDistance(trueTile) ) { //!!!refactoring?
-                //tile is NOT within render distance
-            }
-            
-            else if (tile.char == "box") {
-                context.strokeStyle = "black";//!!!tile.color;
-                //!!!RENDER.box(tile.x-YOU.view.x,tile.y-YOU.view.y,tile.z,1,1,1);
-            }
-            
-            else if (tile.char.length > 1 && tile.char != "Loading Tiles...") { //!!! should be better way of detecting this
-                RENDER.image(trueTile,i);
-            } 
-            
-            else {
-
-                RENDER.character(trueTile,i);
-            }
-        }
     },
     
     //draws a shape from vertices
