@@ -12,8 +12,6 @@ const ITEMS = {
         //!!! update inventory windows!
     },
 
-
-
     //Stamina: Energy Pool
     class: {
 

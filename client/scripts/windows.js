@@ -46,12 +46,22 @@ const WINDOWS = {
         elementTab.innerHTML = object.name; //!!!part of direct?
         
         //address bar
-        //get item name, and names of all parent folders into an array
 
+        //? get forwards
+        //? get backwards
+        //? apply forwards & backwards. Make it not blank and selectable.
+        //? if one doesn't have one, make that blank and unselectable
+
+        //get current directory
+        const name = object.name;
+        //get names of all parent folders into an array //!!!getting a parent object from just the object is IMPOSSIBLE. Maybe directory can be tracked in obj itself?
+
+        const addressString = "";
         //HIGHER DIR: <span class="inventoryDirectoryField selectable" onclick="WINDOWS.direct()"><i>HigherDir</i></span>
         //DIVIDER: <span class="inventoryDirectoryField">›</span>
-        //CURRENT DIR (bolded): <span class="inventoryDirectoryField selectable" onclick="WINDOWS.direct()"><i><b>CurrentDir</b></i></span>
-        
+        //CURRENT DIR (bolded)
+        //addressString += '<span class="inventoryDirectoryField selectable" onclick="WINDOWS.direct()"><i><b>CurrentDir</b></i></span>'
+        //^^v clone instead
         //^get templates by cloning
 
         //modify each template during the process somehow
@@ -85,7 +95,7 @@ const WINDOWS = {
     
     },
 
-    dNum:0, //window number
+    dNum:0, //window number //!!!temporary
 
     build: function(object) { //this will take an inventory object as an input, and create a new window with it's contents
         
