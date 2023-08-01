@@ -2,19 +2,15 @@
 // handles rendering of all sorts
 // also handles rotation, distance, and box code
 
-const RENDER = {    
+const RENDER = {
     
     //perspective vars
     tileRes: 50,
     fontPx: worldCanvas.height / 15, //30
     rotation: 0,
-    
-    tilt: 1, //"tilt" value that is gotten from the player's view (up to 135)
-
-    //RENDER.tiltPerspective gets this
-
-    renderTilt: 1, //"renderTilt" is the number rotated.y is divided by to determine how close each Z-column is to the equator. (up to Infinity)
-    //could it instead be multiplied by a decimal? so 0 would mean flat and 1 would mean straight down?
+    tilt: 1, //"tilt" value that is gotten from the player's view (up to 135) //!!!no longer, now it's newish solution
+    //RENDER.tiltPerspective takes this and converts it to a number from 1 to Infinity
+    //can I make it take it from 0 to 1 instead?
 
     viewDistance: 60,
 
@@ -48,7 +44,6 @@ const RENDER = {
             
             RENDER.setFont(); //!!!Can this go somewhere else?
             RENDER.setupFrame();
-            RENDER.tiltPerspective();
             
             
             RENDER.chunks();
@@ -93,23 +88,6 @@ const RENDER = {
         context.clearRect(0, 0, worldCanvas.width, worldCanvas.height);
         //context.imageSmoothingEnabled = false; //* if images should be pixelated, this is the place to do it. (probably?)
 
-    },
-    
-    //this function makes tilting smooth, //!!! may not be optimized. WTF does this mean?
-    tiltPerspective: function () {
-        
-        let newTilt = 1;
-        let tiltAccelerate = 1;
-        
-        for (let i = 1; i < RENDER.tilt; i++) {
-            
-            //increase newTilt by itself to the power of tiltAccelerate, then divided by 100
-            newTilt += Math.pow(newTilt,tiltAccelerate)/100;
-
-            tiltAccelerate += 0.01;
-        }
-        
-        RENDER.renderTilt = newTilt;
     },
     
     //rotates a point around an origin with an angle
@@ -194,10 +172,12 @@ const RENDER = {
         
         }
         
+
+
         const screenX = correctedOrigin.x + rotated.x;
         //              origin            + x (fontsize)
 
-        const screenY = correctedOrigin.y + rotated.y / RENDER.renderTilt - z;
+        const screenY = correctedOrigin.y + rotated.y * (RENDER.tilt/100) - z;
         //              origin            +  y        / renderTilt        - z
 
         //* this code can give a curvature effect, I commented it out. the earth is flat B)

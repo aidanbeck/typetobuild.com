@@ -25,7 +25,7 @@ const MOUSE = {
     },
     
     startRot: 45, //the rotation at the start of a mouse drag
-    startTilt: 65, //the tilt at the start of a mouse drag
+    startTilt: 1, //the tilt at the start of a mouse drag
 
     startViewX: 0,
     startViewY: 0,
@@ -58,13 +58,13 @@ const MOUSE = {
     setRotTilt: function() {
         RENDER.rotation = MOUSE.startRot + (MOUSE.drag.origin.x/3 - MOUSE.drag.endPoint.x/3);
         
-        RENDER.tilt = MOUSE.startTilt + (MOUSE.drag.origin.y/2 - MOUSE.drag.endPoint.y/2);
-        if (RENDER.tilt < 1) {
-            RENDER.tilt = 1;
+        RENDER.tilt = MOUSE.startTilt - (MOUSE.drag.origin.y/2 - MOUSE.drag.endPoint.y/2);
+        if (RENDER.tilt < 0) {
+            RENDER.tilt = 0;
             
         }
-        else if (RENDER.tilt > 125) {
-            RENDER.tilt = 135;
+        else if (RENDER.tilt > 100) {
+            RENDER.tilt = 100;
         }
     },
 
