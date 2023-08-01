@@ -8,8 +8,13 @@ const RENDER = {
     tileRes: 50,
     fontPx: worldCanvas.height / 15, //30
     rotation: 0,
-    tilt: 1,
-    renderTilt: 1,
+    
+    tilt: 1, //"tilt" value that is gotten from the player's view (up to 135)
+
+    //RENDER.tiltPerspective gets this
+
+    renderTilt: 1, //"renderTilt" is the number rotated.y is divided by to determine how close each Z-column is to the equator. (up to Infinity)
+    //could it instead be multiplied by a decimal? so 0 would mean flat and 1 would mean straight down?
 
     viewDistance: 60,
 
@@ -23,7 +28,7 @@ const RENDER = {
 
     originPosition: {
         x: 2, // 2 means centered
-        y: 2, // 1.5 lowers it down a bit
+        y: 2, //!!! 1.1 might be a better survival mode angle
     },
     
     //optimization
@@ -32,8 +37,6 @@ const RENDER = {
     frameCounter: 0,
     previousTilt: 1,
     previousRotation: 0,
-
-    debugCount: 0,
     
     //main
     main: function() {
@@ -43,7 +46,7 @@ const RENDER = {
             //* commented out because this is SUPER bad performance
             //TILES.sortByDistance(TILES.array);
             
-            RENDER.setFont();
+            RENDER.setFont(); //!!!Can this go somewhere else?
             RENDER.setupFrame();
             RENDER.tiltPerspective();
             
@@ -69,6 +72,7 @@ const RENDER = {
         }
     },
     
+    //tells RENDER some state has changed and a new frame is needed
     update: function () {
         RENDER.updateFrame = true;
     },
@@ -81,33 +85,35 @@ const RENDER = {
     
     //clears canvas and tracks changes for performance
     setupFrame: function () {
+
         RENDER.frameCounter++;
         RENDER.previousTilt = RENDER.tilt;
         RENDER.previousRotation = RENDER.rotation;
 
-        worldCanvas.height = window.innerHeight;
-        worldCanvas.width = window.innerWidth; //!!!should these be set to a specific variable? when should they be updated?
-        
         context.clearRect(0, 0, worldCanvas.width, worldCanvas.height);
+        //context.imageSmoothingEnabled = false; //* if images should be pixelated, this is the place to do it. (probably?)
 
-        //!!!optomized? I think so, but not sure
-        //context.imageSmoothingEnabled = false; //* if images should be pixelated, this is the place to do it.
-        context.font = RENDER.fontPx + "px Courier New";
     },
     
-    //this function makes tilting smooth, //!!! may not be optimized.
+    //this function makes tilting smooth, //!!! may not be optimized. WTF does this mean?
     tiltPerspective: function () {
+        
         let newTilt = 1;
         let tiltAccelerate = 1;
+        
         for (let i = 1; i < RENDER.tilt; i++) {
-            newTilt += Math.pow(newTilt,tiltAccelerate)/100; //increase newTilt by itself to the power of tiltAccelerate, then divided by 100
+            
+            //increase newTilt by itself to the power of tiltAccelerate, then divided by 100
+            newTilt += Math.pow(newTilt,tiltAccelerate)/100;
+
             tiltAccelerate += 0.01;
         }
+        
         RENDER.renderTilt = newTilt;
     },
     
     //rotates a point around an origin with an angle
-    rotate: function (originX, originY, x, y, angle) {
+    rotatePoint: function (originX, originY, x, y, angle) {
         
         const radians = (Math.PI / 180) * angle,
         cos = Math.cos(radians),
@@ -129,38 +135,6 @@ const RENDER = {
         //if (theta < 0) theta = 360 + theta; // range [0, 360)
         return theta; //!!! it's 0 to 180 and -0 to -180. Should I make it 360 instead?
 
-    },
-    
-    //returns the 2d XY of 3d coordinates
-    screenPosition: function (x,y,z) {
-        
-        x -= YOU.view.x;
-        y -= YOU.view.y;
-
-        //change tile dimensions
-        x *= RENDER.tileScale.x;
-        y *= RENDER.tileScale.y;
-        z *= RENDER.tileScale.z;
-        
-        const trueCenter = 0;//.5; //0.5 to truly center everything. // !!! update wtf does this mean?
-
-        const rotated = RENDER.rotate(0,0,x-trueCenter,y-trueCenter,RENDER.rotation);
-
-        const correctedOrigin = {
-
-            x: worldCanvas.width / RENDER.originPosition.x,
-            y: worldCanvas.height / RENDER.originPosition.y
-        
-        }
-        
-        const screenX = correctedOrigin.x + (rotated.x * RENDER.fontPx);
-        const screenY = correctedOrigin.y + (-rotated.y / (RENDER.renderTilt) - z-trueCenter) * RENDER.fontPx;
-    
-        //* this code can give a curvature effect, I commented it out. the earth is flat B)
-        //screenY += 0.005 * Math.pow(distanceFromCenter, RENDER.curve); //what is 0.005?
-        
-        return {x:screenX,y:screenY};
-        
     },
     
     //gets distance between 2 points
@@ -190,6 +164,48 @@ const RENDER = {
         }
 
     },
+
+    //returns the 2d XY of 3d coordinates
+    screenPosition: function (x,y,z) {
+        
+        x -= YOU.view.x;
+        y -= YOU.view.y;
+
+        //change tile dimensions
+        x *= RENDER.tileScale.x;
+        y *= RENDER.tileScale.y;
+        z *= RENDER.tileScale.z;
+
+        const rotated = RENDER.rotatePoint(0,0,x,y,RENDER.rotation);
+
+        //Multiply coordinate by font size
+        rotated.x *= RENDER.fontPx;
+        rotated.y *= RENDER.fontPx;
+        z*= RENDER.fontPx;
+
+
+        //flip y, because canvas is upside down. //!!!could canvas be flipped instead?
+        rotated.y = -rotated.y;
+
+        const correctedOrigin = {
+
+            x: worldCanvas.width / RENDER.originPosition.x,
+            y: worldCanvas.height / RENDER.originPosition.y
+        
+        }
+        
+        const screenX = correctedOrigin.x + rotated.x;
+        //              origin            + x (fontsize)
+
+        const screenY = correctedOrigin.y + rotated.y / RENDER.renderTilt - z;
+        //              origin            +  y        / renderTilt        - z
+
+        //* this code can give a curvature effect, I commented it out. the earth is flat B)
+        //screenY += 0.005 * Math.pow(distanceFromCenter, RENDER.curve); //what is 0.005?
+        
+        return {x:screenX,y:screenY};
+        
+    },
     
     chunks: function() {
         for (let i in YOU.loadedChunks) {
@@ -205,8 +221,6 @@ const RENDER = {
         
 
         for (let i in array) { //sort through the objects
-            
-            RENDER.debugCount++;
 
             const trueTile = array[i]; //define tile //!!!wtf is trueTile
 
@@ -334,7 +348,23 @@ const RENDER = {
         // context.restore();
         
     },
+
+    point(tile,i) {
+
+    },
     
+    line(tile1,tile2) {
+
+    },
+
+    solidShape(x,y,z,a,color) {
+
+    },
+
+    outlineShape() {
+
+    },
+
     //draws a shape from vertices
     drawShape: function (vertices) {
         

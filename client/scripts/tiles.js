@@ -75,7 +75,7 @@ const TILES = {
     sortByDistance: function(array) {
         
         
-        const rotated = RENDER.rotate(0,0,0,30,-RENDER.rotation+180);
+        const rotated = RENDER.rotatePoint(0,0,0,30,-RENDER.rotation+180);
         const newPoint = {x:0,y:0};
         newPoint.x = rotated.x;
         newPoint.y = rotated.y

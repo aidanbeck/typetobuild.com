@@ -4,8 +4,15 @@
 
 //CANVAS SETUP //!!! should all of this be moved to render.js?
 const worldCanvas = document.getElementById("worldCanvas");
-worldCanvas.height = window.innerHeight;
-worldCanvas.width = window.innerWidth; //"window.innerHeight / 3 * 4" for 4:3 aspect ratio
+
+//!!!Should this be moved to a canvas.js instead?
+function resizeWindow() { //!!!Causes flickering effect
+    worldCanvas.height = window.innerHeight;
+    worldCanvas.width = window.innerWidth;
+};
+window.addEventListener("load", resizeWindow);
+window.addEventListener("resize", resizeWindow);
+
 worldCanvas.style.backgroundColor = "#f8f9fa";
 
 const context = worldCanvas.getContext("2d");
