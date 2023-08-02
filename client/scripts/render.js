@@ -29,7 +29,7 @@ const RENDER = {
     
     //optimization
     optimizationOverride: false,
-    updateFrame: true,
+    updateFrame: false,
     frameCounter: 0,
     previousTilt: 1,
     previousRotation: 0,
@@ -321,10 +321,10 @@ const RENDER = {
 
     point(tile,i) {
 
-        context.fillStyle = "black"; //!!!tile.color;
+        context.fillStyle = "#bfbfbf"; //!!!tile.color;
 
         let canvasCoordinate = RENDER.screenPosition(tile.x,tile.y,tile.z); //!!!maybe boxes should be +0.5 and characters should be normal
-        const half = RENDER.fontPx / 10; //!!!could be cached
+        const half = RENDER.fontPx / 25; //!!!could be cached
         canvasCoordinate.x -= half;
 
         if ( RENDER.isOutlier(tile) ) {
@@ -348,10 +348,34 @@ const RENDER = {
 
         context.moveTo(canvasCoordinateStart.x, canvasCoordinateStart.y);
         context.lineTo(canvasCoordinateEnd.x, canvasCoordinateEnd.y);
-        context.stroke();
+        context.stroke(); //!!! should it wait for the end to stroke?
     },
 
-    solidShape(x,y,z,a,color) {
+    solidShape(objects) {
+
+        context.beginPath();
+        //context.fillStyle = "cyan"; //!!!tile.color;
+
+        for (i in objects) {
+
+            const screenPoint = RENDER.screenPosition(
+                objects[i].x,
+                objects[i].y,
+                objects[i].z
+            );
+            
+
+            if (i == 0) {
+                context.moveTo(screenPoint.x, screenPoint.y);
+            }
+            else {
+                context.lineTo(screenPoint.x, screenPoint.y);
+            }
+           
+        }
+
+        context.fill();
+        context.closePath();
 
     },
 
@@ -468,6 +492,26 @@ const RENDER = {
         RENDER.box(YOU.view.x,YOU.view.y+(15*4)-2,0,4,0,0); //notch
 
         
+        //center point, both smooth and jumpy
+        let setView = {
+            x: Math.round(YOU.view.x),
+            y: Math.round(YOU.view.y),
+            z: YOU.view.z
+        }
+        RENDER.point(setView);
+        RENDER.point(YOU.view);
+
+        //3d shape
+        var polygonArray = [
+            {x:setView.x,y:setView.y,z:setView.z},
+            {x:setView.x+8,y:setView.y+2,z:setView.z},
+            {x:setView.x+8,y:setView.y+2,z:setView.z+8},
+            {x:setView.x,y:setView.y,z:setView.z+8},
+        ];
+
+        //console.log(polygonArray[0]);
+        RENDER.solidShape(polygonArray);
+
 
         context.strokeStyle = "black";//!!!CURSOR.select.color;
         
