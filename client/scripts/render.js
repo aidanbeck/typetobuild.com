@@ -202,7 +202,7 @@ const RENDER = {
                 color: trueTile.color
             }
 
-            if ( !RENDER.isWithinRenderDistance(trueTile) ) { //!!!refactoring?
+            if ( !RENDER.isWithinRenderDistance(trueTile) ) { //!!!refactoring? //!!!could putting in tile let us get rid of YOU.view.x?
                 //tile is NOT within render distance
             }
             
@@ -212,12 +212,12 @@ const RENDER = {
             }
             
             else if (tile.char.length > 1 && tile.char != "Loading Tiles...") { //!!! should be better way of detecting this
-                RENDER.image(trueTile,i);
+                RENDER.image(trueTile,i); //!!!could putting in tile let us get rid of YOU.view.x?
             } 
             
             else {
 
-                RENDER.character(trueTile,i);
+                RENDER.character(trueTile,i); //!!!could putting in tile let us get rid of YOU.view.x?
             }
         }
     },
@@ -227,15 +227,15 @@ const RENDER = {
         
         context.fillStyle = "black"; //!!!tile.color;
 
-        let canvasCoordinate = RENDER.screenPosition(tile.x+0.5,tile.y+0.5,tile.z);
-        const half = context.measureText(tile.char).width / 2;
+        let canvasCoordinate = RENDER.screenPosition(tile.x+0.5,tile.y+0.5,tile.z); //!!!maybe boxes should be +0.5 and characters should be normal
+        const half = context.measureText(tile.char).width / 2; //!!!measureText is slow, could be cached
         canvasCoordinate.x -= half;
 
         if ( RENDER.isOutlier(tile) ) {
             context.fillStyle = '#e6e6e6';
         }
 
-        context.fillText(
+        context.fillText( //!!!fillText is slow, maybe characters could be cached as images?
             tile.char,
             canvasCoordinate.x,
             canvasCoordinate.y
@@ -246,7 +246,7 @@ const RENDER = {
     //render a single image
     image: function (tile, i) {
 
-        const size = RENDER.fontPx * 0.8;
+        const size = RENDER.fontPx * 0.8; //!!!could be cached in setFont
 
         let canvasCoordinate = RENDER.screenPosition(tile.x+0.5,tile.y+0.5,tile.z);
         const half = size / 2;
@@ -259,7 +259,7 @@ const RENDER = {
             context.globalAlpha = 1;
         }
 
-        const image = document.getElementById(tile.char);
+        const image = document.getElementById(tile.char); //!!!image variables could already exist in object array
 
         
         //if tile is an entity tile
