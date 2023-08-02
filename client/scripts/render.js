@@ -41,8 +41,6 @@ const RENDER = {
 
             //* commented out because this is SUPER bad performance
             //TILES.sortByDistance(TILES.array);
-            
-            RENDER.setFont(); //!!!Can this go somewhere else?
             RENDER.setupFrame();
             
             
@@ -118,10 +116,10 @@ const RENDER = {
     //gets distance between 2 points
     distance: function (point1, point2) {
 
-      const distanceX = point1.x - point2.x;
-      const distanceY = point1.y - point2.y;
+        const distanceX = point1.x - point2.x;
+        const distanceY = point1.y - point2.y;
 
-      return Math.sqrt(distanceX * distanceX + distanceY * distanceY);
+        return Math.sqrt(distanceX * distanceX + distanceY * distanceY);
         
     },
 
@@ -161,7 +159,6 @@ const RENDER = {
         rotated.y *= RENDER.fontPx;
         z*= RENDER.fontPx;
 
-
         //flip y, because canvas is upside down. //!!!could canvas be flipped instead?
         rotated.y = -rotated.y;
 
@@ -171,14 +168,12 @@ const RENDER = {
             y: worldCanvas.height / RENDER.originPosition.y
         
         }
-        
-
 
         const screenX = correctedOrigin.x + rotated.x;
         //              origin            + x (fontsize)
 
         const screenY = correctedOrigin.y + rotated.y * (RENDER.tilt/100) - z;
-        //              origin            +  y        / renderTilt        - z
+        //              origin            +  y        / tilt/100          - z //!!!should /100 be a thing?
 
         //* this code can give a curvature effect, I commented it out. the earth is flat B)
         //screenY += 0.005 * Math.pow(distanceFromCenter, RENDER.curve); //what is 0.005?
@@ -198,8 +193,6 @@ const RENDER = {
     //all objects
     objects: function (array) { //!!! should it really be "array"?
         
-        
-
         for (let i in array) { //sort through the objects
 
             const trueTile = array[i]; //define tile //!!!wtf is trueTile
@@ -471,27 +464,8 @@ const RENDER = {
         if (typeof CURSOR.radiusTiles[0] !== 'undefined') {
             RENDER.drawShape(CURSOR.radiusTiles[CURSOR.radiusTiles.length-1].face);
         }
-        
-
-        //!!! Player character icons
-        // RENDER.character(
-        //     {
-        //         x: YOU.coords.x,
-        //         y: YOU.coords.y,
-        //         z: 0,
-        //         char: "☖"
-        //     },0
-        // );
-
-        // RENDER.character(
-        //     {
-        //         x: YOU.coords.x,
-        //         y: YOU.coords.y,
-        //         z: 1,
-        //         char: "⚇"
-        //     },0
-        // );
-        
     },
     
 }
+
+window.addEventListener("load", RENDER.setFont); //!!!can this be set to a better format?

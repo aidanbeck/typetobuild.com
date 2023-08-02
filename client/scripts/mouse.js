@@ -273,6 +273,8 @@ const MOUSE = {
             if (RENDER.tileRes > 200) {
                 RENDER.tileRes = 200;
             }
+
+            RENDER.setFont();
         }
 
         //if selecting something, move selection along depth axis. Shouldn't this be in cursor?
