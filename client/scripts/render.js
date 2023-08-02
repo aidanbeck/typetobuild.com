@@ -39,16 +39,13 @@ const RENDER = {
         
         if (RENDER.frameIsDifferent()) {
 
-            //* commented out because this is SUPER bad performance
-            //TILES.sortByDistance(TILES.array);
+            //TILES.sortByDistance(TILES.array); //* commented out because this is SUPER bad performance
             RENDER.setupFrame();
-            
             
             RENDER.chunks();
             RENDER.selected();
 
-            DEBUG.drawScreen();
-            
+            //DEBUG.drawScreen();
             
             TUTORIAL.main();
         }
@@ -90,11 +87,11 @@ const RENDER = {
     
     //rotates a point around an origin with an angle
     rotatePoint: function (originX, originY, x, y, angle) {
-        
-        const radians = (Math.PI / 180) * angle,
+        //!!! this could POTENTIALLY be optimized by storing values outside of the function
+        const radians = (Math.PI / 180) * angle,  //!!!could store (Math.PI / 180)
         cos = Math.cos(radians),
-        sin = Math.sin(radians),
-        rotatedX = (cos * (x - originX)) + (sin * (y - originY)) + originX,
+        sin = Math.sin(radians), //!!!Could potentially even cache these as a lookup table
+        rotatedX = (cos * (x - originX)) + (sin * (y - originY)) + originX, //!!!these could also be cached or combined
         rotatedY = (cos * (y - originY)) - (sin * (x - originX)) + originY;
 
         return {x:rotatedX, y:rotatedY};
@@ -124,7 +121,7 @@ const RENDER = {
     },
 
     isWithinRenderDistance: function (tile) {
-        return Math.abs(tile.x-YOU.view.x) < RENDER.viewDistance && Math.abs(tile.y-YOU.view.y) < RENDER.viewDistance;
+        return Math.abs(tile.x-YOU.view.x) < RENDER.viewDistance && Math.abs(tile.y-YOU.view.y) < RENDER.viewDistance; //!!!could view.x be incorporated into the feedin value?
     },
 
     isOutlier: function (tile) {
@@ -144,15 +141,15 @@ const RENDER = {
     //returns the 2d XY of 3d coordinates
     screenPosition: function (x,y,z) {
         
-        x -= YOU.view.x;
+        x -= YOU.view.x; //!!!could view.x be incorporated into the feed in value?
         y -= YOU.view.y;
 
-        //change tile dimensions
-        x *= RENDER.tileScale.x;
-        y *= RENDER.tileScale.y;
-        z *= RENDER.tileScale.z;
-
         const rotated = RENDER.rotatePoint(0,0,x,y,RENDER.rotation);
+
+        //change tile dimensions
+        rotated.x *= RENDER.tileScale.x;
+        rotated.y *= RENDER.tileScale.y;
+        z *= RENDER.tileScale.z;
 
         //Multiply coordinate by font size
         rotated.x *= RENDER.fontPx;
@@ -164,15 +161,15 @@ const RENDER = {
 
         const correctedOrigin = {
 
-            x: worldCanvas.width / RENDER.originPosition.x,
+            x: worldCanvas.width / RENDER.originPosition.x, //!!!this could definitely be cached, just has to be changed whenever originposition or canvas.width/height is changed
             y: worldCanvas.height / RENDER.originPosition.y
         
         }
 
-        const screenX = correctedOrigin.x + rotated.x;
+        const screenX = correctedOrigin.x + rotated.x; //!!!correctedOrigin.x could instead just be a one time canvas translation, right?
         //              origin            + x (fontsize)
 
-        const screenY = correctedOrigin.y + rotated.y * (RENDER.tilt/100) - z;
+        const screenY = correctedOrigin.y + rotated.y * (RENDER.tilt/100) - z; //!!!^
         //              origin            +  y        / tilt/100          - z //!!!should /100 be a thing?
 
         //* this code can give a curvature effect, I commented it out. the earth is flat B)
