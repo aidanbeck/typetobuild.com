@@ -486,9 +486,33 @@ const RENDER = {
     //cursor and selected plane
     selected: function() {
         
+        context.fillStyle = "f8f9fa";
+        RENDER.solidShape(
+            [
+                {
+                    x: YOU.view.x-(15*4),
+                    y: YOU.view.y-(15*4),
+                },
+                {
+                    x: YOU.view.x+(15*4),
+                    y: YOU.view.y-(15*4),
+                },
+                {
+                    x: YOU.view.x+(15*4),
+                    y: YOU.view.y+(15*4),
+                },
+                {
+                    x: YOU.view.x-(15*4),
+                    y: YOU.view.y+(15*4),
+                },
+            ]
+        ); //box
+
         context.strokeStyle = "#bfbfbf";
 
         RENDER.box(YOU.view.x-(15*4),YOU.view.y-(15*4),0,2*(15*4),2*(15*4),0); //box
+
+
         RENDER.box(YOU.view.x,YOU.view.y+(15*4)-2,0,4,0,0); //notch
 
         
@@ -509,9 +533,15 @@ const RENDER = {
             {x:setView.x,y:setView.y,z:setView.z+8},
         ];
 
-        //console.log(polygonArray[0]);
-        RENDER.solidShape(polygonArray);
+        var polygonArrayCenter = [
+            {x:0,y:0,z:0},
+            {x:8,y:2,z:0},
+            {x:8,y:2,z:8},
+            {x:0,y:0,z:8},
+        ]
 
+        RENDER.solidShape(polygonArray);
+        RENDER.solidShape(polygonArrayCenter);
 
         context.strokeStyle = "black";//!!!CURSOR.select.color;
         
