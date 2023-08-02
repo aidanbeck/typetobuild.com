@@ -321,10 +321,34 @@ const RENDER = {
 
     point(tile,i) {
 
+        context.fillStyle = "black"; //!!!tile.color;
+
+        let canvasCoordinate = RENDER.screenPosition(tile.x+0.5,tile.y+0.5,tile.z); //!!!maybe boxes should be +0.5 and characters should be normal
+        const half = RENDER.fontPx / 10; //!!!could be cached
+        canvasCoordinate.x -= half;
+
+        if ( RENDER.isOutlier(tile) ) {
+            context.fillStyle = '#e6e6e6';
+        }
+
+        context.fillRect(canvasCoordinate.x,canvasCoordinate.y,half*2,half*2); //!!! could be cached as image? debug feature anyways
+
     },
     
     line(tile1,tile2) {
 
+        context.fillStyle = "black"; //!!!tile.color;
+
+        let canvasCoordinateStart = RENDER.screenPosition(tile1.x+0.5,tile1.y+0.5,tile1.z); //!!!maybe boxes should be +0.5 and characters should be normal
+        let canvasCoordinateEnd = RENDER.screenPosition(tile2.x+0.5,tile2.y+0.5,tile2.z); //!!!maybe boxes should be +0.5 and characters should be normal
+
+        // if ( RENDER.isOutlier(tile) ) {
+        //     context.fillStyle = '#e6e6e6';
+        // }
+
+        context.moveTo(canvasCoordinateStart.x, canvasCoordinateStart.y);
+        context.lineTo(canvasCoordinateEnd.x, canvasCoordinateEnd.y);
+        context.stroke();
     },
 
     solidShape(x,y,z,a,color) {
@@ -442,6 +466,8 @@ const RENDER = {
 
         RENDER.box(YOU.view.x-(15*4),YOU.view.y-(15*4),0,2*(15*4),2*(15*4),0); //box
         RENDER.box(YOU.view.x,YOU.view.y+(15*4)-2,0,4,0,0); //notch
+
+        RENDER.line(CURSOR.select,{x:0,y:0,z:0});
 
         context.strokeStyle = "black";//!!!CURSOR.select.color;
         
