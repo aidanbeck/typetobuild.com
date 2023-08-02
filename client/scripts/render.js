@@ -227,7 +227,7 @@ const RENDER = {
         
         context.fillStyle = "black"; //!!!tile.color;
 
-        let canvasCoordinate = RENDER.screenPosition(tile.x+0.5,tile.y+0.5,tile.z); //!!!maybe boxes should be +0.5 and characters should be normal
+        let canvasCoordinate = RENDER.screenPosition(tile.x,tile.y,tile.z);
         const half = context.measureText(tile.char).width / 2; //!!!measureText is slow, could be cached
         canvasCoordinate.x -= half;
 
@@ -248,7 +248,7 @@ const RENDER = {
 
         const size = RENDER.fontPx * 0.8; //!!!could be cached in setFont
 
-        let canvasCoordinate = RENDER.screenPosition(tile.x+0.5,tile.y+0.5,tile.z);
+        let canvasCoordinate = RENDER.screenPosition(tile.x,tile.y,tile.z);
         const half = size / 2;
         canvasCoordinate.x -= half;
         canvasCoordinate.y -= size;
@@ -323,7 +323,7 @@ const RENDER = {
 
         context.fillStyle = "black"; //!!!tile.color;
 
-        let canvasCoordinate = RENDER.screenPosition(tile.x+0.5,tile.y+0.5,tile.z); //!!!maybe boxes should be +0.5 and characters should be normal
+        let canvasCoordinate = RENDER.screenPosition(tile.x,tile.y,tile.z); //!!!maybe boxes should be +0.5 and characters should be normal
         const half = RENDER.fontPx / 10; //!!!could be cached
         canvasCoordinate.x -= half;
 
@@ -339,8 +339,8 @@ const RENDER = {
 
         context.fillStyle = "black"; //!!!tile.color;
 
-        let canvasCoordinateStart = RENDER.screenPosition(tile1.x+0.5,tile1.y+0.5,tile1.z); //!!!maybe boxes should be +0.5 and characters should be normal
-        let canvasCoordinateEnd = RENDER.screenPosition(tile2.x+0.5,tile2.y+0.5,tile2.z); //!!!maybe boxes should be +0.5 and characters should be normal
+        let canvasCoordinateStart = RENDER.screenPosition(tile1.x,tile1.y,tile1.z); //!!!maybe boxes should be +0.5 and characters should be normal
+        let canvasCoordinateEnd = RENDER.screenPosition(tile2.x,tile2.y,tile2.z); //!!!maybe boxes should be +0.5 and characters should be normal
 
         // if ( RENDER.isOutlier(tile) ) {
         //     context.fillStyle = '#e6e6e6';
@@ -467,21 +467,23 @@ const RENDER = {
         RENDER.box(YOU.view.x-(15*4),YOU.view.y-(15*4),0,2*(15*4),2*(15*4),0); //box
         RENDER.box(YOU.view.x,YOU.view.y+(15*4)-2,0,4,0,0); //notch
 
-        RENDER.line(CURSOR.select,{x:0,y:0,z:0});
+        
 
         context.strokeStyle = "black";//!!!CURSOR.select.color;
         
+        RENDER.line(CURSOR.select,{x:0,y:0,z:0});
+
         //3d cursor
         if (CURSOR.plane.mode == "horizontal") {
-            RENDER.box(CURSOR.select.x,CURSOR.select.y,CURSOR.select.z,1,1,0.5);
+            RENDER.box(CURSOR.select.x-0.5,CURSOR.select.y-0.5,CURSOR.select.z,1,1,0.5);
         }
         else if (CURSOR.plane.facing[1] == "y") {
-            RENDER.box(CURSOR.select.x,CURSOR.select.y+0.25,CURSOR.select.z,0.5,1,1);
+            RENDER.box(CURSOR.select.x-0.5,CURSOR.select.y+0.25-0.5,CURSOR.select.z,0.5,1,1);
         } else {
-            RENDER.box(CURSOR.select.x+0.25,CURSOR.select.y,CURSOR.select.z,1,0.5,1);
+            RENDER.box(CURSOR.select.x+0.25-0.5,CURSOR.select.y-0.5,CURSOR.select.z,1,0.5,1);
         }
         
-        RENDER.box(CURSOR.select.x+0.5,CURSOR.select.y+0.5,CURSOR.select.z,0,0,-CURSOR.select.z); //!!!kinda hacky cursor line, too thick
+        RENDER.box(CURSOR.select.x,CURSOR.select.y,CURSOR.select.z,0,0,-CURSOR.select.z); //!!!kinda hacky cursor line, too thick
 
         
         if (typeof CURSOR.radiusTiles[0] !== 'undefined') {
