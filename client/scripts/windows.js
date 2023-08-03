@@ -39,7 +39,7 @@ const WINDOWS = {
         }, 1);
     },
 
-    direct: function(element, elementTab, object) {
+    direct: function(element, elementTab, object) { //!!!could just take window's id? and object ofc
         
         //tab
         //* elementTab.innerHTML = '<img src="imgs/dust/' + object.icon + '.png"> '; //!!!could have the item icon before
@@ -54,7 +54,7 @@ const WINDOWS = {
 
         //get current directory
         const name = object.name;
-        //get names of all parent folders into an array //!!!getting a parent object from just the object is IMPOSSIBLE. Maybe directory can be tracked in obj itself?
+        //get names of all parent folders into an array //!!!getting a parent object from just the object is IMPOSSIBLE. Maybe parent can be tracked in obj itself?
 
         const addressString = "";
         //HIGHER DIR: <span class="inventoryDirectoryField selectable" onclick="WINDOWS.direct()"><i>HigherDir</i></span>
@@ -116,7 +116,7 @@ const WINDOWS = {
         WINDOWS.dNum++;
 
         //enable dragging
-        WINDOWS.dragElement(element);
+        WINDOWS.makeElementDraggable(element);
 
         //exit & minimize onclick
         element.querySelector('.inventoryMinimize').setAttribute('onclick', 'WINDOWS.minimize("' + id + '")');
@@ -137,22 +137,25 @@ const WINDOWS = {
         
     },
 
-    dragElement: function(element) { //dragElement function. I didn't make this, I stole it. Mwahahahahaha, you can't stop me
+
+    //WINDOW DRAGGING
+    //!!! could be made WAY better with https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API
+    makeElementDraggable: function(element) {
         var pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
         if (document.getElementById(element.id + "Header")) {
             /* if present, the header is where you move the DIV from:*/
             document.getElementById(element.id + "Header").onmousedown = function(e) {
-                WINDOWS.dragMouseDown(e, element);
+                WINDOWS.mouseDownOnElement(e, element);
             };
         } else {
             /* otherwise, move the DIV from anywhere inside the DIV:*/
             element.onmousedown = function(e) {
-                WINDOWS.dragMouseDown(e, element);
+                WINDOWS.mouseDownOnElement(e, element);
             };
         }
     },
 
-    dragMouseDown: function (e,element) {
+    mouseDownOnElement: function (e,element) {
 
         element.style.zIndex = "" + RENDER.frameCounter; //should be counted more efficiently
 
@@ -167,11 +170,11 @@ const WINDOWS = {
         };
         //call a function whenever the cursor moves:
         document.onmousemove = function(e) {
-            WINDOWS.elementDrag(e, element);
+            WINDOWS.moveElementWithMouse(e, element);
         };
     },
 
-    elementDrag: function (e,element) {
+    moveElementWithMouse: function (e,element) {
         //e = e || window.event;
         e.preventDefault();
         // calculate the new cursor position:
@@ -194,5 +197,5 @@ const WINDOWS = {
 
 
 //window id's to add. make sure header id's are the same in the HTML, but followed by "Header"
-WINDOWS.dragElement(document.getElementById("holding"));
-WINDOWS.dragElement(document.getElementById("optionsMenu"));
+WINDOWS.makeElementDraggable(document.getElementById("holding"));
+WINDOWS.makeElementDraggable(document.getElementById("optionsMenu"));
