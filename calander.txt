@@ -118,6 +118,7 @@ TODO
 2. Inventory System
 ✅Check on inventory objects
 ✅Make builder use specific object
+⭐Center holding item on cursor
 
 ⭐WINDOW.direct
 ⭐Detect dragging on a slot
@@ -126,8 +127,7 @@ TODO
 ⭐if ^, build holding
 ⭐if ^, rebuild window
 
-⭐Don't drag holding if drag on slot
-⭐Center holding item on cursor
+⭐Don't drag holding if slot is empty?
 ⭐if dragging holdingItem over new window, bring that window to the front
 
 ⭐Detect dropping holding

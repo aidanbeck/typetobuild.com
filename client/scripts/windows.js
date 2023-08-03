@@ -141,46 +141,54 @@ const WINDOWS = {
         var pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
         if (document.getElementById(element.id + "Header")) {
             /* if present, the header is where you move the DIV from:*/
-            document.getElementById(element.id + "Header").onmousedown = dragMouseDown;
+            document.getElementById(element.id + "Header").onmousedown = function(e) {
+                WINDOWS.dragMouseDown(e, element);
+            };
         } else {
             /* otherwise, move the DIV from anywhere inside the DIV:*/
-            element.onmousedown = dragMouseDown;
+            element.onmousedown = function(e) {
+                WINDOWS.dragMouseDown(e, element);
+            };
         }
-    
-        function dragMouseDown(e) {
+    },
 
-            element.style.zIndex = "" + RENDER.frameCounter; //should be counted more efficiently
+    dragMouseDown: function (e,element) {
 
-            movingWindow = true;
-            e = e || window.event;
-            e.preventDefault();
-            // get the mouse cursor position at startup:
-            pos3 = e.clientX;
-            pos4 = e.clientY;
-            document.onmouseup = closeDragElement;
-            // call a function whenever the cursor moves:
-            document.onmousemove = elementDrag;
-        }
-    
-        function elementDrag(e) {
-            e = e || window.event;
-            e.preventDefault();
-            // calculate the new cursor position:
-            pos1 = pos3 - e.clientX;
-            pos2 = pos4 - e.clientY;
-            pos3 = e.clientX;
-            pos4 = e.clientY;
-            // set the element's new position:
-            element.style.top = (element.offsetTop - pos2) + "px";
-            element.style.left = (element.offsetLeft - pos1) + "px";
-        }
-    
-        function closeDragElement() {
-            /* stop moving when mouse button is released:*/
-            document.onmouseup = null;
-            document.onmousemove = null;
-            movingWindow = false;
-        }
+        element.style.zIndex = "" + RENDER.frameCounter; //should be counted more efficiently
+
+        movingWindow = true;
+        //e = e || window.event;
+        e.preventDefault();
+        // get the mouse cursor position at startup:
+        pos3 = e.clientX;
+        pos4 = e.clientY;
+        document.onmouseup = function() {
+            WINDOWS.closeDragElement();
+        };
+        //call a function whenever the cursor moves:
+        document.onmousemove = function(e) {
+            WINDOWS.elementDrag(e, element);
+        };
+    },
+
+    elementDrag: function (e,element) {
+        //e = e || window.event;
+        e.preventDefault();
+        // calculate the new cursor position:
+        pos1 = pos3 - e.clientX;
+        pos2 = pos4 - e.clientY;
+        pos3 = e.clientX;
+        pos4 = e.clientY;
+        // set the element's new position:
+        element.style.top = (element.offsetTop - pos2) + "px";
+        element.style.left = (element.offsetLeft - pos1) + "px";
+    },
+
+    closeDragElement: function () {
+        /* stop moving when mouse button is released:*/
+        document.onmouseup = null;
+        document.onmousemove = null;
+        movingWindow = false;
     }
 }
 
