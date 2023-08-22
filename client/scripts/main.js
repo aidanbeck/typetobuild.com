@@ -34,3 +34,16 @@ setInterval(function() {
 
 //!!! this probably should not be here, but if I move it things break
 var movingWindow = false;
+
+
+
+// I really really really really want to change the name of this game to "Courier" or "Couriers" or "The Couriers".
+// Think about it! It's like traveler, but implies cargo. And the game will have so many mechanics around moving items around.
+// And also, it's a reference to the font it uses, Courier New! And it sounds cool!
+// But I've already renamed it.
+// -The Travelers Plus
+// -The Travelers Live
+// -The After
+// -Anchored
+
+// if i rename it again everyone will make fun of me and bully me and i'll have to change my name and move to a new city and start a new life.

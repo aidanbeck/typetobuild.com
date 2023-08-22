@@ -152,7 +152,7 @@ const RENDER = {
         z *= RENDER.tileScale.z;
 
         //Multiply coordinate by font size
-        rotated.x *= RENDER.fontPx;
+        rotated.x *= RENDER.fontPx; //!!!tileScale & fontPx could be combined and cached for one multiplication
         rotated.y *= RENDER.fontPx;
         z*= RENDER.fontPx;
 
@@ -540,7 +540,7 @@ const RENDER = {
             {x:0,y:0,z:8},
         ]
 
-        RENDER.solidShape(polygonArray);
+        //RENDER.solidShape(polygonArray);
         RENDER.solidShape(polygonArrayCenter);
 
         context.strokeStyle = "black";//!!!CURSOR.select.color;

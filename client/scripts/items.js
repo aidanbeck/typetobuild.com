@@ -15,6 +15,39 @@ const ITEMS = {
     //Stamina: Energy Pool
     class: {
 
+
+        //ANATOMY
+        //Bones
+        //Joints?
+        //ligaments?
+        //tendons?
+        //Muscles
+        //ORGANS
+        //Veins?
+        //Nerves?
+
+        //--------hEAD---------
+        //Head
+        //Neck
+
+        //--------cHEST---------
+        //Upper Chest
+        //Lower Chest
+        
+        //Right Arm
+        //Left Arm
+
+        //Right Hand
+        //Left Hand
+
+        //--------lEGS---------
+        //Right Leg
+        //Left Leg
+
+        //--------fEET---------
+        //Right Foot
+        //Left Foot
+
         Backpack: function() {
             this.name = "Backpack";
             this.icon = "backpack";

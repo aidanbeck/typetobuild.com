@@ -154,13 +154,14 @@ TODO
 
 
 3. Conditions
-have fun!
+have fun! Model human body
 
 4. Mini Events
 -render bigger images
 -make them generate, or even manually place them for now lol
 -detect if player enters event radius
 -don't let players break bigger images
+-first person?
 
 
 
@@ -172,11 +173,13 @@ Make Inventory Hide/show sidebar button
 visual resizing windows
 allow a slot to hold multiple items with different metadata
 
-
+SERVER KEEP PRIVATE
 have client request chunks, that are then checked and sent
 send tile updates to clients loading the chunk that it's in, no others. (Each chunk should keep track of the players loading it?)
 server should not send objects/updates unless they are in render distance
-can tiles just keep track of their character and data if they're in a matrix?
+
+OPTIMIZATION
+can tiles just keep track of their character and data if they're in a matrix? not optimized for client side, but could be server side. conversion?
 find an optimized ordering tiles method. Should chunks be 2d matrixes with a 1d matrix inside?
 create an optimized select tile
 
@@ -185,13 +188,13 @@ doesn't work with chrome trackpad, zooms in and out
 browser zoom is janky and weird
 players slowly get pulled back to center bug
 fix speed & zoom & things affected by fontPx
-make vertical rotation not get stuck on max and min value by overshooting 1 and 135
+⭐make vertical rotation not get stuck on max and min value by overshooting 1 and 135
 
 FEATURES
 if nothing is clicked, divide the world polygon to find the ground tile
 See yourself & other players
 3d lines instead of / < - | _ : ctx.lineCap = 'round';
-Object culling
+⭐Object culling
 mobile support
 Dark Mode
 Colors
@@ -213,12 +216,7 @@ SURVIVAL FEATURES
 -Create circular stamina system
 -Create map system
 -create events system
-
-
--view can only be in a certain radius of the player. Don't let it leave radius, and if the player moves, push the view back.
--Send players server side
--Render all player objects
-
+~~~
 inventory
 gardening
 trains
