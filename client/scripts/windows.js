@@ -57,21 +57,19 @@ const WINDOWS = {
         //? if one doesn't have one, make that blank and unselectable
 
         //get current directory
-        const name = object.name;
+        const name = object.name; //!!!this might be useless if below works.
 
-        let parentList = [];
-        let parentIteration = object.parent;
-        while (typeof parentInteration != undefined) {
-            parentList[parentList.length] = parentIteration;
-            
-            parentIteration = parentIteration.parent;
+        //get list of directories. //!!!does this work?
+        let dirList = [];
+        let dirIteration = object;
+        while (dirIteration.parent !== undefined) {
+
+            dirIteration = dirIteration.parent;
+            dirList[dirList.length] = dirIteration;
+        
         }
-        parentList.reverse();
+        dirList.reverse(); //!!!Should it really reverse?
 
-
-        //get names of all parent folders into an array
-        //const parent = object.parent;
-        //const parent = either object.parent.parent or parent.parent
 
         const addressString = "";
         //HIGHER DIR: <span class="inventoryDirectoryField selectable" onclick="WINDOWS.direct()"><i>HigherDir</i></span>
@@ -91,24 +89,41 @@ const WINDOWS = {
         //!!!TODO make functional
 
         //contents
-        //!!! should detect if folder is a list or grid folder
-        //list
+        //!!! should detect if folder is a list or grid folder or non-container
 
-        //<div class="inventoryListItem"><img src="imgs/dust/backpack.png"> <b>Test Item</b></div>
-        
-        // let itemsString = "";
-        // for (let i in object.contains) {
+        //get template item
+        const listItemTemplate = element.querySelector('.inventoryListItem'); //!!!should be an #? how does build do it?
 
-        //     let item = object.contains[i];
+        //add all the items to gui
+        for (let i in object.contains) {
 
-        //     if (item == 0) {
-        //         //itemsString += container.slots[i].icon; //!!!shot slot background icon if there is one 
-        //     } else {
-        //         //create a new item element
-        //         itemsString += '<div class="inventoryListItem"><img src="imgs/dust/' + item.icon + '.png"><b> ' + item.name + '</b></div>';
-        //     }
-        // }
-        // element.querySelector('.inventoryList').innerHTML = itemsString;
+            if (object.contains[i].icon !== undefined) {
+
+                //create a new element
+                const listItem = listItemTemplate.cloneNode(true);
+                
+                listItem.innerHTML = "";
+
+                //image
+                listItem.innerHTML += '<img src="imgs/dust/' + object.contains[i].icon + '.png">';
+
+                console.log(object.contains[i].icon);
+                
+                //text
+                listItem.innerHTML += '<b> ' + object.contains[i].name + '</b>'; //!!!is bold
+                
+                //direct
+                listItem.setAttribute('onclick', 'WINDOWS.direct("' + object.contains[i] + '")');
+
+                //!!!does it need an id?
+
+                element.querySelector('.inventoryList').appendChild(listItem);
+
+            }
+
+        }
+        //remove template
+        listItemTemplate.remove();
     
     },
 
