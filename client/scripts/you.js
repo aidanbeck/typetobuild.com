@@ -5,9 +5,9 @@
 
 
 const PLAYER = new ITEMS.class.Backpack();
-PLAYER.contains[0] = new ITEMS.class.Toothbrush();
+PLAYER.contains[0] = new ITEMS.class.FileFolder(PLAYER);
 
-PLAYER.contains[3] = new ITEMS.class.Backpack();
+PLAYER.contains[3] = new ITEMS.class.FileFolder(PLAYER);
 
 const YOU = {
 

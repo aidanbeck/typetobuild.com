@@ -39,6 +39,8 @@ module Base
 		mass = 200,
 		physicsChassisShape = 0.6264 0.2198 0.9341,
 		centerOfMassOffset = 0.0000 0.2198 -0.1813,
+		shadowExtents = 0.6264 0.9341,
+		shadowOffset = 0.0000 -0.1813,
 		engineForce = 3600,
 		engineQuality = 60,
 		engineLoudness = 55,

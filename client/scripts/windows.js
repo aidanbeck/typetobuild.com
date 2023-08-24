@@ -46,7 +46,11 @@ const WINDOWS = {
         elementTab.innerHTML = object.name; //!!!part of direct?
         
         //address bar
-
+        //!!!First, the window needs to keep every object it has directed to in a list.
+        //!!!Then, it also needs to keep track of where it currently is on that list.
+        //!!!THEN, if the arrows are pressed, it needs to change the current number but NOT add any objects to the list.
+        //!!!AND ALSO, if the object has changed, it needs to show the current version and not an old saved version.
+        //!!!AND ALSO ALSO, IF THE OBJECT DOESN'T EXIST ANYMORE, IDK WHAT IT SHOULD DO
         //? get forwards
         //? get backwards
         //? apply forwards & backwards. Make it not blank and selectable.
@@ -54,16 +58,29 @@ const WINDOWS = {
 
         //get current directory
         const name = object.name;
-        //get names of all parent folders into an array //!!!getting a parent object from just the object is IMPOSSIBLE. Maybe parent can be tracked in obj itself?
+
+        let parentList = [];
+        let parentIteration = object.parent;
+        while (typeof parentInteration != undefined) {
+            parentList[parentList.length] = parentIteration;
+            
+            parentIteration = parentIteration.parent;
+        }
+        parentList.reverse();
+
+
+        //get names of all parent folders into an array
+        //const parent = object.parent;
+        //const parent = either object.parent.parent or parent.parent
 
         const addressString = "";
         //HIGHER DIR: <span class="inventoryDirectoryField selectable" onclick="WINDOWS.direct()"><i>HigherDir</i></span>
         //DIVIDER: <span class="inventoryDirectoryField">›</span>
-        //CURRENT DIR (bolded)
-        //addressString += '<span class="inventoryDirectoryField selectable" onclick="WINDOWS.direct()"><i><b>CurrentDir</b></i></span>'
+        //CURRENT DIR: <span class="inventoryDirectoryField selectable" onclick="WINDOWS.direct()"><i><b>CurrentDir</b></i></span>
+        element.querySelectorAll('.inventoryDirectoryField')[2].innerHTML = name; //!!! should dividers be a different class? probably!? also not bolded. css?
+        element.querySelectorAll('.inventoryDirectoryField')[2].onclick = "WINDOWS.direct(" + object + ")"; //!!! This refreshes it. Could be useless?
         //^^v clone instead
-        //^get templates by cloning
-
+        //^get templates by cloning //!!! huh? doesn't querySelector work best? is that the same
         //modify each template during the process somehow
         //add each dir with dividers in between, then bold the last dir
 

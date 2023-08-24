@@ -48,6 +48,13 @@ const ITEMS = {
         //Right Foot
         //Left Foot
 
+        FileFolder: function(parent) { //!!!Should it really take parent as an input during creation?
+            this.name = "Hybrid FileFolder";
+            this.icon = "flashdrive";
+            this.contains = [];
+            this.parent = parent;
+        },
+
         Backpack: function() {
             this.name = "Backpack";
             this.icon = "backpack";
