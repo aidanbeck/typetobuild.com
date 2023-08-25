@@ -5,7 +5,11 @@
 
 
 const PLAYER = new ITEMS.class.Backpack();
-PLAYER.contains[0] = new ITEMS.class.FileFolder(PLAYER);
+const BP = new ITEMS.class.Backpack();
+
+BP.contains[0] = new ITEMS.class.FileFolder(BP);
+
+PLAYER.contains[0] = BP;
 
 PLAYER.contains[3] = new ITEMS.class.FileFolder(PLAYER);
 

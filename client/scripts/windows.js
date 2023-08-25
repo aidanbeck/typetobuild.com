@@ -39,13 +39,27 @@ const WINDOWS = {
         }, 1);
     },
 
-    direct: function(element, elementTab, object) { //!!!could just take window's id? and object ofc
+    direct: function(elementData, object) {
         
-        //tab
-        //* elementTab.innerHTML = '<img src="imgs/dust/' + object.icon + '.png"> '; //!!!could have the item icon before
-        elementTab.innerHTML = object.name; //!!!part of direct?
+        //HANDLE GETTING ELEMENT OBJECT
+        let element;
+        let elementTab;
+
+        if (elementData instanceof Array) {
+            element = elementData[0];
+            elementTab = elementData[1];
+        } else {
+            element = document.getElementById("window" + elementData);
+            elementTab = document.getElementById("window" + elementData + "Tab");
+            console.log("window" + elementData + "Tab");
+        }
         
-        //address bar
+        
+        //WINDOW TAB
+        elementTab.innerHTML = object.name; //*Could have an image too
+        
+        
+        //ADDRESS BAR
         //!!!First, the window needs to keep every object it has directed to in a list.
         //!!!Then, it also needs to keep track of where it currently is on that list.
         //!!!THEN, if the arrows are pressed, it needs to change the current number but NOT add any objects to the list.
@@ -57,9 +71,9 @@ const WINDOWS = {
         //? if one doesn't have one, make that blank and unselectable
 
         //get current directory
-        const name = object.name; //!!!this might be useless if below works.
+        const name = object.name;
 
-        //get list of directories. //!!!does this work?
+        //get list of directories.
         let dirList = [];
         let dirIteration = object;
         while (dirIteration.parent !== undefined) {
@@ -70,59 +84,46 @@ const WINDOWS = {
         }
         dirList.reverse(); //!!!Should it really reverse?
 
-
-        const addressString = "";
-        //HIGHER DIR: <span class="inventoryDirectoryField selectable" onclick="WINDOWS.direct()"><i>HigherDir</i></span>
-        //DIVIDER: <span class="inventoryDirectoryField">›</span>
-        //CURRENT DIR: <span class="inventoryDirectoryField selectable" onclick="WINDOWS.direct()"><i><b>CurrentDir</b></i></span>
         element.querySelectorAll('.inventoryDirectoryField')[2].innerHTML = name; //!!! should dividers be a different class? probably!? also not bolded. css?
-        element.querySelectorAll('.inventoryDirectoryField')[2].onclick = "WINDOWS.direct(" + object + ")"; //!!! This refreshes it. Could be useless?
-        //^^v clone instead
-        //^get templates by cloning //!!! huh? doesn't querySelector work best? is that the same
-        //modify each template during the process somehow
-        //add each dir with dividers in between, then bold the last dir
-
-        //element.querySelector('.inventoryAddress').innerHTML = addressString;
+        element.querySelectorAll('.inventoryDirectoryField')[2].onclick = "WINDOWS.direct(" + object + ")";
+        //This should clone templates instead, so that any directory length can be used
 
 
-        //sidebar
-        //!!!TODO make functional
+        //SIDEBAR //!!!TODO make functional
 
-        //contents
-        //!!! should detect if folder is a list or grid folder or non-container
+        //CONTENTS //!!! should detect if folder is a list or grid folder or non-container
 
         //get template item
         const listItemTemplate = element.querySelector('.inventoryListItem'); //!!!should be an #? how does build do it?
 
-        //add all the items to gui
+        //add all the items to gui //*This is only for list items
         for (let i in object.contains) {
-
-            if (object.contains[i].icon !== undefined) {
+            if (object.contains[i].icon !== undefined) { //Makes sure item is defined. Messy tho :(
 
                 //create a new element
                 const listItem = listItemTemplate.cloneNode(true);
                 
+                //clear innerHTML
                 listItem.innerHTML = "";
 
                 //image
                 listItem.innerHTML += '<img src="imgs/dust/' + object.contains[i].icon + '.png">';
-
-                console.log(object.contains[i].icon);
                 
                 //text
                 listItem.innerHTML += '<b> ' + object.contains[i].name + '</b>'; //!!!is bold
                 
                 //direct
-                listItem.setAttribute('onclick', 'WINDOWS.direct("' + object.contains[i] + '")');
+                listItem.setAttribute('onclick', 'WINDOWS.direct("' + element.windowNumber + "," + object.contains[i] + '")'); //!!!Very Important. The reason this doesn't work is because element & elementTab are sent from build, where it has all the needed objects aready. However, when it is directing from a button, it doesn't do that right.
+                //!!!Potential solution: this could take the input of the element id and the tab id, or even just the element id and it can grab the tab id itself.
 
                 //!!!does it need an id?
 
+                //append item to list
                 element.querySelector('.inventoryList').appendChild(listItem);
 
             }
-
         }
-        //remove template
+        //remove template item
         listItemTemplate.remove();
     
     },
@@ -156,8 +157,13 @@ const WINDOWS = {
         //tab minimize onclick
         elementTab.setAttribute('onclick', 'WINDOWS.minimize("' + id + '")');
 
+        //create specific window variables
+        element.windowNumber = WINDOWS.dNum -1; //!!!kinda jank!
+        element.history = [object];
+        element.historyPosition = 0;
+
         //customize window to object
-        WINDOWS.direct(element,elementTab,object);
+        WINDOWS.direct([element,elementTab],object);
 
         //append new window to windows div
         const container = document.querySelector('#windows');

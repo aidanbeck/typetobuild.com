@@ -104,23 +104,14 @@ ALPHA 1.0
 
 TODO
 
-1. General Fixes/Additions
-
-⭐-fix "Move Here" || remove <-
-⭐Fix right click menu
-
-⭐options menu: view distance, debug, backspace, RENDER.tileScale.z
-⭐information tab
-⭐community tab
-
-
-
 2. Inventory System
 ✅Check on inventory objects
 ✅Make builder use specific object
 
-
 ⭐WINDOW.direct
+-Address Bar
+-List Items
+
 
 ⭐In window detect right click
 ⭐^open in new window
@@ -150,9 +141,6 @@ TODO
 
 ~If holding dropped not over anything, slot becomes it's own window? drops on the ground? goes back to inventory?
 
-
-
-
 3. Conditions
 have fun! Model human body
 
@@ -162,6 +150,15 @@ have fun! Model human body
 -detect if player enters event radius
 -don't let players break bigger images
 -first person?
+
+1. General Fixes/Additions
+
+⭐-fix "Move Here" || remove <-
+⭐Fix right click menu
+
+⭐options menu: view distance, debug, backspace, RENDER.tileScale.z
+⭐information tab
+⭐community tab
 
 
 
