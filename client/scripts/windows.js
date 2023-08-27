@@ -41,27 +41,30 @@ const WINDOWS = {
 
     direct: function(elementData, object) {
 
-        //This works
-        //WINDOWS.direct([element,elementTab],object);
-
-        //this doesn't. Wait, wtf is this?
-        //WINDOWS.direct(&quot;1,[object Object]&quot;)
-        
-        //HANDLE GETTING ELEMENT OBJECT
+        //Create element and elementTab objects
         let element;
         let elementTab;
         
-        if (elementData instanceof Array) { //this is never going through?
+        if (elementData instanceof Array) {
+
+            //if elementData is an array, that means the function is being fed existing objects to use.
+            //format is [element, elementTab]
             element = elementData[0];
             elementTab = elementData[1];
+        
         } else {
+            
+            //if the element is a number, it is being fed a windowId to find and then use.
             element = document.getElementById("window" + elementData);
             elementTab = document.getElementById("window" + elementData + "Tab");
-            console.log("window" + elementData + "Tab");
-        }         
         
-        console.dir(object);
+        }
         
+        //*Should this element JUST take the id number? that would make it less complicated.
+        //!!!No, that wouldn't work, because during build it needs to manipulate the element object before it is added to the page
+        //TODO: BUT, maybe the build function could be modified so that it is directed after it gets appended?
+        //?I'm just adding this line becuase I'm using all the colors in this VScode extension and it looks really pretty.
+                
         //Direct Window Tab
         elementTab.innerHTML = object.name; //*Could have an image too
 
