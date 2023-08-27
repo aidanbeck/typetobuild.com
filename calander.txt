@@ -109,9 +109,8 @@ TODO
 ✅Make builder use specific object
 
 ⭐WINDOW.direct
+-replace dNum? is WINDOWS.list even needed anymore? can you get a list of the windows through html?
 -Address Bar
--List Items
-
 
 ⭐In window detect right click
 ⭐^open in new window

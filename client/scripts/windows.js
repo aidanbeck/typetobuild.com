@@ -57,6 +57,10 @@ const WINDOWS = {
             //if the element is a number, it is being fed a windowId to find and then use.
             element = document.getElementById("window" + elementData);
             elementTab = document.getElementById("window" + elementData + "Tab");
+
+            //Element Stats (because element is not being built)
+            element.historyPosition++ //!!! why does this end up undefined?
+            element.history[element.historyPosition] = object;
         
         }
         
@@ -64,7 +68,7 @@ const WINDOWS = {
         //!!!No, that wouldn't work, because during build it needs to manipulate the element object before it is added to the page
         //TODO: BUT, maybe the build function could be modified so that it is directed after it gets appended?
         //?I'm just adding this line becuase I'm using all the colors in this VScode extension and it looks really pretty.
-                
+
         //Direct Window Tab
         elementTab.innerHTML = object.name; //*Could have an image too
 
@@ -79,14 +83,48 @@ const WINDOWS = {
     },
 
     directAddressBar: function(element, object) {
-        //ADDRESS BAR
+        
         //!!!First, the window needs to keep every object it has directed to in a list.
+        //element.windowNumber = WINDOWS.dNum;
+        //element.history = [object];
+        
         //!!!Then, it also needs to keep track of where it currently is on that list.
+        //element.historyPosition = 0;
+
         //!!!THEN, if the arrows are pressed, it needs to change the current number but NOT add any objects to the list.
+        //When this function creates arrows, it should change historyPosition
+        //It should also make sure that when it directs, no objects get added
+
         //!!!AND ALSO, if the object has changed, it needs to show the current version and not an old saved version.
-        //!!!AND ALSO ALSO, IF THE OBJECT DOESN'T EXIST ANYMORE, IDK WHAT IT SHOULD DO
+        //I think this should automatically happen? But I am unsure!
+
+        //UNDO ARROW
+
+        //On click function
+        const clickUndo = function() {
+            element.historyPosition--;
+            WINDOWS.direct(element, element.history[element.historyPosition]); //needs to also not add to history
+        };
+
+        if (element.historyPosition > 0) { //if there is a position behind current historyposition
+            
+            //make it selectable and not blank
+            element.querySelector('.inventoryUndo').classList.remove('blank');
+            element.querySelector('.inventoryUndo').classList.add('selectable');
+
+            //add event listener
+            element.querySelector('.inventoryUndo').addEventListener('click', clickUndo);
+
+        } else {
+            //make it blank and unselectable
+            element.querySelector('.inventoryUndo').classList.add('blank');
+            element.querySelector('.inventoryUndo').classList.remove('selectable');
+
+            //remove event listener
+            element.querySelector('.inventoryUndo').removeEventListener('click', clickUndo);
+        }
+
         //? get forwards
-        //? get backwards
         //? apply forwards & backwards. Make it not blank and selectable.
         //? if one doesn't have one, make that blank and unselectable
 
@@ -117,7 +155,7 @@ const WINDOWS = {
     directContents: function(element, object) {
         
         //!!! should detect if folder is a list or grid folder or non-container
-        //!!! Should this function be separated into list, grid, and non-container? What is a non-container?
+        //* Should this function be separated into list, grid, and non-container functions?
 
         //get template item
         const listItemTemplate = element.querySelector('.inventoryListItem'); //!!!should be an #? how does build do it?
@@ -141,7 +179,7 @@ const WINDOWS = {
                 //direct
                 listItem.addEventListener('click', function() {
                     WINDOWS.direct(element.windowNumber, object.contains[i]);
-                  });
+                });
                 
                 //!!!does it need an id?
 
@@ -171,7 +209,13 @@ const WINDOWS = {
         const tabId = "tab" + WINDOWS.dNum;
         element.id = id;
         elementTab.id = id + "Tab";
-        //update number of windows //!!! ^this could be replace with the length of WINDOWS.list
+
+        //create specific window variables
+        element.windowNumber = WINDOWS.dNum;
+        element.history = [object];
+        element.historyPosition = 0;
+
+        //update number of windows //!!! this could be replace with the length of WINDOWS.list
         WINDOWS.dNum++;
 
         //enable dragging
@@ -182,11 +226,6 @@ const WINDOWS = {
         element.querySelector('.inventoryExit').setAttribute('onclick', 'WINDOWS.exit("' + id + '")');
         //tab minimize onclick
         elementTab.setAttribute('onclick', 'WINDOWS.minimize("' + id + '")');
-
-        //create specific window variables
-        element.windowNumber = WINDOWS.dNum -1; //!!!kinda jank!
-        element.history = [object];
-        element.historyPosition = 0;
 
         //customize window to object
         WINDOWS.direct([element,elementTab],object);
