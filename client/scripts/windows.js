@@ -72,8 +72,11 @@ const WINDOWS = {
         //Direct Window Tab
         elementTab.innerHTML = object.name; //*Could have an image too
 
-        //Direct Address Bar
-        WINDOWS.directAddressBar(element, object);
+        //Direct Arrows
+        WINDOWS.directArrows(element, object);
+
+        //Direct Address
+        WINDOWS.directAddress(element, object);
 
         //Direct Sidebar
         WINDOWS.directSidebar(element, object);
@@ -82,8 +85,8 @@ const WINDOWS = {
         WINDOWS.directContents(element, object);
     },
 
-    directAddressBar: function(element, object) {
-        
+    directArrows: function(element, object) {
+
         //!!!First, the window needs to keep every object it has directed to in a list.
         //element.windowNumber = WINDOWS.dNum;
         //element.history = [object];
@@ -127,6 +130,10 @@ const WINDOWS = {
         //? get forwards
         //? apply forwards & backwards. Make it not blank and selectable.
         //? if one doesn't have one, make that blank and unselectable
+
+    },
+
+    directAddress: function(element, object) {
 
         //get current directory
         const name = object.name;
