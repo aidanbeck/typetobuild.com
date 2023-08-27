@@ -3,15 +3,20 @@
 // currently this is just their coordinates
 // eventually it will be username, inventory, stats, etc
 
+const WORLD = {
+    name: "World"
+};
 
-const PLAYER = new ITEMS.class.Backpack();
-const BP = new ITEMS.class.Backpack();
+const PLAYER = new ITEMS.class.Backpack(WORLD);
+PLAYER.name = "LightningWB";
+
+const BP = new ITEMS.class.Backpack(PLAYER);
 
 BP.contains[1] = new ITEMS.class.FileFolder(BP);
 
 PLAYER.contains[0] = BP;
 
-PLAYER.contains[3] = new ITEMS.class.FileFolder(PLAYER);
+//PLAYER.contains[3] = new ITEMS.class.FileFolder(PLAYER);
 
 const YOU = {
 

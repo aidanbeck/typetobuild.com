@@ -131,16 +131,15 @@ const WINDOWS = {
         //get current directory
         const name = object.name;
 
-        //get list of directories.
-        let dirList = [];
-        let dirIteration = object;
-        while (dirIteration.parent !== undefined) {
+        //get parent
+        const parent = object.parent;
 
-            dirIteration = dirIteration.parent;
-            dirList[dirList.length] = dirIteration;
-        
-        }
-        dirList.reverse(); //!!!Should it really reverse?
+        console.log(parent);
+
+        element.querySelectorAll('.inventoryDirectoryField')[0].innerHTML = parent.name; 
+        element.querySelectorAll('.inventoryDirectoryField')[0].addEventListener('click', function() {
+            WINDOWS.direct(element.windowNumber, object.parent);
+        });
 
         element.querySelectorAll('.inventoryDirectoryField')[2].innerHTML = name; //!!! should dividers be a different class? probably!? also not bolded. css?
         element.querySelectorAll('.inventoryDirectoryField')[2].onclick = "WINDOWS.direct(" + object + ")";

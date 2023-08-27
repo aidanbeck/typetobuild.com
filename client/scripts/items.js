@@ -51,13 +51,14 @@ const ITEMS = {
         FileFolder: function(parent) { //!!!Should it really take parent as an input during creation?
             this.name = "Hybrid FileFolder";
             this.icon = "flashdrive";
-            this.contains = [];
             this.parent = parent;
+            this.contains = [];
         },
 
-        Backpack: function() {
+        Backpack: function(parent) {
             this.name = "Backpack";
             this.icon = "backpack";
+            this.parent = parent;
 
             this.contains = [
                 0,
@@ -67,9 +68,10 @@ const ITEMS = {
             ];
         },
 
-        Toothbrush: function() {
+        Toothbrush: function(parent) {
             this.name = "Toothbrush";
             this.icon = "toothbrush";
+            this.parent = parent;
 
             this.contains = [];
 
