@@ -40,18 +40,27 @@ const WINDOWS = {
     },
 
     direct: function(elementData, object) {
+
+        //This works
+        //WINDOWS.direct([element,elementTab],object);
+
+        //this doesn't. Wait, wtf is this?
+        //WINDOWS.direct(&quot;1,[object Object]&quot;)
+        
         //HANDLE GETTING ELEMENT OBJECT
         let element;
         let elementTab;
         
-        if (elementData instanceof Array) {
+        if (elementData instanceof Array) { //this is never going through?
             element = elementData[0];
             elementTab = elementData[1];
         } else {
             element = document.getElementById("window" + elementData);
             elementTab = document.getElementById("window" + elementData + "Tab");
             console.log("window" + elementData + "Tab");
-        }               
+        }         
+        
+        console.dir(object);
         
         //Direct Window Tab
         elementTab.innerHTML = object.name; //*Could have an image too
@@ -127,9 +136,10 @@ const WINDOWS = {
                 listItem.innerHTML += '<b> ' + object.contains[i].name + '</b>'; //!!!is bold
                 
                 //direct
-                listItem.setAttribute('onclick', 'WINDOWS.direct("' + element.windowNumber + "," + object.contains[i] + '")'); //!!!Very Important. The reason this doesn't work is because element & elementTab are sent from build, where it has all the needed objects aready. However, when it is directing from a button, it doesn't do that right.
-                //!!!Potential solution: this could take the input of the element id and the tab id, or even just the element id and it can grab the tab id itself.
-
+                listItem.addEventListener('click', function() {
+                    WINDOWS.direct(element.windowNumber, object.contains[i]);
+                  });
+                
                 //!!!does it need an id?
 
                 //append item to list

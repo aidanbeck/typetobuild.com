@@ -7,7 +7,7 @@
 const PLAYER = new ITEMS.class.Backpack();
 const BP = new ITEMS.class.Backpack();
 
-BP.contains[0] = new ITEMS.class.FileFolder(BP);
+BP.contains[1] = new ITEMS.class.FileFolder(BP);
 
 PLAYER.contains[0] = BP;
 
