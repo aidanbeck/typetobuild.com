@@ -40,11 +40,10 @@ const WINDOWS = {
     },
 
     direct: function(elementData, object) {
-        
         //HANDLE GETTING ELEMENT OBJECT
         let element;
         let elementTab;
-
+        
         if (elementData instanceof Array) {
             element = elementData[0];
             elementTab = elementData[1];
@@ -52,13 +51,22 @@ const WINDOWS = {
             element = document.getElementById("window" + elementData);
             elementTab = document.getElementById("window" + elementData + "Tab");
             console.log("window" + elementData + "Tab");
-        }
+        }               
         
-        
-        //WINDOW TAB
+        //Direct Window Tab
         elementTab.innerHTML = object.name; //*Could have an image too
-        
-        
+
+        //Direct Address Bar
+        WINDOWS.directAddressBar(element, object);
+
+        //Direct Sidebar
+        WINDOWS.directSidebar(element, object);
+
+        //Direct Contents
+        WINDOWS.directContents(element, object);
+    },
+
+    directAddressBar: function(element, object) {
         //ADDRESS BAR
         //!!!First, the window needs to keep every object it has directed to in a list.
         //!!!Then, it also needs to keep track of where it currently is on that list.
@@ -88,10 +96,16 @@ const WINDOWS = {
         element.querySelectorAll('.inventoryDirectoryField')[2].onclick = "WINDOWS.direct(" + object + ")";
         //This should clone templates instead, so that any directory length can be used
 
+    },
 
-        //SIDEBAR //!!!TODO make functional
+    directSidebar: function(element, object) {
+        //!!!TODO make functional
+    },
 
-        //CONTENTS //!!! should detect if folder is a list or grid folder or non-container
+    directContents: function(element, object) {
+        
+        //!!! should detect if folder is a list or grid folder or non-container
+        //!!! Should this function be separated into list, grid, and non-container? What is a non-container?
 
         //get template item
         const listItemTemplate = element.querySelector('.inventoryListItem'); //!!!should be an #? how does build do it?
@@ -125,7 +139,6 @@ const WINDOWS = {
         }
         //remove template item
         listItemTemplate.remove();
-    
     },
 
     dNum:0, //window number //!!!temporary

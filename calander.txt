@@ -90,8 +90,8 @@ ALPHA 1.0
 ✅remove options
 ✅Make arrows not highlightable
 ✅Make Arrows same size
-✅Make X work
-✅Make _ work
+✅Make clicking window X work
+✅Make clicking window _ work
 ✅Make clicking tab run maximizeWindow
 ✅Make Grid Slots
 ✅Fix fadeout animation
@@ -119,7 +119,7 @@ TODO
 
 ~~~HOW TO TRAIN YOUR DRAGGING~~~
 
-⭐Use dragging API
+⭐Use https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API
 
 ⭐Detect dragging on a slot
 
