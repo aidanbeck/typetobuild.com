@@ -162,31 +162,35 @@ const WINDOWS = {
 
     directAddress: function(element, object) {
 
-        //!!!This should clone templates instead, so that any directory length can be used
+        //!!!just steal the stuff from the arrows, that'll probably work. just make it so it doesn't change the history position
 
-        //PARENT DIRECTORY
-        const parentObject = object.parent;
-        let parentDir = element.querySelectorAll('.inventoryDirectoryField')[0];
+        //grab templates
+        const childTemplate = document.querySelectorAll('.inventoryDirectoryField')[2];
+        //!!![1] is the weird middle thing. Maybe that should be a different class.
+        const parentTemplate = document.querySelectorAll('.inventoryDirectoryField')[0];
 
-        // function parentClick() {
-        //     WINDOWS.direct(element.windowNumber, parentObject);
-        //     parentDir.removeEventListener('click', parentClick);
-        // }
+        //clone templates so we can modify them
+        const childElement = childTemplate.cloneNode(true);
+        const parentElement = parentTemplate.cloneNode(true);
 
-        //let listeners = parentDir.getEventListeners('click');
+        //get existing elements
+        let childExisting = element.querySelectorAll('.inventoryDirectoryField')[2];
+        let parentExisting = element.querySelectorAll('.inventoryDirectoryField')[0];
 
-        // for (var i = 0; i < listeners.length; i++) {
-        //     parentDir.removeEventListener('click', WINDOWS.parentClick);
-        // }
+        //PARENT ELEMENT
+        function parentClick() {
+            WINDOWS.direct(element.windowNumber, object.parent);
+        }
 
-        parentDir.innerHTML = parentObject.name; 
-       // parentDir.addEventListener('click', WINDOWS.parentClick);
+        parentElement.addEventListener('click', parentClick);
+        parentElement.innerHTML = object.parent.name;
 
+        //CHILD
+        childElement.innerHTML = object.name;
 
-
-        //CURRENT DIRECTORY
-        let currentDir = element.querySelectorAll('.inventoryDirectoryField')[2];
-        currentDir.innerHTML = object.name; //!!! should dividers be a different class? probably!? also not bolded. css?
+        //APPLY NEW ELEMENTS
+        childExisting.replaceWith(childElement);
+        parentExisting.replaceWith(parentElement);
 
     },
 
