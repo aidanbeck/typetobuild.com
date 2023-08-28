@@ -41,6 +41,8 @@ const WINDOWS = {
 
     direct: function(elementData, object) {
 
+        console.dir(elementData);
+
         //Create element and elementTab objects
         let element;
         let elementTab;
@@ -53,14 +55,10 @@ const WINDOWS = {
             elementTab = elementData[1];
         
         } else {
-            
+
             //if the element is a number, it is being fed a windowId to find and then use.
             element = document.getElementById("window" + elementData);
             elementTab = document.getElementById("window" + elementData + "Tab");
-
-            //Element Stats (because element is not being built)
-            element.historyPosition++ //!!! why does this end up undefined?
-            element.history[element.historyPosition] = object;
         
         }
         
@@ -71,6 +69,10 @@ const WINDOWS = {
 
         //Direct Window Tab
         elementTab.innerHTML = object.name; //*Could have an image too
+
+        //Element Stats (because element is not being built)
+        element.historyPosition++ //!!! why does this end up undefined?
+        element.history[element.historyPosition] = object;
 
         //Direct Arrows
         WINDOWS.directArrows(element, object);
@@ -87,70 +89,76 @@ const WINDOWS = {
 
     directArrows: function(element, object) {
 
-        //!!!First, the window needs to keep every object it has directed to in a list.
-        //element.windowNumber = WINDOWS.dNum;
-        //element.history = [object];
-        
-        //!!!Then, it also needs to keep track of where it currently is on that list.
-        //element.historyPosition = 0;
+        //grab templates
+        const undoTemplate = document.querySelector('.inventoryUndo'); //is this guarenteed to get the template?
+        const redoTemplate = document.querySelector('.inventoryRedo');
+                
+        //clone templates so we can modify them
+        const undoElement = undoTemplate.cloneNode(true);
+        const redoElement = redoTemplate.cloneNode(true);
 
-        //!!!THEN, if the arrows are pressed, it needs to change the current number but NOT add any objects to the list.
-        //When this function creates arrows, it should change historyPosition
-        //It should also make sure that when it directs, no objects get added
-
-        //!!!AND ALSO, if the object has changed, it needs to show the current version and not an old saved version.
-        //I think this should automatically happen? But I am unsure!
+        //get existing elements
+        let undoExisting = element.querySelector('.inventoryUndo');
+        let redoExisting = element.querySelector('.inventoryRedo');
 
         //UNDO ARROW
+        function clickUndo() {
 
-        //On click function
-        const clickUndo = function() {
             element.historyPosition--;
-            WINDOWS.direct(element, element.history[element.historyPosition]); //needs to also not add to history
-        };
+            WINDOWS.direct(element.windowNumber, element.history[element.historyPosition]);            
+    
+        }
 
-        if (element.historyPosition > 0) { //if there is a position behind current historyposition
+        if (element.historyPosition > -20) { //if there is a position behind current historyposition
             
             //make it selectable and not blank
-            element.querySelector('.inventoryUndo').classList.remove('blank');
-            element.querySelector('.inventoryUndo').classList.add('selectable');
+            undoElement.classList.remove('blank');
+            undoElement.classList.add('selectable');
 
             //add event listener
-            element.querySelector('.inventoryUndo').addEventListener('click', clickUndo);
+            undoElement.addEventListener('click', clickUndo);
 
         } else {
             //make it blank and unselectable
-            element.querySelector('.inventoryUndo').classList.add('blank');
-            element.querySelector('.inventoryUndo').classList.remove('selectable');
-
-            //remove event listener
-            element.querySelector('.inventoryUndo').removeEventListener('click', clickUndo);
+            undoElement.classList.add('blank');
+            undoElement.classList.remove('selectable');
         }
 
+        //APPLY NEW ELEMENTS
+        undoExisting.replaceWith(undoElement);
+
         //? get forwards
-        //? apply forwards & backwards. Make it not blank and selectable.
-        //? if one doesn't have one, make that blank and unselectable
+
 
     },
 
     directAddress: function(element, object) {
 
-        //get current directory
-        const name = object.name;
+        //!!!This should clone templates instead, so that any directory length can be used
 
-        //get parent
-        const parent = object.parent;
+        //PARENT DIRECTORY
+        const parentObject = object.parent;
+        let parentDir = element.querySelectorAll('.inventoryDirectoryField')[0];
 
-        console.log(parent);
+        // function parentClick() {
+        //     WINDOWS.direct(element.windowNumber, parentObject);
+        //     parentDir.removeEventListener('click', parentClick);
+        // }
 
-        element.querySelectorAll('.inventoryDirectoryField')[0].innerHTML = parent.name; 
-        element.querySelectorAll('.inventoryDirectoryField')[0].addEventListener('click', function() {
-            WINDOWS.direct(element.windowNumber, object.parent);
-        });
+        //let listeners = parentDir.getEventListeners('click');
 
-        element.querySelectorAll('.inventoryDirectoryField')[2].innerHTML = name; //!!! should dividers be a different class? probably!? also not bolded. css?
-        element.querySelectorAll('.inventoryDirectoryField')[2].onclick = "WINDOWS.direct(" + object + ")";
-        //This should clone templates instead, so that any directory length can be used
+        // for (var i = 0; i < listeners.length; i++) {
+        //     parentDir.removeEventListener('click', WINDOWS.parentClick);
+        // }
+
+        parentDir.innerHTML = parentObject.name; 
+       // parentDir.addEventListener('click', WINDOWS.parentClick);
+
+
+
+        //CURRENT DIRECTORY
+        let currentDir = element.querySelectorAll('.inventoryDirectoryField')[2];
+        currentDir.innerHTML = object.name; //!!! should dividers be a different class? probably!? also not bolded. css?
 
     },
 
@@ -180,14 +188,12 @@ const WINDOWS = {
                 listItem.innerHTML += '<img src="imgs/dust/' + object.contains[i].icon + '.png">';
                 
                 //text
-                listItem.innerHTML += '<b> ' + object.contains[i].name + '</b>'; //!!!is bold
+                listItem.innerHTML += '<b> ' + object.contains[i].name + '</b>';
                 
                 //direct
                 listItem.addEventListener('click', function() {
                     WINDOWS.direct(element.windowNumber, object.contains[i]);
                 });
-                
-                //!!!does it need an id?
 
                 //append item to list
                 element.querySelector('.inventoryList').appendChild(listItem);

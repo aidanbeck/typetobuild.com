@@ -302,7 +302,7 @@ const CURSOR = {
         const cellX = Math.floor(transformedX / cellWidth);
         const cellY = Math.floor(transformedY / cellHeight);
 
-        console.log(cellX,cellY);
+        //console.log(cellX,cellY);
 
         return { x: cellX, y: cellY };
       },
