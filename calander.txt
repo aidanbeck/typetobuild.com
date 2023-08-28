@@ -107,8 +107,8 @@ TODO
 2. Inventory System
 ✅Check on inventory objects
 ✅Make builder use specific object
+✅Undo Redo Arrows
 
-⭐WINDOW.direct
 -replace dNum? is WINDOWS.list even needed anymore? can you get a list of the windows through html?
 -Address Bar
 
@@ -152,12 +152,14 @@ have fun! Model human body
 
 1. General Fixes/Additions
 
-⭐-fix "Move Here" || remove <-
-⭐Fix right click menu
+-Bug: tutorial box prevents you from dragging windows
+-Bug: opening an object that contains nothing glitches the window
+-fix "Move Here" || remove <-
+-Fix right click menu
 
-⭐options menu: view distance, debug, backspace, RENDER.tileScale.z
-⭐information tab
-⭐community tab
+-options menu: view distance, debug, backspace, RENDER.tileScale.z
+-information tab
+-community tab
 
 
 

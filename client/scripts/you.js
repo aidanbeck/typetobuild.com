@@ -7,14 +7,17 @@ const WORLD = {
     name: "World"
 };
 
-const PLAYER = new ITEMS.class.Backpack(WORLD);
-PLAYER.name = "LightningWB";
+const PLAYER = new ITEMS.class.Backpack(WORLD); PLAYER.name = "LightningWB";
 
-const BP = new ITEMS.class.Backpack(PLAYER);
-
-BP.contains[1] = new ITEMS.class.FileFolder(BP);
-
+const BP = new ITEMS.class.Backpack(PLAYER); BP.name = "Cool Backpack";
 PLAYER.contains[0] = BP;
+
+const ruckSack = new ITEMS.class.Backpack(BP); ruckSack.name = "Rucksack";
+BP.contains[1] = ruckSack;
+
+ruckSack.contains[0] = new ITEMS.class.Toothbrush(ruckSack);
+
+
 
 //PLAYER.contains[3] = new ITEMS.class.FileFolder(PLAYER);
 

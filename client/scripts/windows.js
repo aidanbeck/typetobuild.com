@@ -41,8 +41,6 @@ const WINDOWS = {
 
     direct: function(elementData, object) {
 
-        console.dir(elementData);
-
         //Create element and elementTab objects
         let element;
         let elementTab;
@@ -69,10 +67,6 @@ const WINDOWS = {
 
         //Direct Window Tab
         elementTab.innerHTML = object.name; //*Could have an image too
-
-        //Element Stats (because element is not being built)
-        element.historyPosition++ //!!! why does this end up undefined?
-        element.history[element.historyPosition] = object;
 
         //Direct Arrows
         WINDOWS.directArrows(element, object);
@@ -101,16 +95,36 @@ const WINDOWS = {
         let undoExisting = element.querySelector('.inventoryUndo');
         let redoExisting = element.querySelector('.inventoryRedo');
 
+        //HISTORY STATS
+        if (element.timeTravel) {
+            element.timeTravel = false;
+        } else {
+            element.historyPosition++;
+            element.history[element.historyPosition] = object;
+            element.history.length = element.historyPosition + 1; //clears future. Wow this actually works?
+        }
+
         //UNDO ARROW
         function clickUndo() {
 
+            element.timeTravel = true;
             element.historyPosition--;
             WINDOWS.direct(element.windowNumber, element.history[element.historyPosition]);            
     
         }
+        //REDO ARROW
+        function clickRedo() {
 
-        if (element.historyPosition > -20) { //if there is a position behind current historyposition
-            
+            element.timeTravel = true;
+            element.historyPosition++;
+            WINDOWS.direct(element.windowNumber, element.history[element.historyPosition]);            
+    
+        }
+
+        //UNDO
+        if (element.historyPosition > 1) { //if there is a position behind current historyposition
+            //!!!^it's weird that it starts at 1 but if the array has nothing it breaks so it's probably fine for not but still technically wrong
+
             //make it selectable and not blank
             undoElement.classList.remove('blank');
             undoElement.classList.add('selectable');
@@ -124,11 +138,25 @@ const WINDOWS = {
             undoElement.classList.remove('selectable');
         }
 
+        //REDO
+        if (element.historyPosition < element.history.length - 1) { //if there is an object ahead of current historyposition
+
+            //make it selectable and not blank
+            redoElement.classList.remove('blank');
+            redoElement.classList.add('selectable');
+
+            //add event listener
+            redoElement.addEventListener('click', clickRedo);
+
+        } else {
+            //make it blank and unselectable
+            redoElement.classList.add('blank');
+            redoElement.classList.remove('selectable');
+        }
+
         //APPLY NEW ELEMENTS
         undoExisting.replaceWith(undoElement);
-
-        //? get forwards
-
+        redoExisting.replaceWith(redoElement);
 
     },
 
@@ -226,6 +254,7 @@ const WINDOWS = {
         element.windowNumber = WINDOWS.dNum;
         element.history = [object];
         element.historyPosition = 0;
+        element.timeTravel = false;
 
         //update number of windows //!!! this could be replace with the length of WINDOWS.list
         WINDOWS.dNum++;
