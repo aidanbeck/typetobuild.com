@@ -108,10 +108,15 @@ TODO
 ✅Check on inventory objects
 ✅Make builder use specific object
 ✅Undo Redo Arrows
+✅Address Bar
+
+BUGS:
+-create longer address bar? more than just 2?
+-clicking on world crashes the window
+-tutorial box prevents you from dragging windows
+-opening an object that contains nothing glitches the window
 
 -replace dNum? is WINDOWS.list even needed anymore? can you get a list of the windows through html?
--Address Bar
-
 ⭐In window detect right click
 ⭐^open in new window
 
@@ -152,8 +157,6 @@ have fun! Model human body
 
 1. General Fixes/Additions
 
--Bug: tutorial box prevents you from dragging windows
--Bug: opening an object that contains nothing glitches the window
 -fix "Move Here" || remove <-
 -Fix right click menu
 

@@ -15,6 +15,153 @@ const ITEMS = {
     //Stamina: Energy Pool
     class: {
 
+        //The Primary Human Body
+        Human: function(parent) {
+            this.name = "Human";
+            this.icon = "&";
+            this.parent = parent;
+            this.contains = [
+
+                //this is using parts. Maybe parts should be grouped together with sections (Head, Body, Legs, Feet)
+                new ITEMS.class.Head(this),
+
+                new ITEMS.class.Torso(this),
+                new ITEMS.class.ArmRight(this),
+                new ITEMS.class.ArmLeft(this),
+                
+                new ITEMS.class.HandRight(this),
+                new ITEMS.class.LegRight(this),
+                new ITEMS.class.LegLeft(this),
+                new ITEMS.class.HandLeft(this),
+                
+                new ITEMS.class.FootRight(this),
+                new ITEMS.class.FootLeft(this),
+            ];
+        },
+
+        //Body Parts
+        //Each one should eventually track it's skin/fat
+        Head: function(parent) {
+            this.name = "Head";
+            this.icon = "⚇";
+            this.parent = parent;
+            this.contains = [
+
+            ];
+        },
+        Torso: function(parent) {
+            this.name = "Torso";
+            this.icon = "☖";
+            this.parent = parent;
+            this.contains = [
+                new ITEMS.class.Stomach(this),
+                new ITEMS.class.Heart(this),
+                new ITEMS.class.Lung(this),
+                new ITEMS.class.Lung(this),
+            ];
+        },
+        ArmRight: function(parent) {
+            this.name = "Arm (Right)";
+            this.icon = ">";
+            this.parent = parent;
+            this.contains = [
+
+            ];
+        },
+        ArmLeft: function(parent) { 
+            this.name = "Arm (Left)";
+            this.icon = "<";
+            this.parent = parent;
+            this.contains = [
+
+            ];
+        },
+        HandRight: function(parent) {
+            this.name = "Hand (Right)";
+            this.icon = ".";
+            this.parent = parent;
+            this.contains = [
+                    
+            ];
+        },
+        HandLeft: function(parent) {
+            this.name = "Hand (Left)";
+            this.icon = ".";
+            this.parent = parent;
+            this.contains = [
+                    
+            ];
+        },
+        LegRight: function(parent) { //!!!Left leg & Right leg could be combined with each other. This could be really good actually.
+            this.name = "Leg (Right)";
+            this.icon = "\\";
+            this.parent = parent;
+            this.contains = [
+
+            ];
+        },
+        LegLeft: function(parent) {
+            this.name = "Leg (Left)";
+            this.icon = "/";
+            this.parent = parent;
+            this.contains = [
+
+            ];
+        },
+        FootRight: function(parent) {
+            this.name = "Foot (Right)";
+            this.icon = "b";
+            this.parent = parent;
+            this.contains = [
+
+            ];
+        },
+        FootLeft: function(parent) {
+            this.name = "Foot (Left)";
+            this.icon = "d";
+            this.parent = parent;
+            this.contains = [
+
+            ];
+        },
+
+        //Organs
+        Stomach: function(parent) {
+            this.name = "Stomach";
+            this.icon = "O";
+            this.parent = parent;
+            this.contains = [
+
+            ];
+        },
+        Heart: function(parent) {
+            this.name = "Heart";
+            this.icon = "3";
+            this.parent = parent;
+            this.contains = [
+                    
+            ];
+        },
+        Lung: function(parent) {
+            this.name = "Lung";
+            this.icon = "D";
+            this.parent = parent;
+            this.contains = [
+
+            ];
+        },
+
+
+        //Bones
+
+        //Connectors
+
+        //Muscles
+
+
+
+
+
 
         //ANATOMY
         //Bones
@@ -25,28 +172,6 @@ const ITEMS = {
         //ORGANS
         //Veins?
         //Nerves?
-
-        //--------hEAD---------
-        //Head
-        //Neck
-
-        //--------cHEST---------
-        //Upper Chest
-        //Lower Chest
-        
-        //Right Arm
-        //Left Arm
-
-        //Right Hand
-        //Left Hand
-
-        //--------lEGS---------
-        //Right Leg
-        //Left Leg
-
-        //--------fEET---------
-        //Right Foot
-        //Left Foot
 
         FileFolder: function(parent) { //!!!Should it really take parent as an input during creation?
             this.name = "Hybrid FileFolder";

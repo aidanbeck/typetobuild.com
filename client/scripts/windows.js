@@ -206,6 +206,9 @@ const WINDOWS = {
         //get template item
         const listItemTemplate = element.querySelector('.inventoryListItem'); //!!!should be an #? how does build do it?
 
+        //clear contents
+        element.querySelector('.inventoryList').innerHTML = "";
+
         //add all the items to gui //*This is only for list items
         for (let i in object.contains) {
             if (object.contains[i].icon !== undefined) { //Makes sure item is defined. Messy tho :(
@@ -217,7 +220,12 @@ const WINDOWS = {
                 listItem.innerHTML = "";
 
                 //image
-                listItem.innerHTML += '<img src="imgs/dust/' + object.contains[i].icon + '.png">';
+                if (object.contains[i].icon.length > 1) {
+                    listItem.innerHTML += '<img src="imgs/dust/' + object.contains[i].icon + '.png">';
+                } else {
+                    listItem.innerHTML += '<b>' + object.contains[i].icon + '</b>';
+                }
+                
                 
                 //text
                 listItem.innerHTML += '<b> ' + object.contains[i].name + '</b>';

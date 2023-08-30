@@ -7,19 +7,22 @@ const WORLD = {
     name: "World"
 };
 
-const PLAYER = new ITEMS.class.Backpack(WORLD); PLAYER.name = "LightningWB";
 
-const BP = new ITEMS.class.Backpack(PLAYER); BP.name = "Cool Backpack";
-PLAYER.contains[0] = BP;
+const PLAYER = new ITEMS.class.Human(WORLD);
 
-const ruckSack = new ITEMS.class.Backpack(BP); ruckSack.name = "Rucksack";
-BP.contains[1] = ruckSack;
+// const PLAYER = new ITEMS.class.Backpack(WORLD); PLAYER.name = "LightningWB";
 
-ruckSack.contains[0] = new ITEMS.class.Toothbrush(ruckSack);
+// const BP = new ITEMS.class.Backpack(PLAYER); BP.name = "Cool Backpack";
+// PLAYER.contains[0] = BP;
+
+// const ruckSack = new ITEMS.class.Backpack(BP); ruckSack.name = "Rucksack";
+// BP.contains[1] = ruckSack;
+
+// ruckSack.contains[0] = new ITEMS.class.Toothbrush(ruckSack);
 
 
 
-//PLAYER.contains[3] = new ITEMS.class.FileFolder(PLAYER);
+// PLAYER.contains[3] = new ITEMS.class.FileFolder(PLAYER);
 
 const YOU = {
 
