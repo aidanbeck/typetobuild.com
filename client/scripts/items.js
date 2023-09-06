@@ -12,8 +12,81 @@ const ITEMS = {
         //!!! update inventory windows!
     },
 
+    Container: function(parent, isGrid, space, rows, columns) {
+        this.parent = parent; //may not be needed
+        this.isGrid = isGrid;
+        this.space = space;
+        this.rows = rows;
+        this.columns = columns; //!!!This means slot shapes can only be rectangular. May want to change.
+
+        this.items = [
+            0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 //!!! could instead have a list of slots with coordinates, and each may have an item
+        ];
+    },
+
+    Data: function(parent) {
+        this.parent = parent; //may not be needed
+        this.data = {};
+        this.data.weight = 1;
+    },
+
     //Stamina: Energy Pool
     class: {
+
+        //Maybe every item class should have a number
+
+        DefaultItem: function(parent) {
+            this.name = "Default Item";
+            this.icon = "flashdrive";
+            this.parent = parent;
+
+            //this.data = {};
+            //this.contains = [];
+            //this.container = new ITEMS.Container(this, false, 1, 1, 1);
+        },
+
+        Backpack: function(parent) {
+            this.name = "Backpack";
+            this.icon = "backpack";
+            this.parent = parent;
+            this.containerStyle = 0;
+
+            this.data = {};
+            this.contains = [0,0,0,0,0];
+        },
+
+        Player: function() {
+            this.name = "player";
+            this.icon = "&";
+
+            this.data = {
+                id: "LightningWB",
+                coords: { x: 0, y: 0, z: 0 },
+                target: { x: 0, y: 0, z: 0 },
+                loadedChunks: ["0|0"],
+            };
+
+        },
+
+
+        //BIOLOGY
+
+        temporaryHuman: function(parent) {
+            this.name = "PlayerUsername";
+            this.icon = "&";
+            this.parent = parent;
+            this.data = {
+
+                //this.health = 100;
+                //this.stamina = 100;
+                //this.hunger = 100;
+                //this.meals = 24;
+
+            };
+            this.contains = [
+            
+            ];
+        },
 
         //The Primary Human Body
         Human: function(parent) {
@@ -41,11 +114,16 @@ const ITEMS = {
 
         //Body Parts
         //Each one should eventually track it's skin/fat
+        //Each one should eventually track all bones, organs, muscles, joints, and tendons inside of it.
+        //For now, I will mostly treat it as a black box and expand.
         Head: function(parent) {
             this.name = "Head";
             this.icon = "⚇";
             this.parent = parent;
             this.contains = [
+                //BLACK BOX:
+                //Brain
+                //Mouth
 
             ];
         },
@@ -58,6 +136,8 @@ const ITEMS = {
                 new ITEMS.class.Heart(this),
                 new ITEMS.class.Lung(this),
                 new ITEMS.class.Lung(this),
+
+                //Spine
             ];
         },
         ArmRight: function(parent) {
@@ -114,9 +194,31 @@ const ITEMS = {
             this.parent = parent;
             this.contains = [
 
+                //BONES (26):
+                //tarsus (7 bones of differnet types), is the back of the foot
+                //metatarsus (5 bones), leads up to 5 toes
+                //phalanges (14 bones), 2 in the big toe, 3 in the rest
+
+                //JOINTS (33):
+                //tarsometatarsal joints (5), between tarsus and metatarsus
+                //metatarsophalangeal joints (5), between metatarsus and phalanges
+                //interphalangeal joints (14), between phalanges
+
+                //Tendons? Ligaments?
+
+                //MUSCLES (20?):
+                //Anterior/Posterior I won't worry about for now, as they originate from the leg. They will likely connect here eventually though.
+                //TOP OF FOOT
+                //  -Extensor Digitorum Brevis
+                //  -Extensor Hallucis Brevis
+                //  *Both are inside tendons
+                //  *"arise on the calcaneus and extend into the dorsal aponeurosis of digits one to four, just beyond the penultimate joints"
+                //  *They act to dorsiflex the toes and assist in eversion and inversion of the foot
+                //BIG TOE MUSCLES
+
             ];
         },
-        FootLeft: function(parent) {
+        FootLeft: function(parent) { //!!!Could be variant of foot? How should I do similar items?
             this.name = "Foot (Left)";
             this.icon = "d";
             this.parent = parent;
@@ -149,161 +251,10 @@ const ITEMS = {
             this.contains = [
 
             ];
-        },
-
-
-        //Bones
-
-        //Connectors
-
-        //Muscles
-
-
-
-
-
-
-        //ANATOMY
-        //Bones
-        //Joints?
-        //ligaments?
-        //tendons?
-        //Muscles
-        //ORGANS
-        //Veins?
-        //Nerves?
-
-        FileFolder: function(parent) { //!!!Should it really take parent as an input during creation?
-            this.name = "Hybrid FileFolder";
-            this.icon = "flashdrive";
-            this.parent = parent;
-            this.contains = [];
-        },
-
-        Backpack: function(parent) {
-            this.name = "Backpack";
-            this.icon = "backpack";
-            this.parent = parent;
-
-            this.contains = [
-                0,
-                0,
-                0,
-                0,
-            ];
-        },
-
-        Toothbrush: function(parent) {
-            this.name = "Toothbrush";
-            this.icon = "toothbrush";
-            this.parent = parent;
-
-            this.contains = [];
-
-        },
-
-
-        
-        Player: function() {
-            
-            this.id = "player"; //class name. class behavior?
-            this.type = "entity"; //class behavior? class category?
-            this.icon = "&";
-            this.count = 1;
-            this.fitsInside = []; //neccesary? they cannot be moved
-
-            //meta
-            this.name = "LightningWB";
-            this.coords = {
-                x: 0,
-                y: 0,
-                z: 0
-            };
-            this.target = {
-                x:0,
-                y:0,
-                z:0
-            };
-            this.loadedChunks = ["0|0"];
-            this.health = 100;
-            this.stamina = 100;
-            this.hunger = 100;
-            this.meals = 24;
-            
-            //inventory
-            this.slots = [
-                {
-                    name: "head",
-                    type: "head",
-                    icon: "⚇"
-                },
-                {
-                    name: "chest",
-                    type: "chest",
-                    icon: "☖"
-                },
-                {
-                    name: "legs",
-                    type: "legs",
-                    icon: "👖"
-                },
-                {
-                    name: "feet",
-                    type: "feet",
-                    icon: "d"
-                },
-
-                {
-                    name: "back",
-                    type: "standard",
-                    icon: "B"
-                },
-            ];
-
-            this.contains = [
-                0,0,0,0, 0,0,0,0
-            ];
-
-        },
-
-        Belt: function () {
-            this.id = "belt";
-            this.type = "clothingWaist"; //needed?
-            this.name = "Simple Belt"; //meta
-            this.icon = "~";
-            this.count = 1;
-            this.fitsInside = ["standard","waist"];
-
-            this.slots = [
-                {
-                    name: "left belt",
-                    icon: "~",
-                    type: "standard"
-                },
-                {
-                    name: "right belt",
-                    icon: "~",
-                    type: "standard"
-                }
-            ],
-
-            this.contains = [0,0]; //meta
-        },
-
-        Umbrella: function () {
-            this.id = "umbrella";
-            this.type = "tool"; //needed?
-            this.name = "Umbrella"; //meta
-            this.icon = "☂";
-            this.count = 1;
-            this.fitsInside = ["standard"];
-
-            this.slots = []; //needed?
-
-            this.contains = []; //meta, needed?
         }
-        
-    
+
+        //Bones
+        //Connectors
+        //Muscles
     }
-    
 }
