@@ -19,18 +19,40 @@ const context = worldCanvas.getContext("2d");
 context.lineWidth = 1;
 context.lineCap = 'round';
 
-//INTERVAL (50 milliseconds)
-setInterval(function() {
+
+// //INTERVAL (50 milliseconds)
+// setInterval(function() {
     
-    //CLIENT
-    MOUSE.main();
-    CURSOR.main();
-    DEBUG.main();
-    RENDER.main();
+//     //CLIENT
+//     MOUSE.main();
+//     CURSOR.main();
+//     DEBUG.main();
+//     RENDER.main();
     
-    YOU.move(YOU.target.x,YOU.target.y);
+//     YOU.move(YOU.target.x,YOU.target.y);
     
-}, 50);
+// }, 50);
+
+// On a 60Hz monitor -> 60Hz/3 = 20Hz or 50ms
+const RENDER_EVERY_N_TICKS = 3;
+let updateTick = 0;
+function mainUpdate() {
+    requestAnimationFrame(mainUpdate);
+    
+    updateTick += 1;
+    if (updateTick > RENDER_EVERY_N_TICKS) {
+        updateTick = 0;
+        MOUSE.main();
+        CURSOR.main();
+        DEBUG.main();
+        RENDER.main();
+        
+        YOU.move(YOU.target.x,YOU.target.y);
+    }
+    
+}
+
+addEventListener('load', () => requestAnimationFrame(mainUpdate));
 
 //!!! this probably should not be here, but if I move it things break
 var movingWindow = false;
