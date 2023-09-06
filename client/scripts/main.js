@@ -19,20 +19,6 @@ const context = worldCanvas.getContext("2d");
 context.lineWidth = 1;
 context.lineCap = 'round';
 
-
-// //INTERVAL (50 milliseconds)
-// setInterval(function() {
-    
-//     //CLIENT
-//     MOUSE.main();
-//     CURSOR.main();
-//     DEBUG.main();
-//     RENDER.main();
-    
-//     YOU.move(YOU.target.x,YOU.target.y);
-    
-// }, 50);
-
 // On a 60Hz monitor -> 60Hz/3 = 20Hz or 50ms
 const RENDER_EVERY_N_TICKS = 3;
 let updateTick = 0;

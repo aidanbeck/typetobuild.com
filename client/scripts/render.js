@@ -49,8 +49,6 @@ const RENDER = {
             
             TUTORIAL.main();
         }
-
-        //!!!requestAnimationFrame(RENDER.main);
         
     },
     

@@ -242,7 +242,6 @@ tumblr blaze-it post
 Split up server index.js
 learn proper comment standards
 break up main functions?
-use requestAnimationFrame
 ^maybe even use an svg instead of js canvas?
 use for...of (?) for iterating over arrays
 "Avoid unnecessary calculations and lookups in loops by storing frequently used values in variables."

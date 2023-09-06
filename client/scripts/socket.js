@@ -1,7 +1,7 @@
 
 const online = true;
-//const socket = io('https://typetobuild.com');
-const socket = io('http://localhost:80');
+const socket = io('https://typetobuild.com');
+//const socket = io('http://localhost:80');
 
 socket.on('worldDownload', worldChunks => {
 
