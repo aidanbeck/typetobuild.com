@@ -100,7 +100,7 @@ ALPHA 1.0
 ✅Dragging a window brings it to the front
 ✅create an inventory window builder function
 ✅Clicking on a tab now toggles minimize/maximize
-
+✅Increased FPS by switching from an interval to requestAnimationFrame (Thanks Coherent!)
 
 TODO
 
