@@ -299,12 +299,10 @@ const CURSOR = {
         const cellHeight = Math.sqrt(side2.x ** 2 + side2.y ** 2) / gridResolution;
 
         // Calculate the click position in terms of grid cells
-        const cellX = Math.floor(transformedX / cellWidth);
-        const cellY = Math.floor(transformedY / cellHeight);
+        const x = Math.floor(transformedX / cellWidth);
+        const y = Math.floor(transformedY / cellHeight);
 
-        //console.log(cellX,cellY);
-
-        return { x: cellX, y: cellY };
+        return { x, y };
       },
       invertMatrix: function (matrix) {
         const determinant = matrix[0][0] * matrix[1][1] - matrix[0][1] * matrix[1][0];
