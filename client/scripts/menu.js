@@ -11,6 +11,30 @@ function createContextMenu(event) {
   contextMenu.style.top = event.clientY + "px";
   contextMenu.style.display = "block";
 
+  //decide what context menu to build
+  let isOnCanvas = event.target.id == "worldCanvas";
+
+  if (isOnCanvas) {
+    //use MENU.select. Could be moved from MOUSE to here.
+    //Might need to modify MENU.select to be a proper item format. Especially if array is later turned to numbers.
+    buildContextMenu(MENU.select);
+  } else {
+    buildContextMenu(event.target.object);
+  }
+
+}
+
+function buildContextMenu(object) {
+
+  //Could say open or search
+
+  //Open Object
+  //Open object in new window (if a window is open)
+
+  //View Item?
+  //Open contents
+  //Open components
+  console.log(object);
 }
 
 function removeContextMenu() {

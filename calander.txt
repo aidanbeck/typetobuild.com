@@ -109,6 +109,7 @@ TODO
 ✅Make builder use specific object
 ✅Undo Redo Arrows
 ✅Address Bar
+✅In window detect right click
 
 BUGS:
 -create longer address bar? more than just 2?
@@ -117,7 +118,7 @@ BUGS:
 -opening an object that contains nothing glitches the window
 
 -replace dNum? is WINDOWS.list even needed anymore? can you get a list of the windows through html?
-⭐In window detect right click
+
 ⭐^open in new window
 
 

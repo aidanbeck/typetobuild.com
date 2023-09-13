@@ -235,6 +235,9 @@ const WINDOWS = {
                     WINDOWS.direct(element.windowNumber, object.contains[i]);
                 });
 
+                //record object in element data (for context menu)
+                listItem.object = object.contains[i];
+
                 //append item to list
                 element.querySelector('.inventoryList').appendChild(listItem);
 
