@@ -1,3 +1,34 @@
+// Function to update the object's orientations
+
+
+setInterval(function () {
+    RENDER.car.pitch += 0.01; // Convert to seconds
+    RENDER.car.roll += 0.02;    // Convert to seconds
+    RENDER.car.yaw += 0.03;      // Convert to seconds
+}, 50);
+
+// setInterval(function () {
+//     RENDER.car.x = YOU.view.x;
+//     RENDER.car.y = YOU.view.y;
+//     RENDER.car.z = YOU.view.z;
+//     RENDER.car.pitch = 0; // Convert to seconds
+//      RENDER.car.roll = -RENDER.rotation/45;
+//     RENDER.car.yaw = 0;      // Convert to seconds
+// }, 50);
+
+// setInterval(function () {
+//     RENDER.car.x = 0;
+//     RENDER.car.y = 0;
+//     RENDER.car.z = 0;
+
+//     RENDER.car.roll = -RENDER.rotation/45;
+//     RENDER.car.pitch = 0;
+//     RENDER.car.yaw = 0;
+//     // Convert to seconds
+// }, 10);
+
+
+
 // debug.js
 // handles testing tools 
 // this file is kind of messy, but it doesn't need to be perfect

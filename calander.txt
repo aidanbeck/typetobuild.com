@@ -117,14 +117,14 @@ BUGS:
 -tutorial box prevents you from dragging windows
 -opening an object that contains nothing glitches the window
 
+-Use https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API
+-^Or is https://codepen.io/marcusparsons/pen/NMyzgR good enough?
 -replace dNum? is WINDOWS.list even needed anymore? can you get a list of the windows through html?
 
-⭐^open in new window
-
+⭐Context Menu. open in new window, move here, delete, rename, etc
 
 ~~~HOW TO TRAIN YOUR DRAGGING~~~
 
-⭐Use https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API
 
 ⭐Detect dragging on a slot
 

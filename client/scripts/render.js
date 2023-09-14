@@ -317,6 +317,172 @@ const RENDER = {
         
     },
 
+    car: {
+        x: 10,
+        y: 10,
+        z: 10,
+        pitch: 4, //look up and down
+        roll: 2, //barrel roll
+        yaw: 1, //shake head no
+
+        array: {
+            "2,3,0":{"char":"0","x":2,"y":3,"z":0,"color":{"red":0,"blue":0,"green":0}},
+            "2,0,0":{"char":".","x":2,"y":0,"z":0,"color":{"red":0,"blue":0,"green":0}},
+            "2,1,0":{"char":".","x":2,"y":1,"z":0,"color":{"red":0,"blue":0,"green":0}},
+            "2,2,0":{"char":"|","x":2,"y":2,"z":0,"color":{"red":0,"blue":0,"green":0}},
+            "2,4,0":{"char":"|","x":2,"y":4,"z":0,"color":{"red":0,"blue":0,"green":0}},
+            "1,5,0":{"char":"|","x":1,"y":5,"z":0,"color":{"red":0,"blue":0,"green":0}},
+            "0,5,0":{"char":"|","x":0,"y":5,"z":0,"color":{"red":0,"blue":0,"green":0}},
+            "2,0,3":{"char":".","x":2,"y":0,"z":3,"color":{"red":0,"blue":0,"green":0}},
+            "2,1,3":{"char":".","x":2,"y":1,"z":3,"color":{"red":0,"blue":0,"green":0}},
+            "2,2,2":{"char":"'","x":2,"y":2,"z":2,"color":{"red":0,"blue":0,"green":0}},
+            "2,3,2":{"char":".","x":2,"y":3,"z":2,"color":{"red":0,"blue":0,"green":0}},
+            "0,0,3":{"char":".","x":0,"y":0,"z":3,"color":{"red":0,"blue":0,"green":0}},
+            "1,0,3":{"char":".","x":1,"y":0,"z":3,"color":{"red":0,"blue":0,"green":0}},
+            "0,1,3":{"char":".","x":0,"y":1,"z":3,"color":{"red":0,"blue":0,"green":0}},
+            "1,1,3":{"char":".","x":1,"y":1,"z":3,"color":{"red":0,"blue":0,"green":0}},
+            "2,4,1":{"char":".","x":2,"y":4,"z":1,"color":{"red":0,"blue":0,"green":0}},
+            "1,3,2":{"char":".","x":1,"y":3,"z":2,"color":{"red":0,"blue":0,"green":0}},
+            "0,3,2":{"char":".","x":0,"y":3,"z":2,"color":{"red":0,"blue":0,"green":0}},
+            "1,4,1":{"char":".","x":1,"y":4,"z":1,"color":{"red":0,"blue":0,"green":0}},
+            "0,4,1":{"char":".","x":0,"y":4,"z":1,"color":{"red":0,"blue":0,"green":0}},
+            "-2,3,0":{"char":"0","x":-2,"y":3,"z":0,"color":{"red":0,"blue":0,"green":0}},
+            "-2,2,0":{"char":"|","x":-2,"y":2,"z":0,"color":{"red":0,"blue":0,"green":0}},
+            "-2,1,0":{"char":".","x":-2,"y":1,"z":0,"color":{"red":0,"blue":0,"green":0}},
+            "-2,0,0":{"char":".","x":-2,"y":0,"z":0,"color":{"red":0,"blue":0,"green":0}},
+            "-1,5,0":{"char":"|","x":-1,"y":5,"z":0,"color":{"red":0,"blue":0,"green":0}},
+            "-2,4,0":{"char":"|","x":-2,"y":4,"z":0,"color":{"red":0,"blue":0,"green":0}},
+            "-2,3,2":{"char":".","x":-2,"y":3,"z":2,"color":{"red":0,"blue":0,"green":0}},
+            "-2,4,1":{"char":".","x":-2,"y":4,"z":1,"color":{"red":0,"blue":0,"green":0}},
+            "-2,2,2":{"char":"'","x":-2,"y":2,"z":2,"color":{"red":0,"blue":0,"green":0}},
+            "-2,1,3":{"char":".","x":-2,"y":1,"z":3,"color":{"red":0,"blue":0,"green":0}},
+            "-2,0,3":{"char":".","x":-2,"y":0,"z":3,"color":{"red":0,"blue":0,"green":0}},
+            "-1,0,3":{"char":".","x":-1,"y":0,"z":3,"color":{"red":0,"blue":0,"green":0}},
+            "-1,1,3":{"char":".","x":-1,"y":1,"z":3,"color":{"red":0,"blue":0,"green":0}},
+            "-1,3,2":{"char":".","x":-1,"y":3,"z":2,"color":{"red":0,"blue":0,"green":0}},
+            "-1,4,1":{"char":".","x":-1,"y":4,"z":1,"color":{"red":0,"blue":0,"green":0}},
+            "2,-3,0":{"char":"0","x":2,"y":-3,"z":0,"color":{"red":0,"blue":0,"green":0}},
+            "2,-2,0":{"char":"|","x":2,"y":-2,"z":0,"color":{"red":0,"blue":0,"green":0}},
+            "2,-1,0":{"char":".","x":2,"y":-1,"z":0,"color":{"red":0,"blue":0,"green":0}},
+            "0,-6,0":{"char":"|","x":0,"y":-6,"z":0,"color":{"red":0,"blue":0,"green":0}},
+            "1,-6,0":{"char":"'","x":1,"y":-6,"z":0,"color":{"red":0,"blue":0,"green":0}},
+            "2,-4,0":{"char":"|","x":2,"y":-4,"z":0,"color":{"red":0,"blue":0,"green":0}},
+            "2,-5,0":{"char":"|","x":2,"y":-5,"z":0,"color":{"red":0,"blue":0,"green":0}},
+            "2,-3,2":{"char":"-","x":2,"y":-3,"z":2,"color":{"red":0,"blue":0,"green":0}},
+            "2,-2,2":{"char":"'","x":2,"y":-2,"z":2,"color":{"red":0,"blue":0,"green":0}},
+            "2,-1,2":{"char":"'","x":2,"y":-1,"z":2,"color":{"red":0,"blue":0,"green":0}},
+            "2,-4,1":{"char":"|","x":2,"y":-4,"z":1,"color":{"red":0,"blue":0,"green":0}},
+            "0,-4,1":{"char":"|","x":0,"y":-4,"z":1,"color":{"red":0,"blue":0,"green":0}},
+            "1,-4,1":{"char":"]","x":1,"y":-4,"z":1,"color":{"red":0,"blue":0,"green":0}},
+            "0,-3,2":{"char":"-","x":0,"y":-3,"z":2,"color":{"red":0,"blue":0,"green":0}},
+            "1,-3,2":{"char":"-","x":1,"y":-3,"z":2,"color":{"red":0,"blue":0,"green":0}},
+            "-2,-3,0":{"char":"0","x":-2,"y":-3,"z":0,"color":{"red":0,"blue":0,"green":0}},
+            "-2,-1,0":{"char":".","x":-2,"y":-1,"z":0,"color":{"red":0,"blue":0,"green":0}},
+            "-2,-2,0":{"char":"|","x":-2,"y":-2,"z":0,"color":{"red":0,"blue":0,"green":0}},
+            "-2,-4,0":{"char":"|","x":-2,"y":-4,"z":0,"color":{"red":0,"blue":0,"green":0}},
+            "-2,-5,0":{"char":"|","x":-2,"y":-5,"z":0,"color":{"red":0,"blue":0,"green":0}},
+            "-1,-6,0":{"char":"'","x":-1,"y":-6,"z":0,"color":{"red":0,"blue":0,"green":0}},
+            "-2,-1,2":{"char":"'","x":-2,"y":-1,"z":2,"color":{"red":0,"blue":0,"green":0}},
+            "-2,-2,2":{"char":"'","x":-2,"y":-2,"z":2,"color":{"red":0,"blue":0,"green":0}},
+            "-2,-3,2":{"char":"-","x":-2,"y":-3,"z":2,"color":{"red":0,"blue":0,"green":0}},
+            "-2,-4,1":{"char":"|","x":-2,"y":-4,"z":1,"color":{"red":0,"blue":0,"green":0}},
+            "-1,-4,1":{"char":"[","x":-1,"y":-4,"z":1,"color":{"red":0,"blue":0,"green":0}},
+            "-1,-3,2":{"char":"-","x":-1,"y":-3,"z":2,"color":{"red":0,"blue":0,"green":0}}
+        }
+    },
+
+    voxelModel(model) {
+        for (let i in model.array) { //sort through the objects
+
+            const trueTile = model.array[i]; //define tile //!!!wtf is trueTile
+
+            const object = {
+                x: YOU.view.x + trueTile.x + model.x,
+                y: YOU.view.y + trueTile.y + model.y,
+                z: YOU.view.z + trueTile.z + model.z,
+                char: trueTile.char,
+                color: trueTile.color
+            }
+
+            const origin = {
+                x: YOU.view.x + model.x,
+                y: YOU.view.y + model.y,
+                z: YOU.view.z + model.z
+            }
+
+            //*
+
+            // Define pitch, roll, and yaw angles (in radians)
+            const pitch = model.pitch; // 45 degrees
+            const roll =  model.roll;  // 30 degrees
+            const yaw = model.yaw;   // 60 degrees
+
+            // Define rotation matrices for each axis
+            function rotateX(theta) {
+            return [
+                [1, 0, 0],
+                [0, Math.cos(theta), -Math.sin(theta)],
+                [0, Math.sin(theta), Math.cos(theta)]
+            ];
+            }
+
+            function rotateY(theta) {
+            return [
+                [Math.cos(theta), 0, Math.sin(theta)],
+                [0, 1, 0],
+                [-Math.sin(theta), 0, Math.cos(theta)]
+            ];
+            }
+
+            function rotateZ(theta) {
+            return [
+                [Math.cos(theta), -Math.sin(theta), 0],
+                [Math.sin(theta), Math.cos(theta), 0],
+                [0, 0, 1]
+            ];
+            }
+
+            // Translate the object to the origin
+            object.x -= origin.x;
+            object.y -= origin.y;
+            object.z -= origin.z;
+
+            // Apply the rotations
+            const rotationMatrix = rotateX(pitch).map((row, i) => {
+            return row.map((val, j) => {
+                return row.reduce((acc, cur, k) => {
+                return acc + cur * rotateY(yaw)[k][j];
+                }, 0);
+            });
+            });
+
+            const finalRotationMatrix = rotationMatrix.map((row, i) => {
+            return row.map((val, j) => {
+                return row.reduce((acc, cur, k) => {
+                return acc + cur * rotateZ(roll)[k][j];
+                }, 0);
+            });
+            });
+
+            const rotatedObject = {
+            x: finalRotationMatrix[0][0] * object.x + finalRotationMatrix[0][1] * object.y + finalRotationMatrix[0][2] * object.z,
+            y: finalRotationMatrix[1][0] * object.x + finalRotationMatrix[1][1] * object.y + finalRotationMatrix[1][2] * object.z,
+            z: finalRotationMatrix[2][0] * object.x + finalRotationMatrix[2][1] * object.y + finalRotationMatrix[2][2] * object.z
+            };
+
+            // Translate the object back to its original position
+            rotatedObject.x += origin.x;
+            rotatedObject.y += origin.y;
+            rotatedObject.z += origin.z;
+
+            rotatedObject.char = object.char;
+            //*
+                RENDER.character(rotatedObject,i); //!!!could putting in tile let us get rid of YOU.view.x?
+
+            //*
+        }
+    },
+
     point(tile,i) {
 
         context.fillStyle = "#bfbfbf"; //!!!tile.color;
@@ -522,6 +688,8 @@ const RENDER = {
         }
         RENDER.point(setView);
         RENDER.point(YOU.view);
+
+        RENDER.voxelModel(RENDER.car);
 
         //3d rope with slack
         // Define your start and end points
