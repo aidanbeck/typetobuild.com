@@ -1,12 +1,11 @@
 // render.js
-// handles rendering of all sorts
-// also handles rotation, distance, and box code
+// handles rendering, rotation, distance, and boxes/3d models
 
 const RENDER = {
     
     //perspective vars
     tileRes: 50,
-    fontPx: worldCanvas.height / 15, //30
+    fontPx: worldCanvas.height / 15, //* 30
     rotation: 0,
     tilt: 1, //vertical rotation. 0 is parallel to ground, 100 is straight down.
 
@@ -22,7 +21,7 @@ const RENDER = {
 
     originPosition: {
         x: 2, // 2 means centered
-        y: 2, //!!! 1.1 might be a better survival mode angle
+        y: 2, //* 1.1 might be a better survival mode angle
     },
     
     //optimization
@@ -77,7 +76,7 @@ const RENDER = {
         RENDER.previousRotation = RENDER.rotation;
 
         context.clearRect(0, 0, worldCanvas.width, worldCanvas.height);
-        //context.imageSmoothingEnabled = false; //* if images should be pixelated, this is the place to do it. (probably?)
+        //context.imageSmoothingEnabled = false; //* if images should be pixelated, this is likely the place to do it.
 
     },
     
@@ -94,7 +93,7 @@ const RENDER = {
     
     },
 
-    //gets the angle of a line between two points
+    //gets the angle of a line between two points //? Why is this needed again?
     getLineAngle: function(point1,point2) {
 
         var dy = point2.y - point1.y;
@@ -102,7 +101,7 @@ const RENDER = {
         var theta = Math.atan2(dy, dx); // range (-PI, PI]
         theta *= 180 / Math.PI; // rads to degs, range (-180, 180]
         //if (theta < 0) theta = 360 + theta; // range [0, 360)
-        return theta; //!!! it's 0 to 180 and -0 to -180. Should I make it 360 instead?
+        return theta;
 
     },
     
@@ -116,10 +115,12 @@ const RENDER = {
         
     },
 
+    //detect if tile is within render distance
     isWithinRenderDistance: function (tile) {
-        return Math.abs(tile.x-YOU.view.x) < RENDER.viewDistance && Math.abs(tile.y-YOU.view.y) < RENDER.viewDistance; //!!!could view.x be incorporated into the feedin value?
+        return Math.abs(tile.x-YOU.view.x) < RENDER.viewDistance && Math.abs(tile.y-YOU.view.y) < RENDER.viewDistance;
     },
 
+    //detect outlier
     isOutlier: function (tile) {
 
         if (RENDER.highlighterMode) {
@@ -165,8 +166,10 @@ const RENDER = {
         const screenX = correctedOrigin.x + rotated.x; //!!!correctedOrigin.x could instead just be a one time canvas translation, right?
         //              origin            + x (fontsize)
 
-        const screenY = correctedOrigin.y + rotated.y * (RENDER.tilt/100) - z; //!!!^
-        //              origin            +  y        / tilt/100          - z //!!!should /100 be a thing?
+        //!!!^
+        const screenY = correctedOrigin.y + rotated.y * (RENDER.tilt/100) - z; //tilt is divided by 100 because 100 is it's maximum value
+        //              origin            +  y        / tilt/100          - z
+        
 
         //* this code can give a curvature effect, I commented it out. the earth is flat B)
         //screenY += 0.005 * Math.pow(distanceFromCenter, RENDER.curve); //what is 0.005?
