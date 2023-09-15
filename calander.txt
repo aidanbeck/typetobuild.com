@@ -101,153 +101,57 @@ ALPHA 1.0
 ✅create an inventory window builder function
 ✅Clicking on a tab now toggles minimize/maximize
 ✅Increased FPS by switching from an interval to requestAnimationFrame (Thanks Coherent!)
-
-TODO
-
-2. Inventory System
 ✅Check on inventory objects
 ✅Make builder use specific object
 ✅Undo Redo Arrows
 ✅Address Bar
 ✅In window detect right click
 
-BUGS:
--create longer address bar? more than just 2?
+TODO:
+-Design Context Menu
+-Implement menu design with templates
+
+-Detect dragging on a slot
+    -move item to holding internally
+    -build holding
+    -rebuild window
+
+-Drag holding with the mouse
+    -if the slot is empty, don't do this or even build holding in the first place
+    -if dragging holdingItem over new window, bring that window to the front
+    -Center holding item on cursor?
+    
+
+-Detect dropping holding
+    -if dropped over empty slot, delete holding and fill that slot
+    -if dropped over folder with space, put it in first empty slot within folder
+
+-Dropping Edge Cases:
+    -if dropped over world, drop on ground?
+    -if dropper over full slot, move holding to slot and slot to holding?
+    -if dropped over folder without space, put it back in original spot with "x full. y returned to z".
+    -if dropped over folder without space AND original folder without space, put it back in original spot with "x full. y returned to z".
+    ~If holding dropped not over anything, slot becomes it's own window? drops on the ground? goes back to inventory?
+
+
+Window Bugs:
 -clicking on world crashes the window
--tutorial box prevents you from dragging windows
+-the tutorial box prevents you from dragging windows
 -opening an object that contains nothing glitches the window
-
--Use https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API
--^Or is https://codepen.io/marcusparsons/pen/NMyzgR good enough? why is mine so slow then?
--replace dNum? is WINDOWS.list even needed anymore? can you get a list of the windows through html?
-
-⭐Context Menu. open in new window, move here, delete, rename, etc
-
-~~~HOW TO TRAIN YOUR DRAGGING~~~
+-dragging a window then letting go registers as a click. I think only a stationary click should register
 
 
-⭐Detect dragging on a slot
-
-⭐if ^, move move item to holding internally
-⭐if ^, build holding
-⭐if ^, rebuild window
-
-⭐Don't drag holding if slot is empty?
-⭐if dragging holdingItem over new window, bring that window to the front
-⭐Center holding item on cursor
-
-⭐Detect dropping holding
-⭐if ^ and over empty slot, delete holding and fill that slot
-⭐if ^ over full slot, move holding to slot and slot to holding
-
-⭐if ^ over folder with space, put it in first empty slot within folder
-⭐if ^ over folder without space, put it back in original spot with "x full. y returned to z".
-⭐if ^ over folder without space AND original folder without space, put it back in original spot with "x full. y returned to z".
-
-~If holding dropped not over anything, slot becomes it's own window? drops on the ground? goes back to inventory?
-
-3. Conditions
-have fun! Model human body
-
-4. Mini Events
--render bigger images
--make them generate, or even manually place them for now lol
--detect if player enters event radius
--don't let players break bigger images
--first person?
-
-1. General Fixes/Additions
-
--fix "Move Here" || remove <-
--Fix right click menu
 
 -options menu: view distance, debug, backspace, RENDER.tileScale.z
 -information tab
 -community tab
 
 
-
-
-
-
 WINDOWS OTHER
 Make Inventory Hide/show sidebar button
 visual resizing windows
 allow a slot to hold multiple items with different metadata
-
-SERVER KEEP PRIVATE
-have client request chunks, that are then checked and sent
-send tile updates to clients loading the chunk that it's in, no others. (Each chunk should keep track of the players loading it?)
-server should not send objects/updates unless they are in render distance
-
-OPTIMIZATION
-can tiles just keep track of their character and data if they're in a matrix? not optimized for client side, but could be server side. conversion?
-find an optimized ordering tiles method. Should chunks be 2d matrixes with a 1d matrix inside?
-create an optimized select tile
-
-BUGS
-doesn't work with chrome trackpad, zooms in and out
-browser zoom is janky and weird
-players slowly get pulled back to center bug
-fix speed & zoom & things affected by fontPx
-⭐make vertical rotation not get stuck on max and min value by overshooting 1 and 135
-
-FEATURES
-if nothing is clicked, divide the world polygon to find the ground tile
-See yourself & other players
-3d lines instead of / < - | _ : ctx.lineCap = 'round';
-⭐Object culling
-mobile support
-Dark Mode
-Colors
-world generation
-What if there was some ui thing to make special characters more convenient to use
-See Player Cursors
-Cursor colors
-flying in creativewith middle click? maybe in survival it's looking up and down
-"special" tile can have an outline
-
-FEEDBACK (for later)
-make text further away smaller & lighter
-make text perspective projected
-make text true 3d, placeable at any angle
-some way to see tall structures past render distance
-hate speech filter
-
-SURVIVAL FEATURES
--Create circular stamina system
--Create map system
--create events system
-~~~
-inventory
-gardening
-trains
-slides
-radios
-pistons
-bikes
-crafting
-events?
-accounts
-
-OTHER
--ssh tunneling & installing update from github directly
--host on aws?
--SEO stuff
-
-LINEAR ADVERTISEMENTS
-make a youtube video
-tumblr blaze-it post
-
--Code Maintence-
-Split up server index.js
-learn proper comment standards
-break up main functions?
-^maybe even use an svg instead of js canvas?
-use for...of (?) for iterating over arrays
-"Avoid unnecessary calculations and lookups in loops by storing frequently used values in variables."
-error handling code
-use WebGl for rendering?
-cache characters instead of rasterizing them each time>
-use a character rendering library?
-use svg instead?
+-Use https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API
+-^Or is https://codepen.io/marcusparsons/pen/NMyzgR good enough? why is mine so slow then?
+-replace dNum? is WINDOWS.list even needed anymore? can you get a list of the windows through html?
+-Should I create a longer address bar that holds more values than two?
