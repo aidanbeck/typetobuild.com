@@ -26,6 +26,19 @@ function createContextMenu(event) {
 
 function buildContextMenu(object) {
 
+  //initialize element
+  let element = document.getElementById("context-menu");
+  let elementString = "<ul>";
+
+  //Open in new window
+  //!!doesn't work, i forget how object building works. Should probably use template
+  elementString +="<li onclick='" + "WINDOWS.build();" + "'>" + "Open In New Window" + "</li>";
+
+  //finalize element
+  elementString += "</ul>";
+  element.innerHTML = elementString;
+
+
   //Could say open or search
 
   //Open Object
@@ -50,4 +63,4 @@ const MENU = {
     }
 
 
-  }
+}

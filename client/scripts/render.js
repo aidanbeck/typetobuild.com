@@ -8,9 +8,7 @@ const RENDER = {
     tileRes: 50,
     fontPx: worldCanvas.height / 15, //30
     rotation: 0,
-    tilt: 1, //"tilt" value that is gotten from the player's view (up to 135) //!!!no longer, now it's newish solution
-    //RENDER.tiltPerspective takes this and converts it to a number from 1 to Infinity
-    //can I make it take it from 0 to 1 instead?
+    tilt: 1, //vertical rotation. 0 is parallel to ground, 100 is straight down.
 
     viewDistance: 60,
 
@@ -42,7 +40,7 @@ const RENDER = {
             //TILES.sortByDistance(TILES.array); //* commented out because this is SUPER bad performance
             RENDER.setupFrame();
             
-            RENDER.chunks();
+            RENDER.allChunks();
             RENDER.selected();
 
             //DEBUG.drawScreen();
@@ -177,45 +175,35 @@ const RENDER = {
         
     },
     
-    chunks: function() {
+    //render all loaded chunks
+    allChunks: function() {
         for (let i in YOU.loadedChunks) {
 
-            RENDER.objects(TILES.chunks[YOU.loadedChunks[i]]);
+            RENDER.chunk(TILES.chunks[YOU.loadedChunks[i]]);
 
         }
     },
 
-    //all objects
-    objects: function (array) { //!!! should it really be "array"?
+    //render all objects in a chunk
+    chunk: function (objects) {
         
-        for (let i in array) { //sort through the objects
+        for (let i in objects) { //sort through the objects
 
-            const trueTile = array[i]; //define tile //!!!wtf is trueTile
+            const tile = objects[i]; //define tile
 
-            const tile = {
-                x: YOU.view.x + trueTile.x,
-                y: YOU.view.y + trueTile.y,
-                z: YOU.view.z + trueTile.z,
-                char: trueTile.char,
-                color: trueTile.color
+            const isWithinRenderDistance = RENDER.isWithinRenderDistance(tile);
+            const isImage = tile.char.length > 1 && tile.char != "Loading Tiles..."; //exception made for Loading Screen.
+
+            if ( !isWithinRenderDistance ) {
+                continue;
             }
 
-            if ( !RENDER.isWithinRenderDistance(trueTile) ) { //!!!refactoring? //!!!could putting in tile let us get rid of YOU.view.x?
-                //tile is NOT within render distance
-            }
-            
-            else if (tile.char == "box") {
-                context.strokeStyle = "black";//!!!tile.color;
-                //!!!RENDER.box(tile.x-YOU.view.x,tile.y-YOU.view.y,tile.z,1,1,1);
-            }
-            
-            else if (tile.char.length > 1 && tile.char != "Loading Tiles...") { //!!! should be better way of detecting this
-                RENDER.image(trueTile,i); //!!!could putting in tile let us get rid of YOU.view.x?
+            else if (isImage) {
+                RENDER.image(tile,i);
             } 
             
             else {
-
-                RENDER.character(trueTile,i); //!!!could putting in tile let us get rid of YOU.view.x?
+                RENDER.character(tile,i);
             }
         }
     },
@@ -223,7 +211,7 @@ const RENDER = {
     //render a single character
     character: function (tile, i) {
         
-        context.fillStyle = "black"; //!!!tile.color;
+        context.fillStyle = "black"; //* tile.color;
 
         let canvasCoordinate = RENDER.screenPosition(tile.x,tile.y,tile.z);
         const half = context.measureText(tile.char).width / 2; //!!!measureText is slow, could be cached
@@ -251,147 +239,27 @@ const RENDER = {
         canvasCoordinate.x -= half;
         canvasCoordinate.y -= size;
 
-        if ( RENDER.isOutlier(tile) ) {
-            context.globalAlpha = 0.5; //!!! should this reset later?
+        if ( RENDER.isOutlier(tile) ) { //!!!Instead of checking all the time, this could check only if highligter mode is enabled. Toggling the mode should also reset the globalAlpha.
+            context.globalAlpha = 0.5;
         } else {
             context.globalAlpha = 1;
         }
 
         const image = document.getElementById(tile.char); //!!!image variables could already exist in object array
 
-        
-        //if tile is an entity tile
-        let distanceHeight = 1; //!!! better name for distanceHeight?
-        let degrees = 0;
-        //distanceHeight = RENDER.distance({x:0,y:0},tile) / 3;
-        //degrees = 90 + RENDER.getLineAngle({x:0,y:0},canvasCoordinate); //!!!notes?
-        
-
-
-
-        // //save canvas data
-        // context.save();
-        
-        // //translate to canvas origin
-        // context.translate(
-        //     (worldCanvas.width/2),
-        //     (worldCanvas.height/2)
-        // );
-
-        // //translate to the canvas coordinate
-        // context.translate(
-        //     canvasCoordinate.x,
-        //     canvasCoordinate.y
-        // );
-        
-        // //rotate the screen
-        // context.rotate((degrees)*Math.PI/180); //!!!should this be alternate function? should it detect if the image has an angle first?
-
-        // //undo translation
-        // context.translate(
-        //     -canvasCoordinate.x,
-        //     -canvasCoordinate.y
-        // );
-        
-
-        // //draw depth image //!!!should be commented out?
-        // context.drawImage(
-        //     image,
-        //     Math.round(canvasCoordinate.x - Math.round((size * tile.w))/2),
-        //     Math.round(canvasCoordinate.y - 2 - Math.round(size * tile.h * distanceHeight)), //!!! comment better explanation for these
-        //     Math.round(size * tile.w),//width
-        //     Math.round(size * tile.h * distanceHeight),//height
-        // );
-
         //draw image
         context.drawImage(
             image,
             Math.round(canvasCoordinate.x),
-            Math.round(canvasCoordinate.y), //!!! comment better explanation for these
+            Math.round(canvasCoordinate.y),
             Math.round(size),//width
-            Math.round(size * distanceHeight),//height
+            Math.round(size),//height
         );
 
-        // //restore canvas data
-        // context.restore();
-        
     },
 
-    car: {
-        x: 10,
-        y: 10,
-        z: 10,
-        pitch: 4, //look up and down
-        roll: 2, //barrel roll
-        yaw: 1, //shake head no
+    voxelModel(model) { //Very experimental & should be refactored
 
-        array: {
-            "2,3,0":{"char":"0","x":2,"y":3,"z":0,"color":{"red":0,"blue":0,"green":0}},
-            "2,0,0":{"char":".","x":2,"y":0,"z":0,"color":{"red":0,"blue":0,"green":0}},
-            "2,1,0":{"char":".","x":2,"y":1,"z":0,"color":{"red":0,"blue":0,"green":0}},
-            "2,2,0":{"char":"|","x":2,"y":2,"z":0,"color":{"red":0,"blue":0,"green":0}},
-            "2,4,0":{"char":"|","x":2,"y":4,"z":0,"color":{"red":0,"blue":0,"green":0}},
-            "1,5,0":{"char":"|","x":1,"y":5,"z":0,"color":{"red":0,"blue":0,"green":0}},
-            "0,5,0":{"char":"|","x":0,"y":5,"z":0,"color":{"red":0,"blue":0,"green":0}},
-            "2,0,3":{"char":".","x":2,"y":0,"z":3,"color":{"red":0,"blue":0,"green":0}},
-            "2,1,3":{"char":".","x":2,"y":1,"z":3,"color":{"red":0,"blue":0,"green":0}},
-            "2,2,2":{"char":"'","x":2,"y":2,"z":2,"color":{"red":0,"blue":0,"green":0}},
-            "2,3,2":{"char":".","x":2,"y":3,"z":2,"color":{"red":0,"blue":0,"green":0}},
-            "0,0,3":{"char":".","x":0,"y":0,"z":3,"color":{"red":0,"blue":0,"green":0}},
-            "1,0,3":{"char":".","x":1,"y":0,"z":3,"color":{"red":0,"blue":0,"green":0}},
-            "0,1,3":{"char":".","x":0,"y":1,"z":3,"color":{"red":0,"blue":0,"green":0}},
-            "1,1,3":{"char":".","x":1,"y":1,"z":3,"color":{"red":0,"blue":0,"green":0}},
-            "2,4,1":{"char":".","x":2,"y":4,"z":1,"color":{"red":0,"blue":0,"green":0}},
-            "1,3,2":{"char":".","x":1,"y":3,"z":2,"color":{"red":0,"blue":0,"green":0}},
-            "0,3,2":{"char":".","x":0,"y":3,"z":2,"color":{"red":0,"blue":0,"green":0}},
-            "1,4,1":{"char":".","x":1,"y":4,"z":1,"color":{"red":0,"blue":0,"green":0}},
-            "0,4,1":{"char":".","x":0,"y":4,"z":1,"color":{"red":0,"blue":0,"green":0}},
-            "-2,3,0":{"char":"0","x":-2,"y":3,"z":0,"color":{"red":0,"blue":0,"green":0}},
-            "-2,2,0":{"char":"|","x":-2,"y":2,"z":0,"color":{"red":0,"blue":0,"green":0}},
-            "-2,1,0":{"char":".","x":-2,"y":1,"z":0,"color":{"red":0,"blue":0,"green":0}},
-            "-2,0,0":{"char":".","x":-2,"y":0,"z":0,"color":{"red":0,"blue":0,"green":0}},
-            "-1,5,0":{"char":"|","x":-1,"y":5,"z":0,"color":{"red":0,"blue":0,"green":0}},
-            "-2,4,0":{"char":"|","x":-2,"y":4,"z":0,"color":{"red":0,"blue":0,"green":0}},
-            "-2,3,2":{"char":".","x":-2,"y":3,"z":2,"color":{"red":0,"blue":0,"green":0}},
-            "-2,4,1":{"char":".","x":-2,"y":4,"z":1,"color":{"red":0,"blue":0,"green":0}},
-            "-2,2,2":{"char":"'","x":-2,"y":2,"z":2,"color":{"red":0,"blue":0,"green":0}},
-            "-2,1,3":{"char":".","x":-2,"y":1,"z":3,"color":{"red":0,"blue":0,"green":0}},
-            "-2,0,3":{"char":".","x":-2,"y":0,"z":3,"color":{"red":0,"blue":0,"green":0}},
-            "-1,0,3":{"char":".","x":-1,"y":0,"z":3,"color":{"red":0,"blue":0,"green":0}},
-            "-1,1,3":{"char":".","x":-1,"y":1,"z":3,"color":{"red":0,"blue":0,"green":0}},
-            "-1,3,2":{"char":".","x":-1,"y":3,"z":2,"color":{"red":0,"blue":0,"green":0}},
-            "-1,4,1":{"char":".","x":-1,"y":4,"z":1,"color":{"red":0,"blue":0,"green":0}},
-            "2,-3,0":{"char":"0","x":2,"y":-3,"z":0,"color":{"red":0,"blue":0,"green":0}},
-            "2,-2,0":{"char":"|","x":2,"y":-2,"z":0,"color":{"red":0,"blue":0,"green":0}},
-            "2,-1,0":{"char":".","x":2,"y":-1,"z":0,"color":{"red":0,"blue":0,"green":0}},
-            "0,-6,0":{"char":"|","x":0,"y":-6,"z":0,"color":{"red":0,"blue":0,"green":0}},
-            "1,-6,0":{"char":"'","x":1,"y":-6,"z":0,"color":{"red":0,"blue":0,"green":0}},
-            "2,-4,0":{"char":"|","x":2,"y":-4,"z":0,"color":{"red":0,"blue":0,"green":0}},
-            "2,-5,0":{"char":"|","x":2,"y":-5,"z":0,"color":{"red":0,"blue":0,"green":0}},
-            "2,-3,2":{"char":"-","x":2,"y":-3,"z":2,"color":{"red":0,"blue":0,"green":0}},
-            "2,-2,2":{"char":"'","x":2,"y":-2,"z":2,"color":{"red":0,"blue":0,"green":0}},
-            "2,-1,2":{"char":"'","x":2,"y":-1,"z":2,"color":{"red":0,"blue":0,"green":0}},
-            "2,-4,1":{"char":"|","x":2,"y":-4,"z":1,"color":{"red":0,"blue":0,"green":0}},
-            "0,-4,1":{"char":"|","x":0,"y":-4,"z":1,"color":{"red":0,"blue":0,"green":0}},
-            "1,-4,1":{"char":"]","x":1,"y":-4,"z":1,"color":{"red":0,"blue":0,"green":0}},
-            "0,-3,2":{"char":"-","x":0,"y":-3,"z":2,"color":{"red":0,"blue":0,"green":0}},
-            "1,-3,2":{"char":"-","x":1,"y":-3,"z":2,"color":{"red":0,"blue":0,"green":0}},
-            "-2,-3,0":{"char":"0","x":-2,"y":-3,"z":0,"color":{"red":0,"blue":0,"green":0}},
-            "-2,-1,0":{"char":".","x":-2,"y":-1,"z":0,"color":{"red":0,"blue":0,"green":0}},
-            "-2,-2,0":{"char":"|","x":-2,"y":-2,"z":0,"color":{"red":0,"blue":0,"green":0}},
-            "-2,-4,0":{"char":"|","x":-2,"y":-4,"z":0,"color":{"red":0,"blue":0,"green":0}},
-            "-2,-5,0":{"char":"|","x":-2,"y":-5,"z":0,"color":{"red":0,"blue":0,"green":0}},
-            "-1,-6,0":{"char":"'","x":-1,"y":-6,"z":0,"color":{"red":0,"blue":0,"green":0}},
-            "-2,-1,2":{"char":"'","x":-2,"y":-1,"z":2,"color":{"red":0,"blue":0,"green":0}},
-            "-2,-2,2":{"char":"'","x":-2,"y":-2,"z":2,"color":{"red":0,"blue":0,"green":0}},
-            "-2,-3,2":{"char":"-","x":-2,"y":-3,"z":2,"color":{"red":0,"blue":0,"green":0}},
-            "-2,-4,1":{"char":"|","x":-2,"y":-4,"z":1,"color":{"red":0,"blue":0,"green":0}},
-            "-1,-4,1":{"char":"[","x":-1,"y":-4,"z":1,"color":{"red":0,"blue":0,"green":0}},
-            "-1,-3,2":{"char":"-","x":-1,"y":-3,"z":2,"color":{"red":0,"blue":0,"green":0}}
-        }
-    },
-
-    voxelModel(model) {
         for (let i in model.array) { //sort through the objects
 
             const trueTile = model.array[i]; //define tile //!!!wtf is trueTile
@@ -485,7 +353,7 @@ const RENDER = {
 
     point(tile,i) {
 
-        context.fillStyle = "#bfbfbf"; //!!!tile.color;
+        context.fillStyle = "#bfbfbf"; //* tile.color;
 
         let canvasCoordinate = RENDER.screenPosition(tile.x,tile.y,tile.z); //!!!maybe boxes should be +0.5 and characters should be normal
         const half = RENDER.fontPx / 25; //!!!could be cached
@@ -689,7 +557,7 @@ const RENDER = {
         RENDER.point(setView);
         RENDER.point(YOU.view);
 
-        RENDER.voxelModel(RENDER.car);
+        RENDER.voxelModel(car);
 
         //3d rope with slack
         // Define your start and end points
@@ -732,7 +600,7 @@ const RENDER = {
         // //RENDER.solidShape(polygonArray);
         // RENDER.solidShape(polygonArrayCenter);
 
-        context.strokeStyle = "black";//!!!CURSOR.select.color;
+        context.strokeStyle = "black"; //* CURSOR.select.color;
         
         RENDER.line(CURSOR.select,{x:0,y:0,z:0});
 

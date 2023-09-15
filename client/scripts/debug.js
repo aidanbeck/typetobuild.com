@@ -1,10 +1,83 @@
 // Function to update the object's orientations
 
+car = {
+    x: 10,
+    y: 10,
+    z: 10,
+    pitch: 4, //look up and down
+    roll: 2, //barrel roll
+    yaw: 1, //shake head no
+
+    array: {
+        "2,3,0":{"char":"0","x":2,"y":3,"z":0,"color":{"red":0,"blue":0,"green":0}},
+        "2,0,0":{"char":".","x":2,"y":0,"z":0,"color":{"red":0,"blue":0,"green":0}},
+        "2,1,0":{"char":".","x":2,"y":1,"z":0,"color":{"red":0,"blue":0,"green":0}},
+        "2,2,0":{"char":"|","x":2,"y":2,"z":0,"color":{"red":0,"blue":0,"green":0}},
+        "2,4,0":{"char":"|","x":2,"y":4,"z":0,"color":{"red":0,"blue":0,"green":0}},
+        "1,5,0":{"char":"|","x":1,"y":5,"z":0,"color":{"red":0,"blue":0,"green":0}},
+        "0,5,0":{"char":"|","x":0,"y":5,"z":0,"color":{"red":0,"blue":0,"green":0}},
+        "2,0,3":{"char":".","x":2,"y":0,"z":3,"color":{"red":0,"blue":0,"green":0}},
+        "2,1,3":{"char":".","x":2,"y":1,"z":3,"color":{"red":0,"blue":0,"green":0}},
+        "2,2,2":{"char":"'","x":2,"y":2,"z":2,"color":{"red":0,"blue":0,"green":0}},
+        "2,3,2":{"char":".","x":2,"y":3,"z":2,"color":{"red":0,"blue":0,"green":0}},
+        "0,0,3":{"char":".","x":0,"y":0,"z":3,"color":{"red":0,"blue":0,"green":0}},
+        "1,0,3":{"char":".","x":1,"y":0,"z":3,"color":{"red":0,"blue":0,"green":0}},
+        "0,1,3":{"char":".","x":0,"y":1,"z":3,"color":{"red":0,"blue":0,"green":0}},
+        "1,1,3":{"char":".","x":1,"y":1,"z":3,"color":{"red":0,"blue":0,"green":0}},
+        "2,4,1":{"char":".","x":2,"y":4,"z":1,"color":{"red":0,"blue":0,"green":0}},
+        "1,3,2":{"char":".","x":1,"y":3,"z":2,"color":{"red":0,"blue":0,"green":0}},
+        "0,3,2":{"char":".","x":0,"y":3,"z":2,"color":{"red":0,"blue":0,"green":0}},
+        "1,4,1":{"char":".","x":1,"y":4,"z":1,"color":{"red":0,"blue":0,"green":0}},
+        "0,4,1":{"char":".","x":0,"y":4,"z":1,"color":{"red":0,"blue":0,"green":0}},
+        "-2,3,0":{"char":"0","x":-2,"y":3,"z":0,"color":{"red":0,"blue":0,"green":0}},
+        "-2,2,0":{"char":"|","x":-2,"y":2,"z":0,"color":{"red":0,"blue":0,"green":0}},
+        "-2,1,0":{"char":".","x":-2,"y":1,"z":0,"color":{"red":0,"blue":0,"green":0}},
+        "-2,0,0":{"char":".","x":-2,"y":0,"z":0,"color":{"red":0,"blue":0,"green":0}},
+        "-1,5,0":{"char":"|","x":-1,"y":5,"z":0,"color":{"red":0,"blue":0,"green":0}},
+        "-2,4,0":{"char":"|","x":-2,"y":4,"z":0,"color":{"red":0,"blue":0,"green":0}},
+        "-2,3,2":{"char":".","x":-2,"y":3,"z":2,"color":{"red":0,"blue":0,"green":0}},
+        "-2,4,1":{"char":".","x":-2,"y":4,"z":1,"color":{"red":0,"blue":0,"green":0}},
+        "-2,2,2":{"char":"'","x":-2,"y":2,"z":2,"color":{"red":0,"blue":0,"green":0}},
+        "-2,1,3":{"char":".","x":-2,"y":1,"z":3,"color":{"red":0,"blue":0,"green":0}},
+        "-2,0,3":{"char":".","x":-2,"y":0,"z":3,"color":{"red":0,"blue":0,"green":0}},
+        "-1,0,3":{"char":".","x":-1,"y":0,"z":3,"color":{"red":0,"blue":0,"green":0}},
+        "-1,1,3":{"char":".","x":-1,"y":1,"z":3,"color":{"red":0,"blue":0,"green":0}},
+        "-1,3,2":{"char":".","x":-1,"y":3,"z":2,"color":{"red":0,"blue":0,"green":0}},
+        "-1,4,1":{"char":".","x":-1,"y":4,"z":1,"color":{"red":0,"blue":0,"green":0}},
+        "2,-3,0":{"char":"0","x":2,"y":-3,"z":0,"color":{"red":0,"blue":0,"green":0}},
+        "2,-2,0":{"char":"|","x":2,"y":-2,"z":0,"color":{"red":0,"blue":0,"green":0}},
+        "2,-1,0":{"char":".","x":2,"y":-1,"z":0,"color":{"red":0,"blue":0,"green":0}},
+        "0,-6,0":{"char":"|","x":0,"y":-6,"z":0,"color":{"red":0,"blue":0,"green":0}},
+        "1,-6,0":{"char":"'","x":1,"y":-6,"z":0,"color":{"red":0,"blue":0,"green":0}},
+        "2,-4,0":{"char":"|","x":2,"y":-4,"z":0,"color":{"red":0,"blue":0,"green":0}},
+        "2,-5,0":{"char":"|","x":2,"y":-5,"z":0,"color":{"red":0,"blue":0,"green":0}},
+        "2,-3,2":{"char":"-","x":2,"y":-3,"z":2,"color":{"red":0,"blue":0,"green":0}},
+        "2,-2,2":{"char":"'","x":2,"y":-2,"z":2,"color":{"red":0,"blue":0,"green":0}},
+        "2,-1,2":{"char":"'","x":2,"y":-1,"z":2,"color":{"red":0,"blue":0,"green":0}},
+        "2,-4,1":{"char":"|","x":2,"y":-4,"z":1,"color":{"red":0,"blue":0,"green":0}},
+        "0,-4,1":{"char":"|","x":0,"y":-4,"z":1,"color":{"red":0,"blue":0,"green":0}},
+        "1,-4,1":{"char":"]","x":1,"y":-4,"z":1,"color":{"red":0,"blue":0,"green":0}},
+        "0,-3,2":{"char":"-","x":0,"y":-3,"z":2,"color":{"red":0,"blue":0,"green":0}},
+        "1,-3,2":{"char":"-","x":1,"y":-3,"z":2,"color":{"red":0,"blue":0,"green":0}},
+        "-2,-3,0":{"char":"0","x":-2,"y":-3,"z":0,"color":{"red":0,"blue":0,"green":0}},
+        "-2,-1,0":{"char":".","x":-2,"y":-1,"z":0,"color":{"red":0,"blue":0,"green":0}},
+        "-2,-2,0":{"char":"|","x":-2,"y":-2,"z":0,"color":{"red":0,"blue":0,"green":0}},
+        "-2,-4,0":{"char":"|","x":-2,"y":-4,"z":0,"color":{"red":0,"blue":0,"green":0}},
+        "-2,-5,0":{"char":"|","x":-2,"y":-5,"z":0,"color":{"red":0,"blue":0,"green":0}},
+        "-1,-6,0":{"char":"'","x":-1,"y":-6,"z":0,"color":{"red":0,"blue":0,"green":0}},
+        "-2,-1,2":{"char":"'","x":-2,"y":-1,"z":2,"color":{"red":0,"blue":0,"green":0}},
+        "-2,-2,2":{"char":"'","x":-2,"y":-2,"z":2,"color":{"red":0,"blue":0,"green":0}},
+        "-2,-3,2":{"char":"-","x":-2,"y":-3,"z":2,"color":{"red":0,"blue":0,"green":0}},
+        "-2,-4,1":{"char":"|","x":-2,"y":-4,"z":1,"color":{"red":0,"blue":0,"green":0}},
+        "-1,-4,1":{"char":"[","x":-1,"y":-4,"z":1,"color":{"red":0,"blue":0,"green":0}},
+        "-1,-3,2":{"char":"-","x":-1,"y":-3,"z":2,"color":{"red":0,"blue":0,"green":0}}
+    }
+}
 
 setInterval(function () {
-    RENDER.car.pitch += 0.01; // Convert to seconds
-    RENDER.car.roll += 0.02;    // Convert to seconds
-    RENDER.car.yaw += 0.03;      // Convert to seconds
+    car.pitch += 0.01; // Convert to seconds
+    car.roll += 0.02;    // Convert to seconds
+    car.yaw += 0.03;      // Convert to seconds
 }, 50);
 
 // setInterval(function () {
