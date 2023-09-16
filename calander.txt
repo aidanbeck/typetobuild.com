@@ -106,10 +106,7 @@ ALPHA 1.0
 ✅Undo Redo Arrows
 ✅Address Bar
 ✅In window detect right click
-
-TODO:
--Design Context Menu
--Implement menu design with templates
+✅Open in new window
 
 -Detect dragging on a slot
     -move item to holding internally

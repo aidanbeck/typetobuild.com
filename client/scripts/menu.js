@@ -6,13 +6,13 @@ document.addEventListener("contextmenu", function(event) { event.preventDefault(
 
 function createContextMenu(event) {
 
-  let contextMenu = document.getElementById("context-menu");
+  let contextMenu = document.getElementById("contextMenuParent");
   contextMenu.style.left = event.clientX + "px";
   contextMenu.style.top = event.clientY + "px";
   contextMenu.style.display = "block";
 
   //decide what context menu to build
-  let isOnCanvas = event.target.id == "worldCanvas";
+  const isOnCanvas = event.target.id == "worldCanvas";
 
   if (isOnCanvas) {
     //use MENU.select. Could be moved from MOUSE to here.
@@ -26,18 +26,36 @@ function createContextMenu(event) {
 
 function buildContextMenu(object) {
 
-  //initialize element
-  let element = document.getElementById("context-menu");
-  let elementString = "<ul>";
+  //clear context menu
+  let clearElements = document.getElementsByClassName('contextChoice');
+  while(clearElements.length > 0){
+    clearElements[0].parentNode.removeChild(clearElements[0]);
+  }
+
+  //create element
+  const element = document.createElement('li');
+
+  //onclick
+  element.addEventListener('click', function() {
+    WINDOWS.build(object);
+    removeContextMenu();
+  });
+
+  //innerHTML
+  element.innerHTML = "Open " + object.name + " in new window";
+
+  //remove id (makes visible)
+  element.removeAttribute("id");
+
+  //remove id (makes visible)
+  element.setAttribute("class", "contextChoice");
+
+  //append new window to windows div
+  const container = document.querySelector('#contextMenu');
+  container.appendChild(element);
+
 
   //Open in new window
-  //!!doesn't work, i forget how object building works. Should probably use template
-  elementString +="<li onclick='" + "WINDOWS.build();" + "'>" + "Open In New Window" + "</li>";
-
-  //finalize element
-  elementString += "</ul>";
-  element.innerHTML = elementString;
-
 
   //Could say open or search
 
@@ -47,11 +65,10 @@ function buildContextMenu(object) {
   //View Item?
   //Open contents
   //Open components
-  console.log(object);
 }
 
 function removeContextMenu() {
-  let contextMenu = document.getElementById("context-menu");
+  let contextMenu = document.getElementById("contextMenuParent");
   contextMenu.style.display = "none";
 }
 
@@ -61,6 +78,5 @@ const MENU = {
     moveHere: function() {
       YOU.setTarget(MENU.select);
     }
-
 
 }

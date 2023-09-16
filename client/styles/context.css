@@ -24,3 +24,6 @@
 .context-menu li:hover {
   background-color: rgba(200,200,200,0.5);
 }
+#contextMenuTemplate {
+  display: none;
+}

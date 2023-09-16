@@ -161,7 +161,11 @@ const MOUSE = {
     mouseDown: function(event) {
         
         RENDER.update();
-        removeContextMenu();
+
+        //remove context menu if not clicking on it
+        if (event.target.className != "contextChoice") { 
+            removeContextMenu();
+        }
         
         if (event.shiftKey == true) { //shift click
             
