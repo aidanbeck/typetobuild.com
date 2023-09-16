@@ -334,6 +334,25 @@ const WINDOWS = {
     },
 
     moveElementWithMouse: function (e,element) {
+        
+        //detect if is item
+        function isInventoryListItem(element) {
+            if (!element || element === document.body) {
+                return false;
+            }
+            if (element.classList.contains("inventoryListItem")) {
+                return true;
+            }
+            return isInventoryListItem(element.parentElement);
+        }
+
+        //actual detection
+        if (isInventoryListItem(e.target)) {
+            //!!!it could be good to do this on the onclick and then detect again on drag, that might resolve some issues
+            return;
+        }
+
+
         //e = e || window.event;
         e.preventDefault();
         // calculate the new cursor position:

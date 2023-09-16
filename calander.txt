@@ -108,7 +108,7 @@ ALPHA 1.0
 ✅In window detect right click
 ✅Open in new window
 
--Detect dragging on a slot
+✅Detect dragging on a slot
     -move item to holding internally
     -build holding
     -rebuild window
