@@ -296,6 +296,21 @@ const WINDOWS = {
         
     },
 
+    buildHolding: function(object) {
+        const element = document.getElementById("holding");
+
+        //image
+        if (object.icon.length > 1) {
+            element.innerHTML = '<img src="imgs/dust/' + object.icon + '.png">';
+        }
+        
+        //text
+        else {
+            element.innerHTML = '<b>' + object.icon + '</b>';
+        }
+
+    },
+
 
     //WINDOW DRAGGING
     //!!! could be made WAY better with https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API
@@ -349,6 +364,9 @@ const WINDOWS = {
         //actual detection
         if (isInventoryListItem(e.target)) {
             //!!!it could be good to do this on the onclick and then detect again on drag, that might resolve some issues
+            YOU.holding = e.target.object;
+            WINDOWS.buildHolding(YOU.holding);
+            //should also remove original object? maybe a better moveItem function is needed.
             return;
         }
 

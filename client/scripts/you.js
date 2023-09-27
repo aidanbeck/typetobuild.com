@@ -26,6 +26,8 @@ const PLAYER = new ITEMS.class.Human(WORLD);
 
 const YOU = {
 
+    holding: {},
+
     coords: {
         x:0,
         y:0,
