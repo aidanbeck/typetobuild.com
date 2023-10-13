@@ -117,7 +117,7 @@ const RENDER = {
 
     //detect if tile is within render distance
     isWithinRenderDistance: function (tile) {
-        return Math.abs(tile.x-YOU.view.x) < RENDER.viewDistance && Math.abs(tile.y-YOU.view.y) < RENDER.viewDistance;
+        return Math.abs(tile.x-YOU.coords.x) < RENDER.viewDistance && Math.abs(tile.y-YOU.coords.y) < RENDER.viewDistance;
     },
 
     //detect outlier

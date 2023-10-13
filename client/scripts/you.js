@@ -56,8 +56,8 @@ const YOU = {
     
     move: function (x,y) {
 
-        x = Math.floor(YOU.view.x / TILES.chunkSize);
-        y = Math.floor(YOU.view.y / TILES.chunkSize);
+        x = Math.floor(YOU.coords.x / TILES.chunkSize);
+        y = Math.floor(YOU.coords.y / TILES.chunkSize);
 
         YOU.loadedChunks = [];
 
