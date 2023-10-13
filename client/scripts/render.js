@@ -575,7 +575,7 @@ const RENDER = {
             
         }
 
-        RENDER.groundCircle(YOU.coords.x,YOU.coords.y,YOU.coords.z,32);
+        RENDER.groundCircle(YOU.coords.x,YOU.coords.y,YOU.coords.z,YOU.stamina/4);
 
         context.strokeStyle = "black"; //* CURSOR.select.color;
 

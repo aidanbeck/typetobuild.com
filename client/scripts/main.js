@@ -57,13 +57,28 @@ function tickUpdate() {
 
         YOU.coords.x += moveX;
         YOU.coords.y += moveY;
+        
+        if (distanceFromPlayer > YOU.stamina/4) {
+            YOU.stamina -= (Math.abs(Math.hypot(moveX, moveY)))/2;
+        } else {
+            YOU.stamina += 0.5;
+        }
+
+        
+        
+        if (YOU.stamina > 100) {
+            YOU.stamina = 100;
+        }
+        if (YOU.stamina < 0) {
+            YOU.stamina = 0;
+        }
+
         if (!MOUSE.leftClickDown) {
             YOU.target.x -= moveX;
             YOU.target.y -= moveY;
         }
 
         MOUSE.mouseMove(MOUSE.lastMouseMove);
-
         RENDER.update();
     }
 }
