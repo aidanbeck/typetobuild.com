@@ -151,8 +151,6 @@ const KEYBOARD = {
             case "c":
                 if (event.ctrlKey) {
                     KEYBOARD.copy(event);
-                    //const selectedTile = {char:"▋"}; //todo detect tile
-                    //navigator.clipboard.writeText(selectedTile.char);
                     break;
                 }
 
@@ -230,48 +228,60 @@ const KEYBOARD = {
             case "F1":
                 TILES.add("backpack");
                 CURSOR.select.color = CURSOR.colors[0];
+                break;
 
             case "F2":
                 TILES.add("canopener");
                 CURSOR.select.color = CURSOR.colors[1];
+                break;
 
             case "F3":
                 TILES.add("crowbar");
                 CURSOR.select.color = CURSOR.colors[2];
+                break;
 
             case "F4":
                 TILES.add("flashlight");
                 CURSOR.select.color = CURSOR.colors[3];
+                break;
 
             case "F5":
                 TILES.add("hammer");
                 CURSOR.select.color = CURSOR.colors[4];
+                break;
 
             case "F6":
                 TILES.add("molotov");
                 CURSOR.select.color = CURSOR.colors[5];
+                break;
 
             case "F7":
                 TILES.add("saw");
                 CURSOR.select.color = CURSOR.colors[6];
+                break;
 
             case "F8":
                 TILES.add("pallet");
                 CURSOR.select.color = CURSOR.colors[7];
+                break;
 
             case "F9":
                 TILES.add("pistol");
                 CURSOR.select.color = CURSOR.colors[8];
+                break;
 
             case "F10":
                 TILES.add("plank");
                 CURSOR.select.color = CURSOR.colors[9];
+                break;
 
             case "F11":
                 TILES.add("radio");
+                break;
 
             case "F12":
                 TILES.add("trowel");
+                break;
         }
 
         //move 3d cursor one to the right
@@ -312,8 +322,8 @@ const KEYBOARD = {
         const clipboardData = event.clipboardData;
         const pastedData = clipboardData.getData('text');
 
-        TILES.add(pastedData[0]);
-        //move cursor one to the right
+        TILES.add(pastedData);
+        CURSOR.moveSelect(1,0); //move cursor one to the right
 
     }
 
