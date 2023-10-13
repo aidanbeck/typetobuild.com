@@ -151,9 +151,10 @@ const MOUSE = {
             }
         }
 
-        MOUSE.rightClickDown = false;
-        MOUSE.leftClickDown = false; //should it specify?
-
+        if (event.button != 1) {//middle click
+            MOUSE.rightClickDown = false;
+            MOUSE.leftClickDown = false; //should it specify?
+        }
         
 
     },
@@ -197,6 +198,16 @@ const MOUSE = {
 
         }
         else if (event.button === 1) { //middle click
+
+            if (MOUSE.leftClickDown) {
+                MOUSE.leftClickDown = false;
+            } else {
+                MOUSE.drag.origin = MOUSE.getCursorPosition(worldCanvas, event);
+                MOUSE.drag.endPoint = MOUSE.getCursorPosition(worldCanvas, event);
+                MOUSE.leftClickDown = true;
+                MOUSE.startViewX = YOU.target.x; //why do these need to be here?
+                MOUSE.startViewY = YOU.target.y;
+            }
             
         }
         else if (event.button === 2) { //right click
