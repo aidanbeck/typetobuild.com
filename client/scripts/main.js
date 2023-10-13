@@ -58,7 +58,7 @@ function tickUpdate() {
         YOU.coords.x += moveX;
         YOU.coords.y += moveY;
         
-        if (distanceFromPlayer > YOU.stamina/4) {
+        if (distanceFromPlayer > YOU.stamina/6) {
             YOU.stamina -= (Math.abs(Math.hypot(moveX, moveY)))/2;
         } else {
             YOU.stamina += 0.5;

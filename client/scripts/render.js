@@ -574,8 +574,10 @@ const RENDER = {
 
             
         }
-
-        RENDER.groundCircle(YOU.coords.x,YOU.coords.y,YOU.coords.z,YOU.stamina/4);
+        if (MOUSE.leftClickDown || YOU.stamina < 100) {
+            RENDER.groundCircle(YOU.coords.x,YOU.coords.y,YOU.coords.z,YOU.stamina/6);
+        }
+        
 
         context.strokeStyle = "black"; //* CURSOR.select.color;
 
