@@ -32,6 +32,7 @@ const TILES = {
         const chunkId = chunkX + "," + chunkY;
 
         const tileId = x + "," + y + "," + z;
+        
         const tile = TILES.chunks[chunkId][tileId];
 
         return tile;

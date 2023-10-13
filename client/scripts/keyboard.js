@@ -19,182 +19,151 @@ const KEYBOARD = {
         
         let key = event.key;
         
-        //if delete
-        if (key == "Delete") {
-            TILES.add("remove");
-            CURSOR.moveSelect(1,0); //move cursor one to the right
-        }
-        
-        //if backspace
-        else if (key == "Backspace") {
-            CURSOR.moveSelect(-1,0); //move cursor one to the left
-            TILES.add("remove");
-        }
+        switch (key) {
 
-        //space
-        else if (key == " ") {
-            TILES.add("remove");
-            CURSOR.moveSelect(1,0); //move cursor one to the right
-        }
+            case "Delete":
+                TILES.add("remove");
+                CURSOR.moveSelect(1,0);
+                break;
 
-        else if (key == "Enter") {
+            case "Backspace":
+                CURSOR.moveSelect(-1,0); //* There is some debate on the proper order of these. could be an option implemented right here
+                TILES.add("remove");
+                break;
 
-            CURSOR.select = CURSOR.enterSelect;
-            CURSOR.moveSelect(0,-1);
-            CURSOR.enterSelect = Object.assign({}, CURSOR.select);
+            case " ":
+                TILES.add("remove");
+                CURSOR.moveSelect(1,0);
+                break;
 
-        }
-        
-        //if functionkey
-        else if (key[0] == "F" && key.length > 1) {
-            KEYBOARD.fnKey(key);
-        }
-
-        //if insert
-        else if (key == "Insert") {
-            if (RENDER.highlighterMode) {
-                RENDER.highlighterMode = false;
-            } else {
-                RENDER.highlighterMode = true;
-            }
-        }
-        
-        //if page up
-        else if (key == "PageUp") { //could instead use a depth mover in cursor
-
-            if (CURSOR.plane.mode == "horizontal") {
-                CURSOR.select.z += 1;
-            }
-            else if (CURSOR.plane.facing == "+x") {
-                CURSOR.select.x += 1;
-            }
-            else if (CURSOR.plane.facing == "-x") {
-                CURSOR.select.x -= 1;
-            }
-            else if (CURSOR.plane.facing == "+y") {
-                CURSOR.select.y += 1;
-            }
-            else if (CURSOR.plane.facing == "-y") {
-                CURSOR.select.y -= 1;
-            }
-
-            CURSOR.correctSelect();
-            CURSOR.enterSelect = Object.assign({}, CURSOR.select);
-        }
-
-        //if page down
-        else if (event.code == "PageDown") { //could instead use a depth mover in cursor
-
-
-
-            if (CURSOR.plane.mode == "horizontal") {
-                CURSOR.select.z += -1;
-            }
-            else if (CURSOR.plane.facing == "+x") {
-                CURSOR.select.x -= 1;
-            }
-            else if (CURSOR.plane.facing == "-x") {
-                CURSOR.select.x += 1;
-            }
-            else if (CURSOR.plane.facing == "+y") {
-                CURSOR.select.y -= 1;
-            }
-            else if (CURSOR.plane.facing == "-y") {
-                CURSOR.select.y += 1;
-            }
-
-            CURSOR.correctSelect();
-            CURSOR.enterSelect = Object.assign({}, CURSOR.select);
-        }
-
-        //if arrow
-        else if (key.startsWith("Arrow")) {
-            
-            if (event.ctrlKey) { //eventually this could be used to skip spaces, like in text docs
-                
-                let correctedRotation = RENDER.rotation;
-
-                while (correctedRotation > 360 || correctedRotation < 0) { //could be moved to different function, maybe getFacing?
-                    if (correctedRotation > 360) {
-                        correctedRotation -= 360;
-                    }
-                    if (correctedRotation < 0) {
-                        correctedRotation += 360;
-                    }
-                }
-
-                let newSnap = 0;
-                while (newSnap < correctedRotation) {
-                    newSnap += KEYBOARD.rotationSnap;
-                }
-
-                if (key == "ArrowRight") {
-                    RENDER.rotation = newSnap + KEYBOARD.rotationSnap;
-                }
-                else if (key == "ArrowLeft") {
-                    RENDER.rotation = newSnap - KEYBOARD.rotationSnap;
-                }
-                else if (key == "ArrowUp") { //this does nothing to account for vertical tilt, but no one will notice >:)
-                    RENDER.tilt += KEYBOARD.rotationSnap; 
-                }
-                else if (key == "ArrowDown") {
-                    RENDER.tilt -= KEYBOARD.rotationSnap;
-                }
-
-            }
-            else if (event.shiftKey) { //eventually this could be used to highlight spaces, like in text docs
-                KEYBOARD.arrow(key);
-            } 
-            else {
-                KEYBOARD.arrow(key);
+            case "Enter":
+                CURSOR.select = CURSOR.enterSelect;
+                CURSOR.moveSelect(0,-1);
                 CURSOR.enterSelect = Object.assign({}, CURSOR.select);
-            }
+                break;
+
+            case "F1":
+            case "F2":
+            case "F3":
+            case "F4":
+            case "F5":    
+            case "F6":
+            case "F7":
+            case "F8":
+            case "F9":
+            case "F10":
+            case "F11":
+            case "F12":
+                KEYBOARD.fnKey(key);
+                break;
             
+            case "Insert":
+                if (RENDER.highlighterMode) {
+                    RENDER.highlighterMode = false;
+                } else {
+                    RENDER.highlighterMode = true;
+                }
+                break;
             
-        }
-        
-        //if esc
-        else if (key == "Escape") {
-            CURSOR.selectTile({
-                x:Math.floor(YOU.coords.x),
-                y:Math.floor(YOU.coords.y),
-                z:0
-            });
+            case "PageUp": //!!! could instead use a depth mover in cursor
 
-            //exit tutorial
-            TUTORIAL.isInProgress = false;
-            TUTORIAL.finishPhase();
-        }
-        
-        //if Alt
-        else if (key == "Alt" || key == "Tab") {
+                if (CURSOR.plane.mode == "horizontal") {
+                    CURSOR.select.z += 1;
+                }
+                else if (CURSOR.plane.facing == "+x") {
+                    CURSOR.select.x += 1;
+                }
+                else if (CURSOR.plane.facing == "-x") {
+                    CURSOR.select.x -= 1;
+                }
+                else if (CURSOR.plane.facing == "+y") {
+                    CURSOR.select.y += 1;
+                }
+                else if (CURSOR.plane.facing == "-y") {
+                    CURSOR.select.y -= 1;
+                }
+                CURSOR.correctSelect();
+                CURSOR.enterSelect = Object.assign({}, CURSOR.select);
+                break;
 
-            TUTORIAL.toggledAltCount += 1;
+            case "PageDown": //!!! could instead use a depth mover in cursor
+                    
+                if (CURSOR.plane.mode == "horizontal") {
+                    CURSOR.select.z += -1;
+                }
+                else if (CURSOR.plane.facing == "+x") {
+                    CURSOR.select.x -= 1;
+                }
+                else if (CURSOR.plane.facing == "-x") {
+                    CURSOR.select.x += 1;
+                }
+                else if (CURSOR.plane.facing == "+y") {
+                    CURSOR.select.y -= 1;
+                }
+                else if (CURSOR.plane.facing == "-y") {
+                    CURSOR.select.y += 1;
+                }
+                CURSOR.correctSelect();
+                CURSOR.enterSelect = Object.assign({}, CURSOR.select);
+                break;
+            
+            case "ArrowUp":
+            case "ArrowDown":
+            case "ArrowLeft":
+            case "ArrowRight":
 
-            if (CURSOR.plane.mode == "horizontal") {
-                CURSOR.plane.mode = "vertical";
-            } else {
-                CURSOR.plane.mode = "horizontal";
-            }
+                if (event.ctrlKey) {
+                    KEYBOARD.ctrlArrow(key);
+                }
+                else if (event.shiftKey) {
+                    KEYBOARD.arrow(key);
+                }
+                else {
+                    KEYBOARD.arrow(key);
+                    CURSOR.enterSelect = Object.assign({}, CURSOR.select);
+                }
+                break;
 
-        }
+            case "Escape":
+                //select center tile
+                CURSOR.selectTile({
+                    x:Math.floor(YOU.coords.x),
+                    y:Math.floor(YOU.coords.y),
+                    z:0
+                });
+                //exit tutorial
+                TUTORIAL.isInProgress = false;
+                TUTORIAL.finishPhase();
+                break;
 
-        // //if ctrl + c
-        // else if (key == "c" && event.ctrlKey) {
+            case "Alt":
+            case "Tab":
+            case "Home":
+            case "Clear":
+                TUTORIAL.toggledAltCount += 1;
+                if (CURSOR.plane.mode == "horizontal") {
+                    CURSOR.plane.mode = "vertical";
+                } else {
+                    CURSOR.plane.mode = "horizontal";
+                }
+                break;
+            
+            case "c":
+                if (event.ctrlKey) {
+                    KEYBOARD.copy(event);
+                    //const selectedTile = {char:"▋"}; //todo detect tile
+                    //navigator.clipboard.writeText(selectedTile.char);
+                    break;
+                }
 
-        //     const selectedTile = {char:"▋"}; //todo detect tile
-        //     navigator.clipboard.writeText(selectedTile.char);
+            default:
+                if (key.length == 1 && !event.ctrlKey) {
 
-        // }
-
-        
-
-        //else, add key
-        else if (key.length == 1 && !event.ctrlKey) {
-
-            TILES.add(key);
-            CURSOR.moveSelect(1,0); //move cursor one to the right
-            TUTORIAL.typeToBuildCount += 1;
+                    TILES.add(key); //add tile
+                    CURSOR.moveSelect(1,0); //move cursor one to the right
+                    TUTORIAL.typeToBuildCount += 1; //stats. //* stats could be a general thing that the tutorial uses instead of tut specific.
+                }
+                break;
         }
         
     },
@@ -203,92 +172,110 @@ const KEYBOARD = {
 
         TUTORIAL.arrowKeysCount += 1;
         
-        if (key == "ArrowLeft") {
-            CURSOR.moveSelect(-1,0);
+        switch (key) {
+            case "ArrowLeft":
+                CURSOR.moveSelect(-1,0);
+                break;
+            
+            case "ArrowUp":
+                CURSOR.moveSelect(0,1);
+                break;
+
+            case "ArrowRight":
+                CURSOR.moveSelect(1,0);
+                break;
+                
+            case "ArrowDown":
+                CURSOR.moveSelect(0,-1);
+                break;
+
         }
-        else if (key == "ArrowUp") {
-            CURSOR.moveSelect(0,1);
+    },
+
+    ctrlArrow: function(key) {
+        let correctedRotation = RENDER.rotation;
+
+        while (correctedRotation > 360 || correctedRotation < 0) { //could be moved to different function, maybe getFacing?
+            if (correctedRotation > 360) {
+                correctedRotation -= 360;
+            }
+            if (correctedRotation < 0) {
+                correctedRotation += 360;
+            }
         }
-        else if (key == "ArrowRight") {
-            CURSOR.moveSelect(1,0);
+
+        let newSnap = 0;
+        while (newSnap < correctedRotation) {
+            newSnap += KEYBOARD.rotationSnap;
+        }
+
+        if (key == "ArrowRight") {
+            RENDER.rotation = newSnap + KEYBOARD.rotationSnap;
+        }
+        else if (key == "ArrowLeft") {
+            RENDER.rotation = newSnap - KEYBOARD.rotationSnap;
+        }
+        else if (key == "ArrowUp") { //this does nothing to account for vertical tilt, but no one will notice >:)
+            RENDER.tilt += KEYBOARD.rotationSnap; 
         }
         else if (key == "ArrowDown") {
-            CURSOR.moveSelect(0,-1);
+            RENDER.tilt -= KEYBOARD.rotationSnap;
         }
     },
     
     fnKey: function (key) {
-        
-        if (key == "F1") {
 
-            TILES.add("backpack");CURSOR.moveSelect(1,0);
+        switch (key) {
 
-            //tempEat();
-            CURSOR.select.color = CURSOR.colors[0];
+            case "F1":
+                TILES.add("backpack");
+                CURSOR.select.color = CURSOR.colors[0];
+
+            case "F2":
+                TILES.add("canopener");
+                CURSOR.select.color = CURSOR.colors[1];
+
+            case "F3":
+                TILES.add("crowbar");
+                CURSOR.select.color = CURSOR.colors[2];
+
+            case "F4":
+                TILES.add("flashlight");
+                CURSOR.select.color = CURSOR.colors[3];
+
+            case "F5":
+                TILES.add("hammer");
+                CURSOR.select.color = CURSOR.colors[4];
+
+            case "F6":
+                TILES.add("molotov");
+                CURSOR.select.color = CURSOR.colors[5];
+
+            case "F7":
+                TILES.add("saw");
+                CURSOR.select.color = CURSOR.colors[6];
+
+            case "F8":
+                TILES.add("pallet");
+                CURSOR.select.color = CURSOR.colors[7];
+
+            case "F9":
+                TILES.add("pistol");
+                CURSOR.select.color = CURSOR.colors[8];
+
+            case "F10":
+                TILES.add("plank");
+                CURSOR.select.color = CURSOR.colors[9];
+
+            case "F11":
+                TILES.add("radio");
+
+            case "F12":
+                TILES.add("trowel");
         }
-        else if (key == "F2") {
 
-            TILES.add("canopener");CURSOR.moveSelect(1,0);
-
-            CURSOR.select.color = CURSOR.colors[1];
-        }
-        else if (key == "F3") {
-            TILES.add("crowbar");CURSOR.moveSelect(1,0);
-
-            CURSOR.select.color = CURSOR.colors[2];
-        }
-        else if (key == "F4") {
-
-            TILES.add("flashlight");CURSOR.moveSelect(1,0);
-
-            CURSOR.select.color = CURSOR.colors[3];
-        }
-        else if (key == "F5") {
-
-            TILES.add("hammer");CURSOR.moveSelect(1,0);
-
-            CURSOR.select.color = CURSOR.colors[4];
-        }
-        else if (key == "F6") {
-
-            TILES.add("molotov");CURSOR.moveSelect(1,0);
-
-            CURSOR.select.color = CURSOR.colors[5];
-        }
-        else if (key == "F7") {
-
-            TILES.add("saw");CURSOR.moveSelect(1,0);
-
-            CURSOR.select.color = CURSOR.colors[6];
-        }
-        else if (key == "F8") {
-
-            TILES.add("pallet");CURSOR.moveSelect(1,0);
-
-            CURSOR.select.color = CURSOR.colors[7];
-        }
-        else if (key == "F9") {
-
-            TILES.add("pistol");CURSOR.moveSelect(1,0);
-
-            CURSOR.select.color = CURSOR.colors[8];
-        }
-        else if (key == "F10") {
-
-            TILES.add("plank");CURSOR.moveSelect(1,0);
-
-            CURSOR.select.color = CURSOR.colors[9];
-        }
-        else if (key == "F11") {
-
-            TILES.add("radio");CURSOR.moveSelect(1,0);
-
-        }
-        else if (key == "F12") {
-
-            TILES.add("trowel");CURSOR.moveSelect(1,0);
-
-        }
+        //move 3d cursor one to the right
+        CURSOR.moveSelect(1,0); //* If FN keys are no longer used to place things, remove this line.
         
     },
 
@@ -296,9 +283,10 @@ const KEYBOARD = {
 
         const selectedTile = TILES.getTile(CURSOR.select.x,CURSOR.select.y,CURSOR.select.z);
 
-        if (typeof selectedTile.char === undefined) {
+        if (typeof selectedTile.char === undefined) { //!!!if tile is undefined it gets an error
             navigator.clipboard.writeText(" ");
-        } else {
+        }
+        else {
             navigator.clipboard.writeText(selectedTile.char);
         }
         
@@ -310,7 +298,8 @@ const KEYBOARD = {
         
         if (typeof selectedTile === undefined) {
             navigator.clipboard.writeText(" ");
-        } else {
+        }
+        else {
             navigator.clipboard.writeText(selectedTile.char);
             TILES.add("remove");
         }
@@ -324,7 +313,7 @@ const KEYBOARD = {
         const pastedData = clipboardData.getData('text');
 
         TILES.add(pastedData[0]);
-        CURSOR.moveSelect(1,0); //move cursor one to the right
+        //move cursor one to the right
 
     }
 
