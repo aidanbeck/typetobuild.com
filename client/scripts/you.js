@@ -111,9 +111,3 @@ setInterval(function() {
     socket.emit('moveUpload', {x:YOU.coords.x, y:YOU.coords.y});
     
 }, 1000);
-
-setInterval(function() {
-    
-    YOU.moveReal();
-    
-}, 1000 / 8 / 10);

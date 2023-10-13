@@ -520,37 +520,16 @@ const RENDER = {
     
     //cursor and selected plane
     selected: function() {
-        
-        context.fillStyle = "f8f9fa";
-        RENDER.solidShape(
-            [
-                {
-                    x: YOU.view.x-(15*4),
-                    y: YOU.view.y-(15*4),
-                },
-                {
-                    x: YOU.view.x+(15*4),
-                    y: YOU.view.y-(15*4),
-                },
-                {
-                    x: YOU.view.x+(15*4),
-                    y: YOU.view.y+(15*4),
-                },
-                {
-                    x: YOU.view.x-(15*4),
-                    y: YOU.view.y+(15*4),
-                },
-            ]
-        ); //box
 
         context.strokeStyle = "#bfbfbf";
 
-        RENDER.box(YOU.view.x-(15*4),YOU.view.y-(15*4),0,2*(15*4),2*(15*4),0); //box
+        RENDER.box(YOU.coords.x-(15*4),YOU.coords.y-(15*4),0,2*(15*4),2*(15*4),0); //box
 
-
-        RENDER.box(YOU.view.x,YOU.view.y+(15*4)-2,0,4,0,0); //notch
+        RENDER.box(YOU.coords.x,YOU.coords.y+(15*4)-2,0,4,0,0); //notch
 
         
+        context.strokeStyle = "black"; //* CURSOR.select.color;
+
         //center point, both smooth and jumpy
         let setView = {
             x: Math.round(YOU.view.x),
@@ -559,51 +538,9 @@ const RENDER = {
         }
         RENDER.point(setView);
         RENDER.point(YOU.view);
+        RENDER.point(YOU.coords);
 
-        RENDER.voxelModel(car);
-
-        //3d rope with slack
-        // Define your start and end points
-        const ropeStart = RENDER.screenPosition(0,0,0);
-        const ropeEnd = RENDER.screenPosition(YOU.view.x,YOU.view.y,20);
-
-        // Define the desired rope length and slack
-        const ropeLength = 200;
-        const ropeSlackBase = RENDER.distance(ropeStart, ropeEnd);
-        const ropeSlackHeight = 20;
-        const ropeSlackDiagonal = Math.sqrt(ropeSlackBase * ropeSlackBase + ropeSlackHeight * ropeSlackHeight);
-        const ropeSlack = ropeLength - ropeSlackDiagonal;
-
-        // Calculate the control point
-        const controlX = (ropeStart.x + ropeEnd.x) / 2;
-        const controlY = (ropeStart.y + ropeEnd.y) / 2 + ropeSlack;
-
-        // Draw the rope
-        context.beginPath();
-        context.moveTo(ropeStart.x, ropeStart.y);
-        context.quadraticCurveTo(controlX, controlY, ropeEnd.x, ropeEnd.y);
-        context.strokeStyle = 'brown';
-        context.stroke();
-
-        //3d shape
-        // var polygonArray = [
-        //     {x:setView.x,y:setView.y,z:setView.z},
-        //     {x:setView.x+8,y:setView.y+2,z:setView.z},
-        //     {x:setView.x+8,y:setView.y+2,z:setView.z+8},
-        //     {x:setView.x,y:setView.y,z:setView.z+8},
-        // ];
-
-        // var polygonArrayCenter = [
-        //     {x:0,y:0,z:0},
-        //     {x:8,y:2,z:0},
-        //     {x:8,y:2,z:8},
-        //     {x:0,y:0,z:8},
-        // ]
-
-        // //RENDER.solidShape(polygonArray);
-        // RENDER.solidShape(polygonArrayCenter);
-
-        context.strokeStyle = "black"; //* CURSOR.select.color;
+        
         
         RENDER.line(CURSOR.select,{x:0,y:0,z:0});
 

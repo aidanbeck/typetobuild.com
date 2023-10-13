@@ -37,8 +37,30 @@ function mainUpdate() {
     }
     
 }
-
 addEventListener('load', () => requestAnimationFrame(mainUpdate));
+
+//* Client side ticks, used rn for movement. May be moved.
+function tickUpdate() {
+    let distanceFromPlayer = RENDER.distance(YOU.coords, YOU.view);
+    //move YOU.coords x units towards YOU.view
+    if (distanceFromPlayer != 0) {
+        const ratio = distanceFromPlayer / 100;
+
+        let moveX = (YOU.view.x - YOU.coords.x) * ratio;
+        let moveY = (YOU.view.y - YOU.coords.y) * ratio;
+
+        YOU.coords.x += moveX;
+        YOU.coords.y += moveY;
+
+        YOU.view.x += moveX;
+        YOU.view.y += moveY;
+
+        MOUSE.mouseMove(MOUSE.lastMouseMove);
+
+        RENDER.update();
+    }
+}
+setInterval(tickUpdate, 100);
 
 //!!! this probably should not be here, but if I move it things break
 var movingWindow = false;

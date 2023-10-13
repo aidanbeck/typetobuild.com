@@ -211,13 +211,15 @@ const MOUSE = {
 
     },
     
+    lastMouseMove: {},
     mouseMove: function(event) {
+
+        MOUSE.lastMouseMove = event;
 
         //test function
         //var ghostItem; = //inventory item
         //ghostItem.style.left = 0 - event.x + 'px';
         //ghostItem.style.top = 0 - event.y + 'px';
-        
 
         
         MOUSE.hasMoved = true;
@@ -279,6 +281,7 @@ const MOUSE = {
             }
 
             RENDER.setFont();
+            MOUSE.mouseMove(MOUSE.lastMouseMove);
         }
 
         //if selecting something, move selection along depth axis. Shouldn't this be in cursor?
