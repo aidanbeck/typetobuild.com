@@ -517,6 +517,40 @@ const RENDER = {
         }
         
     },
+
+    groundCircle: function (x,y,z,radius) {
+        let points = [
+            RENDER.screenPosition(x,y+radius,z),
+            RENDER.screenPosition(x,y-radius,z),
+            RENDER.screenPosition(x+radius,y,z),
+            RENDER.screenPosition(x-radius,y,z)
+        ];
+
+        RENDER.rotatePoint()
+
+        // Sort points based on y-coordinate in ascending order
+        points.sort((a, b) => {
+            if (a.y !== b.y) {
+              return a.y - b.y;
+            } else {
+              return a.x - b.x;
+            }
+        });
+
+        // Calculate the center of the ellipse
+        const centerX = (points[0].x + points[1].x + points[2].x + points[3].x) / 4;
+        const centerY = (points[0].y + points[1].y + points[2].y + points[3].y) / 4;
+
+        // Calculate the width and height of the ellipse
+        const a = Math.abs(points[2].x - points[1].x) / 2;
+        const b = Math.abs(points[3].y - points[0].y) / 2;
+
+
+        // Draw the ellipse
+        context.beginPath();
+        context.ellipse(centerX, centerY, a, b, 0, 0, 2 * Math.PI);
+        context.stroke();
+    },
     
     //cursor and selected plane
     selected: function() {
@@ -527,22 +561,40 @@ const RENDER = {
 
         RENDER.box(YOU.coords.x,YOU.coords.y+(15*4)-2,0,4,0,0); //notch
 
-        
+        if (MOUSE.leftClickDown) {
+            //view center
+            RENDER.character(
+                {
+                    x: YOU.view.x,
+                    y: YOU.view.y,
+                    z: YOU.view.z,
+                    char: "⮛"
+                }
+            );
+
+            
+        }
+
+        RENDER.groundCircle(YOU.coords.x,YOU.coords.y,YOU.coords.z,32);
+
         context.strokeStyle = "black"; //* CURSOR.select.color;
 
-        //center point, both smooth and jumpy
-        let setView = {
-            x: Math.round(YOU.view.x),
-            y: Math.round(YOU.view.y),
-            z: YOU.view.z
-        }
-        RENDER.point(setView);
-        RENDER.point(YOU.view);
-        RENDER.point(YOU.coords);
-
-        
-        
-        RENDER.line(CURSOR.select,{x:0,y:0,z:0});
+        RENDER.character(
+            {
+                x: YOU.coords.x,
+                y: YOU.coords.y,
+                z: YOU.coords.z,
+                char: "☖"
+            }
+        );
+        RENDER.character(
+            {
+                x: YOU.coords.x,
+                y: YOU.coords.y,
+                z: YOU.coords.z+1,
+                char: "⚇"
+            }
+        )
 
         //3d cursor
         if (CURSOR.plane.mode == "horizontal") {
