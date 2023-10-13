@@ -76,8 +76,8 @@ const MOUSE = {
 
         const rotated = RENDER.rotatePoint(MOUSE.startViewX, MOUSE.startViewY, x, y, -RENDER.rotation);
 
-        YOU.view.x = rotated.x;
-        YOU.view.y = rotated.y;
+        YOU.target.x = rotated.x;
+        YOU.target.y = rotated.y;
         
     },
     
@@ -192,8 +192,8 @@ const MOUSE = {
             MOUSE.drag.origin = MOUSE.getCursorPosition(worldCanvas, event);
             MOUSE.drag.endPoint = MOUSE.getCursorPosition(worldCanvas, event);
             MOUSE.leftClickDown = true;
-            MOUSE.startViewX = YOU.view.x; //why do these need to be here?
-            MOUSE.startViewY = YOU.view.y;
+            MOUSE.startViewX = YOU.target.x; //why do these need to be here?
+            MOUSE.startViewY = YOU.target.y;
 
         }
         else if (event.button === 1) { //middle click

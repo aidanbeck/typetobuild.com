@@ -24,6 +24,12 @@ const RENDER_EVERY_N_TICKS = 3;
 let updateTick = 0;
 function mainUpdate() {
     requestAnimationFrame(mainUpdate);
+
+    if (MOUSE.leftClickDown) {
+        YOU.view.x = YOU.target.x + YOU.coords.x;
+        YOU.view.y = YOU.target.y + YOU.coords.y;
+    }
+    
     
     updateTick += 1;
     if (updateTick > RENDER_EVERY_N_TICKS) {
@@ -41,26 +47,27 @@ addEventListener('load', () => requestAnimationFrame(mainUpdate));
 
 //* Client side ticks, used rn for movement. May be moved.
 function tickUpdate() {
-    let distanceFromPlayer = RENDER.distance(YOU.coords, YOU.view);
+    let distanceFromPlayer = RENDER.distance({x:0,y:0}, YOU.target);
     //move YOU.coords x units towards YOU.view
     if (distanceFromPlayer != 0) {
-        const ratio = distanceFromPlayer / 100;
+        const ratio = distanceFromPlayer / 1000;
 
-        let moveX = (YOU.view.x - YOU.coords.x) * ratio;
-        let moveY = (YOU.view.y - YOU.coords.y) * ratio;
+        let moveX = (YOU.target.x) * ratio;
+        let moveY = (YOU.target.y) * ratio;
 
         YOU.coords.x += moveX;
         YOU.coords.y += moveY;
-
-        YOU.view.x += moveX;
-        YOU.view.y += moveY;
+        if (!MOUSE.leftClickDown) {
+            YOU.target.x -= moveX;
+            YOU.target.y -= moveY;
+        }
 
         MOUSE.mouseMove(MOUSE.lastMouseMove);
 
         RENDER.update();
     }
 }
-setInterval(tickUpdate, 100);
+setInterval(tickUpdate, 10);
 
 //!!! this probably should not be here, but if I move it things break
 var movingWindow = false;

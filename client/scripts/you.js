@@ -28,19 +28,19 @@ const YOU = {
 
     holding: {},
 
-    coords: {
+    coords: { //where the player object is
         x:0,
         y:0,
         z:0,
     },
 
-    view: { //currently only client side
+    view: { //the world coordinates the player is looking at
         x:0,
         y:0,
         z:0
     },
 
-    target: {
+    target: { //the view offset from the player object, what changes when you look around.
         x:0,
         y:0,
         z:0
@@ -79,31 +79,6 @@ const YOU = {
         document.getElementById("coordinates").innerHTML = "" + x + ", " + y;
         
     },
-    
-    moveReal() {
-        if (YOU.coords.x < YOU.target.x) {
-            YOU.coords.x+= 0.1;
-        }
-        if (YOU.coords.x > YOU.target.x) {
-            YOU.coords.x-= 0.1;
-        }
-        if (YOU.coords.y < YOU.target.y) {
-            YOU.coords.y+= 0.1;
-        }
-        if (YOU.coords.y > YOU.target.y) {
-            YOU.coords.y-= 0.1;
-        }
-
-        //YOU.stamina--;
-        RENDER.update();
-        
-    },
-
-    setTarget(newTarget) {
-        YOU.target.x = newTarget.x;
-        YOU.target.y = newTarget.y;
-        YOU.target.z = newTarget.z;
-    }
 }
 
 setInterval(function() {
