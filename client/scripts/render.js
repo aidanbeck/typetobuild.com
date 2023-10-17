@@ -533,29 +533,6 @@ const RENDER = {
         
         for (let i in coords) {
 
-            RENDER.line(
-                {
-                    x: 0,
-                    y: 0,
-                    z: 50,
-                },
-                {
-                    x: coords[i].x,
-                    y: coords[i].y,
-                    z: coords[i].z,
-                }
-            );
-
-            //test character
-            RENDER.character(
-                {
-                    x: coords[i].x,
-                    y: coords[i].y,
-                    z: coords[i].z,
-                    char: "↓"
-                }
-            );
-
             //rotate coords
             coords[i] = RENDER.rotatePoint(circleOrigin.x,circleOrigin.y,coords[i].x,coords[i].y,-RENDER.rotation);
             coords[i].z = 0;
@@ -601,16 +578,6 @@ const RENDER = {
 
         RENDER.box(YOU.coords.x,YOU.coords.y+(15*4)-2,0,4,0,0); //notch
 
-        let circleRadius = YOU.stamina/6;
-
-        RENDER.point({x:YOU.coords.x,y:YOU.coords.y+circleRadius,z:YOU.coords.z});
-        RENDER.point({x:YOU.coords.x+circleRadius,y:YOU.coords.y,z:YOU.coords.z});
-        RENDER.point({x:YOU.coords.x,y:YOU.coords.y-circleRadius,z:YOU.coords.z});
-        RENDER.point({x:YOU.coords.x-circleRadius,y:YOU.coords.y,z:YOU.coords.z});
-        // RENDER.point(x,y-5,z),
-        // RENDER.point(x+5,y,z),
-        // RENDER.point(x-5,y,z)
-
         if (MOUSE.leftClickDown) {
             //view center
             RENDER.character(
@@ -624,9 +591,9 @@ const RENDER = {
 
             
         }
-        //if (MOUSE.leftClickDown || YOU.stamina < 100) {
+        if (MOUSE.leftClickDown || YOU.stamina < 100) {
             RENDER.groundCircle(YOU.coords.x,YOU.coords.y,YOU.coords.z,YOU.stamina/6);
-        //}
+        }
         
 
         context.strokeStyle = "black"; //* CURSOR.select.color;

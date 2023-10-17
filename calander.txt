@@ -108,6 +108,7 @@ ALPHA 1.0
 ✅In window detect right click
 ✅Open in new window
 ✅use switch/case
+✅Created Stamina Circle & New Movement Mechanics
 
 ✅Detect dragging on a slot
     -move item to holding internally (remove from slot? should it be treated as a seperate slot? kinda thinkin no?)

@@ -50,7 +50,9 @@ function tickUpdate() {
     let distanceFromPlayer = RENDER.distance({x:0,y:0}, YOU.target);
     //move YOU.coords x units towards YOU.view
     if (distanceFromPlayer != 0) {
-        const ratio = distanceFromPlayer / 1000;
+
+
+        let ratio = distanceFromPlayer / 1000;
 
         let moveX = (YOU.target.x) * ratio;
         let moveY = (YOU.target.y) * ratio;
@@ -58,12 +60,16 @@ function tickUpdate() {
         YOU.coords.x += moveX;
         YOU.coords.y += moveY;
         
-        if (distanceFromPlayer > YOU.stamina/6) {
+        //if not holding down left click AND max circle would surround point AND speed is near stop, circle can regain
+        let regenWhenCloseEnough = /*!MOUSE.leftClickDown &&*/ distanceFromPlayer < 100/6 && Math.abs(Math.hypot(moveX, moveY)) < 0.1; //100 = max stamina. Equation is like, speed or smth
+
+        if (distanceFromPlayer > YOU.stamina/6 && !regenWhenCloseEnough) {
             YOU.stamina -= (Math.abs(Math.hypot(moveX, moveY)))/2;
         } else {
             YOU.stamina += 0.5;
         }
 
+        
         
         
         if (YOU.stamina > 100) {
