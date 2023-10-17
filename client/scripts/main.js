@@ -85,6 +85,29 @@ function tickUpdate() {
         }
 
         MOUSE.mouseMove(MOUSE.lastMouseMove);
+
+        //stairs & gravity
+        let checkTileCoord = {
+            x: Math.round(YOU.coords.x),
+            y: Math.round(YOU.coords.y),
+            z: YOU.coords.z
+        }
+        let checkTile = TILES.getTile(checkTileCoord.x, checkTileCoord.y, checkTileCoord.z);
+        if (checkTile != undefined) {
+            YOU.coords.z += 1;
+        } else if (YOU.coords.z > 0) {
+
+            checkTileCoord.z -= 1;
+            checkTile = TILES.getTile(checkTileCoord.x, checkTileCoord.y, checkTileCoord.z);
+            if (checkTile == undefined) {
+                YOU.coords.z -= 1;
+            }
+        }
+
+
+
+
+
         RENDER.update();
     }
 }

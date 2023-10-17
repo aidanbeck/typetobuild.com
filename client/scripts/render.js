@@ -39,8 +39,9 @@ const RENDER = {
             //TILES.sortByDistance(TILES.array); //* commented out because this is SUPER bad performance
             RENDER.setupFrame();
             
-            RENDER.allChunks();
             RENDER.selected();
+            RENDER.allChunks();
+            
 
             //DEBUG.drawScreen();
             
@@ -535,7 +536,7 @@ const RENDER = {
 
             //rotate coords
             coords[i] = RENDER.rotatePoint(circleOrigin.x,circleOrigin.y,coords[i].x,coords[i].y,-RENDER.rotation);
-            coords[i].z = 0;
+            coords[i].z = z;
 
             //assign to point
             points[i] = RENDER.screenPosition(coords[i].x,coords[i].y,coords[i].z);
@@ -584,7 +585,7 @@ const RENDER = {
                 {
                     x: YOU.view.x,
                     y: YOU.view.y,
-                    z: YOU.view.z,
+                    z: YOU.coords.z,
                     char: "⮛"
                 }
             );
