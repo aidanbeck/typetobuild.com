@@ -7,6 +7,19 @@
         background-repeat: no-repeat;
         background-position: center 0%;
         background-size: 100% 100vh;
+        animation: zoom 40s linear infinite;
+      }
+      @keyframes zoom {
+        0% {
+          background-size: 100% 100vh;
+        }
+        50% {
+          background-size: 120% 120vh;
+          background-position: center 0%;
+        }
+        100% {
+          background-size: 100% 100vh;
+        }
       }
       .game-title {
         position: absolute;
@@ -27,7 +40,7 @@
         left: 3%;
         bottom: 8%;
         text-shadow: 3px 5px 10px black;
-        transition: text-shadow 250ms ease-in;
+        transition: text-shadow 200ms ease-in;
       }
       .start:hover {
         cursor: pointer;
@@ -41,7 +54,7 @@
         left: 3%;
         bottom: 2%;
         text-shadow: 3px 5px 10px black;
-        transition: text-shadow 250ms ease-in;
+        transition: text-shadow 200ms ease-in;
       }
       .continue:hover {
         cursor: pointer;
