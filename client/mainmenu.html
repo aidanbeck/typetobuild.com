@@ -7,7 +7,7 @@
         background-repeat: no-repeat;
         background-position: center 0%;
         background-size: 100% 100vh;
-        animation: zoom 40s linear infinite;
+        /*animation: zoom 40s linear infinite;*/
       }
       @keyframes zoom {
         0% {
@@ -67,5 +67,19 @@
     <h1 class="game-title title">Anchored</h1>
     <h1 class="game-title start">Start</h1>
     <h1 class="game-title continue">Continue</h1>
+
+    <!--
+      Music:
+      -NIN Ghosts 9
+      -NIN Ghost  12
+      -NIN Ghosts 22
+      -NIN Ghosts 28
+      -NIN Ghosts 36
+    -->
   </body>
+  <script>
+    const backgroundMusic = document.getElementById('background-music');
+    backgroundMusic.play();
+
+  </script>
 </html>
