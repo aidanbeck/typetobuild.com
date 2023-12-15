@@ -187,7 +187,7 @@ io.on('connection', (socket) => { //listen to connection
 
         socket.data.tilesPlacedRecently += 1;
         
-        var isSpamming = (socket.data.tilesPlacedRecently > 32);
+        var isSpamming = false; //(socket.data.tilesPlacedRecently > 32);
 
         var YOU = socket.data.coords;
 
