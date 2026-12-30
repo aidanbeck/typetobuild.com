@@ -1,4 +1,5 @@
 import Theatre from './Theatre.js';
+import ObliqueCamera from './ObliqueCamera.js';
 
 // Theatre Setup
 const canvasElement = document.getElementById("theatre");
@@ -12,6 +13,7 @@ theatre.ctx.imageSmoothingEnabled = false; //prevent image blurring
 theatre.redraw = render;
 
 // State
+const camera = new ObliqueCamera();
 const mouse = { 
     isDown: false,
     zoom: 1,
@@ -41,12 +43,19 @@ theatre.addEventListener("pointerdown", () => {
 theatre.addEventListener("pointermove", () => {
 
     if (!mouse.isDown) { return; }
-    let {x, y} = theatre.getEventCoordinates(event);
+    const {x, y} = theatre.getEventCoordinates(event);
+    const offsetX = mouse.x - x;
+    const offsetY = mouse.y - y;
+
+    //Move Camera Position
+    camera.x += offsetX;
+    camera.y += offsetY;
 
     mouse.x = x;
     mouse.y = y;
 
-    tiles.push({x: x, y: y, z: tiles.length % 10 * 20, symbol: tiles.length % 10});
+    // interactive height test
+    tiles.push({x: camera.x, y: camera.y, z: tiles.length % 10 * 20, symbol: tiles.length % 10});
 
     render();
 });
@@ -60,8 +69,7 @@ function render() {
 
     for (const tile of tiles) {
 
-        const x = tile.x;
-        const y = tile.y - tile.z;
+        const [x, y] = camera.getProjectedPoint(tile.x, tile.y, tile.z);
         const widthOffset = ctx.measureText(tile.symbol).width / 2;
 
         ctx.fillText(
