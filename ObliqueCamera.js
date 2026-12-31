@@ -22,6 +22,7 @@ export default class ObliqueCamera {
         const rotatedY = cos * relativeY - sin * relativeX;
 
         const verticallyRotatedY = rotatedY * ((180 - this.pitch) / 180);
+        //const verticallyRotatedZ = relativeZ * (this.pitch / 180);
 
         return [
             rotatedX,

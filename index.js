@@ -16,6 +16,7 @@ theatre.redraw = render;
 const camera = new ObliqueCamera();
 const mouse = { 
     isDown: false,
+    button: -1,
     zoom: 1,
     x: 0,
     y: 0
@@ -37,6 +38,7 @@ const tiles = [
 theatre.addEventListener("pointerdown", () => {
     let {x, y} = theatre.getEventCoordinates(event);
     mouse.isDown = true;
+    mouse.button = event.button;
     mouse.x = x;
     mouse.y = y;
 });
@@ -47,18 +49,25 @@ theatre.addEventListener("pointermove", () => {
     const offsetX = mouse.x - x;
     const offsetY = mouse.y - y;
 
-    //Move Camera Position
-    //camera.x += offsetX;
-    //camera.y += offsetY;
+    if (mouse.button == 0) { // Move Camera Position
+        const radians = (Math.PI / 180) * camera.yaw;
+        const cos = Math.cos(radians);
+        const sin = Math.sin(radians);
+        camera.x += cos * offsetX - sin * offsetY;
+        camera.y += cos * offsetY + sin * offsetX;
+    } else { // Change Camera Angle
+        camera.yaw -= mouse.x - x;
+        camera.pitch += mouse.y - y;
+    }
 
-    camera.yaw -= mouse.x - x;
-    camera.pitch += mouse.y - y;
+    if (camera.pitch < 0) { camera.pitch = 0; }
+    if (camera.pitch > 360) { camera.pitch = 360; }
 
     mouse.x = x;
     mouse.y = y;
 
     // interactive height test
-    tiles.push({x: camera.x, y: camera.y, z: tiles.length % 10 * 20, symbol: tiles.length % 10});
+    //tiles.push({x: camera.x, y: camera.y, z: tiles.length % 10 * 20, symbol: tiles.length % 10});
 
     render();
 });
