@@ -48,8 +48,11 @@ theatre.addEventListener("pointermove", () => {
     const offsetY = mouse.y - y;
 
     //Move Camera Position
-    camera.x += offsetX;
-    camera.y += offsetY;
+    //camera.x += offsetX;
+    //camera.y += offsetY;
+
+    camera.yaw -= mouse.x - x;
+    camera.pitch += mouse.y - y;
 
     mouse.x = x;
     mouse.y = y;
